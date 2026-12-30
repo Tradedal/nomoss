@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -130,6 +131,7 @@ export function createAWSDRTAccessDeclaration<Props>(
 export const AWSDRTAccess = Effect.fn("AWSDRTAccess")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDRTAccessProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -144,6 +146,7 @@ export const AWSDRTAccess = Effect.fn("AWSDRTAccess")(function* (input: {
       requestSchema: AWSDRTAccessRequestSchema,
       outputsSchema: AWSDRTAccessOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

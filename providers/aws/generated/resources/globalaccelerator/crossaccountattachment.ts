@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -172,6 +173,7 @@ export const AWSCrossAccountAttachment = Effect.fn("AWSCrossAccountAttachment")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCrossAccountAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -186,6 +188,7 @@ export const AWSCrossAccountAttachment = Effect.fn("AWSCrossAccountAttachment")(
         requestSchema: AWSCrossAccountAttachmentRequestSchema,
         outputsSchema: AWSCrossAccountAttachmentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -488,6 +489,7 @@ export const AWSServerlessCache = Effect.fn("AWSServerlessCache")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSServerlessCacheProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -502,6 +504,7 @@ export const AWSServerlessCache = Effect.fn("AWSServerlessCache")(
         requestSchema: AWSServerlessCacheRequestSchema,
         outputsSchema: AWSServerlessCacheOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

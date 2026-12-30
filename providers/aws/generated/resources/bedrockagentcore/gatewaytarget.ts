@@ -10,6 +10,7 @@ import {
   type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -1006,6 +1007,7 @@ export const AWSGatewayTarget = Effect.fn("AWSGatewayTarget")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSGatewayTargetProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -1020,6 +1022,7 @@ export const AWSGatewayTarget = Effect.fn("AWSGatewayTarget")(
         requestSchema: AWSGatewayTargetRequestSchema,
         outputsSchema: AWSGatewayTargetOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

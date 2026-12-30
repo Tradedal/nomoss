@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -201,6 +202,7 @@ export function createAWSLoadBalancerDeclaration<Props>(
 export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLoadBalancerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -215,6 +217,7 @@ export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
       requestSchema: AWSLoadBalancerRequestSchema,
       outputsSchema: AWSLoadBalancerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

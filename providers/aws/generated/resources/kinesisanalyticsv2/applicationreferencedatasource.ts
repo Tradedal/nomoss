@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -178,6 +179,7 @@ export const AWSApplicationReferenceDataSource = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApplicationReferenceDataSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -192,6 +194,7 @@ export const AWSApplicationReferenceDataSource = Effect.fn(
       requestSchema: AWSApplicationReferenceDataSourceRequestSchema,
       outputsSchema: AWSApplicationReferenceDataSourceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

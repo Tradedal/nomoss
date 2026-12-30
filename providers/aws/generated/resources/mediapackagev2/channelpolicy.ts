@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -177,6 +178,7 @@ export const AWSChannelPolicy = Effect.fn("AWSChannelPolicy")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSChannelPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -191,6 +193,7 @@ export const AWSChannelPolicy = Effect.fn("AWSChannelPolicy")(
         requestSchema: AWSChannelPolicyRequestSchema,
         outputsSchema: AWSChannelPolicyOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

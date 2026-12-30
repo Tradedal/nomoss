@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -191,6 +192,7 @@ export function createAWSPermissionDeclaration<Props>(
 export const AWSPermission = Effect.fn("AWSPermission")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPermissionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -205,6 +207,7 @@ export const AWSPermission = Effect.fn("AWSPermission")(function* (input: {
       requestSchema: AWSPermissionRequestSchema,
       outputsSchema: AWSPermissionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

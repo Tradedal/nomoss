@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -284,6 +285,7 @@ export const AWSCloudFormationProvisionedProduct = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCloudFormationProvisionedProductProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -298,6 +300,7 @@ export const AWSCloudFormationProvisionedProduct = Effect.fn(
       requestSchema: AWSCloudFormationProvisionedProductRequestSchema,
       outputsSchema: AWSCloudFormationProvisionedProductOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -49,6 +49,10 @@ import {
   ResourceUpdateRejected,
 } from "../resource/resourceCommandPolicy.js";
 import {
+  ResourceDeletionDenied,
+  ResourceDeletionPolicy,
+} from "../resource/resourceDeletionPolicy.js";
+import {
   type AdoptionReaders,
   ResourceGraphStore,
   resourceGraphStoreLayer,
@@ -114,21 +118,40 @@ const checkSelections = Effect.fnUntraced(function* (
   saved: ReadonlyArray<ResourceNode>,
   declared: HashMap.HashMap<string, ResourceNode>,
 ) {
-  yield* Effect.forEach(
+  const selections = yield* Effect.forEach(
     saved,
-    ({ key: { logicalId }, adoption }) =>
-      Effect.fail(new ResourceAdoptionChanged({ logicalId })).pipe(
-        Effect.when(
-          Effect.succeed(
-            Option.exists(
-              HashMap.get(declared, logicalId),
-              (desired) => !sameAdoption(desired.adoption, adoption),
+    ({ key: { logicalId }, adoption, lifecycle }) => {
+      const desired = HashMap.get(declared, logicalId);
+      const protectedBefore = lifecycle?.protected === true;
+
+      return Option.match(desired, {
+        onNone: () => Effect.succeed(Option.none<ResourceNode>()),
+        onSome: (node) =>
+          Effect.succeed(node).pipe(
+            Effect.filterOrFail(
+              (resource) => sameAdoption(resource.adoption, adoption),
+              () => new ResourceAdoptionChanged({ logicalId }),
+            ),
+            Effect.filterOrFail(
+              (resource) =>
+                !protectedBefore || resource.lifecycle !== undefined,
+              () =>
+                new ResourceDeletionDenied({
+                  message: `Cannot clear deletion protection for ${logicalId} by omitting the lifecycle setting. Set lifecycle.protected to false and run update first.`,
+                }),
+            ),
+            Effect.map(
+              Option.liftPredicate(
+                (resource) =>
+                  (resource.lifecycle?.protected === true) !== protectedBefore,
+              ),
             ),
           ),
-        ),
-      ),
-    { discard: true },
+      });
+    },
   );
+
+  return Arr.getSomes(selections);
 });
 
 export type ResourceApplyResult = {
@@ -1178,6 +1201,32 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           ),
       );
 
+      const authorizePlan = Effect.fn("ResourceStackLifecycle.authorizePlan")(
+        function* (planned: ResourceStackPlan) {
+          const { plan } = planned;
+
+          const actions = Arr.flatten([
+            ...plan.delete,
+            ...(plan.deleteAfterUpdate ?? []),
+            ...plan.destroy,
+            ...plan.createOrUpdate,
+          ]);
+          const removals = Arr.getSomes(
+            Arr.map(actions, (action) =>
+              Match.value(action).pipe(
+                Match.tag("Delete", "Destroy", ({ node }) => node),
+                Match.tag("Replace", ({ current }) => current),
+                Match.option,
+              ),
+            ),
+          );
+
+          yield* Effect.forEach(removals, ResourceDeletionPolicy.check, {
+            discard: true,
+          });
+        },
+      );
+
       /**
        * The planDestroy service method uses saved ownership and dependencies
        * so a resource removed from the declaration still gets destroyed. A
@@ -1210,6 +1259,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             plan,
           };
 
+          yield* authorizePlan(result);
           return result;
         },
       );
@@ -1232,6 +1282,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               ),
             );
 
+          yield* authorizePlan(planned);
           return state;
         },
       );
@@ -1329,7 +1380,10 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           ),
         );
 
-        yield* checkSelections(state.resources, declared);
+        const protectionChanges = yield* checkSelections(
+          state.resources,
+          declared,
+        );
 
         const successors = Arr.filter(state.states, (instance) =>
           Option.exists(
@@ -1432,9 +1486,10 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           stackName: prepared.stackName,
           desired,
           state,
-          plan: actions,
+          plan: { ...actions, protectionChanges },
         };
 
+        yield* authorizePlan(planned);
         return planned;
       });
 
@@ -1723,8 +1778,14 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               Option.getOrElse(() => node),
             );
 
-            const managed = Struct.omit(applied, ["retainOnDelete"]);
-            const retention = Struct.pick(node, ["retainOnDelete"]);
+            const managed = Struct.omit(applied, [
+              "retainOnDelete",
+              "lifecycle",
+            ]);
+            const retention = Struct.pick(node, [
+              "retainOnDelete",
+              "lifecycle",
+            ]);
 
             return Struct.assign(Struct.assign(managed, retention), {
               dependencyLogicalIds: node.dependencyLogicalIds ?? [],
@@ -1736,7 +1797,11 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           const result: ResourceApplyResult = {
             stackName,
             plan,
-            applied: actions.length + removalCount > 0,
+            applied:
+              actions.length +
+                removalCount +
+                (plan.protectionChanges?.length ?? 0) >
+              0,
             resources,
           };
 

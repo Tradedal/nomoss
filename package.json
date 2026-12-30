@@ -6,12 +6,10 @@
     "url": "https://github.com/Tradedal/nomoss.git"
   },
   "scripts": {
-    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && yarn check:website && vitest run --pool forks --passWithNoTests",
+    "check": "yarn check:aws-client-generator && yarn format && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests",
     "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
     "check:aws-sdk": "tsc --build providers/aws/sdk/tsconfig.sdk-types.json --noEmit --builders 1 --checkers 1",
-    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && yarn check:website && vitest run --pool forks --passWithNoTests",
-    "check:cms": "effect-tsgo tsc --project packages/cms/tsconfig.build.json --noEmit --checkers 1",
-    "check:website": "yarn check:cms && yarn workspace @nomoss/website build",
+    "check:ci": "yarn check:aws-client-generator && biome ci && effect-tsgo tsc --build . --checkers 1 && vitest run --pool forks --passWithNoTests",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts",
@@ -24,7 +22,8 @@
     "lint": "biome lint --reporter=summary",
     "lint:generated": "node --import tsx tools/lintGenerated.ts",
     "lint:fix": "biome check --write",
-    "nomoss": "tsx examples/cli.ts",
+    "examples": "node --import tsx examples/cli.ts",
+    "nomoss": "node --import tsx tools/nomoss.ts",
     "prepack": "tsc --project tsconfig.build.json",
     "tsgo:patch": "effect-tsgo patch --typescript",
     "typecheck:tsgo": "yarn format:staged && effect-tsgo tsc --build . --checkers 1",
@@ -53,7 +52,6 @@
     "@nomoss/aws-sdk": "workspace:*",
     "@nomoss/aws-sdk-core": "workspace:*",
     "@nomoss/clearstreet-sdk": "workspace:*",
-    "@nomoss/cms": "workspace:*",
     "@nomoss/dxfeed-sdk": "workspace:*",
     "@nomoss/stripe-provider": "workspace:*",
     "@nomoss/stripe-sdk": "workspace:*",
@@ -81,6 +79,7 @@
     "effect": "4.2.1"
   },
   "dependencies": {
+    "@cedar-policy/cedar-wasm": "4.11.1",
     "@effect/platform-node": "4.2.1",
     "fflate": "^0.8.3",
     "yaml": "^2.6.0"
@@ -106,6 +105,10 @@
       "./core": {
         "types": "./src/core/index.ts",
         "default": "./dist/package/src/core/index.js"
+      },
+      "./cedar": {
+        "types": "./src/core/cedar.ts",
+        "default": "./dist/package/src/core/cedar.js"
       },
       "./core/resource/lifecycle": {
         "types": "./src/core/resource/lifecycle.ts",
@@ -172,6 +175,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/core/index.ts",
+    "./cedar": "./src/core/cedar.ts",
     "./core/resource/lifecycle": "./src/core/resource/lifecycle.ts",
     "./core/resource/model": "./src/core/resource/model.ts",
     "./core/resource/resourceCommandPolicy": "./src/core/resource/resourceCommandPolicy.ts",
@@ -198,9 +202,7 @@
     "src/providers/stripe",
     "src/providers/tastytrade",
     "src/providers/dxfeed",
-    "src/providers/clearstreet",
-    "packages/cms",
-    "website"
+    "src/providers/clearstreet"
   ],
   "files": [
     "/README.md",

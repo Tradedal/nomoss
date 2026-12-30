@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -503,6 +504,7 @@ export function createAWSWorkgroupDeclaration<Props>(
 export const AWSWorkgroup = Effect.fn("AWSWorkgroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWorkgroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -517,6 +519,7 @@ export const AWSWorkgroup = Effect.fn("AWSWorkgroup")(function* (input: {
       requestSchema: AWSWorkgroupRequestSchema,
       outputsSchema: AWSWorkgroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

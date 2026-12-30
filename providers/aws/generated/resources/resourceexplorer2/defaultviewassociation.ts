@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -132,6 +133,7 @@ export const AWSDefaultViewAssociation = Effect.fn("AWSDefaultViewAssociation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDefaultViewAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -146,6 +148,7 @@ export const AWSDefaultViewAssociation = Effect.fn("AWSDefaultViewAssociation")(
         requestSchema: AWSDefaultViewAssociationRequestSchema,
         outputsSchema: AWSDefaultViewAssociationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

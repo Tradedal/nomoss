@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -195,6 +196,7 @@ export function createAWSAuthorizerDeclaration<Props>(
 export const AWSAuthorizer = Effect.fn("AWSAuthorizer")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAuthorizerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -209,6 +211,7 @@ export const AWSAuthorizer = Effect.fn("AWSAuthorizer")(function* (input: {
       requestSchema: AWSAuthorizerRequestSchema,
       outputsSchema: AWSAuthorizerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

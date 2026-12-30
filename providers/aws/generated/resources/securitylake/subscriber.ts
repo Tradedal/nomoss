@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -320,6 +321,7 @@ export function createAWSSubscriberDeclaration<Props>(
 export const AWSSubscriber = Effect.fn("AWSSubscriber")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSubscriberProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -334,6 +336,7 @@ export const AWSSubscriber = Effect.fn("AWSSubscriber")(function* (input: {
       requestSchema: AWSSubscriberRequestSchema,
       outputsSchema: AWSSubscriberOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

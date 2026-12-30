@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -251,6 +252,7 @@ export const AWSVerifiedAccessGroup = Effect.fn("AWSVerifiedAccessGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSVerifiedAccessGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -265,6 +267,7 @@ export const AWSVerifiedAccessGroup = Effect.fn("AWSVerifiedAccessGroup")(
         requestSchema: AWSVerifiedAccessGroupRequestSchema,
         outputsSchema: AWSVerifiedAccessGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

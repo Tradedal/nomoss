@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -974,6 +975,7 @@ export const AWSEvaluationForm = Effect.fn("AWSEvaluationForm")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSEvaluationFormProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -988,6 +990,7 @@ export const AWSEvaluationForm = Effect.fn("AWSEvaluationForm")(
         requestSchema: AWSEvaluationFormRequestSchema,
         outputsSchema: AWSEvaluationFormOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

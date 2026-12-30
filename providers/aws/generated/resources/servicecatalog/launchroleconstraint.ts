@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -165,6 +166,7 @@ export const AWSLaunchRoleConstraint = Effect.fn("AWSLaunchRoleConstraint")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSLaunchRoleConstraintProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -179,6 +181,7 @@ export const AWSLaunchRoleConstraint = Effect.fn("AWSLaunchRoleConstraint")(
         requestSchema: AWSLaunchRoleConstraintRequestSchema,
         outputsSchema: AWSLaunchRoleConstraintOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

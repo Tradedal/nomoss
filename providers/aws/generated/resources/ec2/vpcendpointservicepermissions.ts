@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -158,6 +159,7 @@ export const AWSVPCEndpointServicePermissions = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVPCEndpointServicePermissionsProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -172,6 +174,7 @@ export const AWSVPCEndpointServicePermissions = Effect.fn(
       requestSchema: AWSVPCEndpointServicePermissionsRequestSchema,
       outputsSchema: AWSVPCEndpointServicePermissionsOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

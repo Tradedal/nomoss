@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -217,6 +218,7 @@ export const AWSPodIdentityAssociation = Effect.fn("AWSPodIdentityAssociation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSPodIdentityAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -231,6 +233,7 @@ export const AWSPodIdentityAssociation = Effect.fn("AWSPodIdentityAssociation")(
         requestSchema: AWSPodIdentityAssociationRequestSchema,
         outputsSchema: AWSPodIdentityAssociationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

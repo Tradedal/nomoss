@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -253,6 +254,7 @@ export const AWSRotationSchedule = Effect.fn("AWSRotationSchedule")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRotationScheduleProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -267,6 +269,7 @@ export const AWSRotationSchedule = Effect.fn("AWSRotationSchedule")(
         requestSchema: AWSRotationScheduleRequestSchema,
         outputsSchema: AWSRotationScheduleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

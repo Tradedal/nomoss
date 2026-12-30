@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -773,6 +774,7 @@ export const AWSDataAutomationProject = Effect.fn("AWSDataAutomationProject")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDataAutomationProjectProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -787,6 +789,7 @@ export const AWSDataAutomationProject = Effect.fn("AWSDataAutomationProject")(
         requestSchema: AWSDataAutomationProjectRequestSchema,
         outputsSchema: AWSDataAutomationProjectOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -174,6 +175,7 @@ export function createAWSLogStreamDeclaration<Props>(
 export const AWSLogStream = Effect.fn("AWSLogStream")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLogStreamProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -188,6 +190,7 @@ export const AWSLogStream = Effect.fn("AWSLogStream")(function* (input: {
       requestSchema: AWSLogStreamRequestSchema,
       outputsSchema: AWSLogStreamOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

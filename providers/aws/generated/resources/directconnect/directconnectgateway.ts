@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -201,6 +202,7 @@ export const AWSDirectConnectGateway = Effect.fn("AWSDirectConnectGateway")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDirectConnectGatewayProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -215,6 +217,7 @@ export const AWSDirectConnectGateway = Effect.fn("AWSDirectConnectGateway")(
         requestSchema: AWSDirectConnectGatewayRequestSchema,
         outputsSchema: AWSDirectConnectGatewayOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

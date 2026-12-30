@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -295,6 +296,7 @@ export function createAWSViewDeclaration<Props>(
 export const AWSView = Effect.fn("AWSView")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSViewProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -305,6 +307,7 @@ export const AWSView = Effect.fn("AWSView")(function* (input: {
     requestSchema: AWSViewRequestSchema,
     outputsSchema: AWSViewOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSViewResource = createAWSViewDeclaration(

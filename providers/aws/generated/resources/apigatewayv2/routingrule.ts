@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -388,6 +389,7 @@ export function createAWSRoutingRuleDeclaration<Props>(
 export const AWSRoutingRule = Effect.fn("AWSRoutingRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRoutingRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -402,6 +404,7 @@ export const AWSRoutingRule = Effect.fn("AWSRoutingRule")(function* (input: {
       requestSchema: AWSRoutingRuleRequestSchema,
       outputsSchema: AWSRoutingRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

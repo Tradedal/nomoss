@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -767,6 +768,7 @@ export const AWSScalingPolicy = Effect.fn("AWSScalingPolicy")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSScalingPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -781,6 +783,7 @@ export const AWSScalingPolicy = Effect.fn("AWSScalingPolicy")(
         requestSchema: AWSScalingPolicyRequestSchema,
         outputsSchema: AWSScalingPolicyOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -282,6 +283,7 @@ export const AWSHostedConfigurationVersion = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSHostedConfigurationVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -296,6 +298,7 @@ export const AWSHostedConfigurationVersion = Effect.fn(
       requestSchema: AWSHostedConfigurationVersionRequestSchema,
       outputsSchema: AWSHostedConfigurationVersionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -417,6 +418,7 @@ export const AWSCapacityProvider = Effect.fn("AWSCapacityProvider")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCapacityProviderProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -431,6 +433,7 @@ export const AWSCapacityProvider = Effect.fn("AWSCapacityProvider")(
         requestSchema: AWSCapacityProviderRequestSchema,
         outputsSchema: AWSCapacityProviderOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -246,6 +247,7 @@ export const AWSDBProxyTargetGroup = Effect.fn("AWSDBProxyTargetGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDBProxyTargetGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -260,6 +262,7 @@ export const AWSDBProxyTargetGroup = Effect.fn("AWSDBProxyTargetGroup")(
         requestSchema: AWSDBProxyTargetGroupRequestSchema,
         outputsSchema: AWSDBProxyTargetGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

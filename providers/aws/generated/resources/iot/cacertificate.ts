@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -212,6 +213,7 @@ export const AWSCACertificate = Effect.fn("AWSCACertificate")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCACertificateProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -226,6 +228,7 @@ export const AWSCACertificate = Effect.fn("AWSCACertificate")(
         requestSchema: AWSCACertificateRequestSchema,
         outputsSchema: AWSCACertificateOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

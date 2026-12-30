@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -471,6 +472,7 @@ export const AWSSecurityProfile = Effect.fn("AWSSecurityProfile")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSecurityProfileProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -485,6 +487,7 @@ export const AWSSecurityProfile = Effect.fn("AWSSecurityProfile")(
         requestSchema: AWSSecurityProfileRequestSchema,
         outputsSchema: AWSSecurityProfileOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

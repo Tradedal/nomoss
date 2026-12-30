@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -265,6 +266,7 @@ export const AWSMultiRegionCluster = Effect.fn("AWSMultiRegionCluster")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSMultiRegionClusterProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -279,6 +281,7 @@ export const AWSMultiRegionCluster = Effect.fn("AWSMultiRegionCluster")(
         requestSchema: AWSMultiRegionClusterRequestSchema,
         outputsSchema: AWSMultiRegionClusterOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

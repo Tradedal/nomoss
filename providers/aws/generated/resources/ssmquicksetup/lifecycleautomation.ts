@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -222,6 +223,7 @@ export const AWSLifecycleAutomation = Effect.fn("AWSLifecycleAutomation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSLifecycleAutomationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -236,6 +238,7 @@ export const AWSLifecycleAutomation = Effect.fn("AWSLifecycleAutomation")(
         requestSchema: AWSLifecycleAutomationRequestSchema,
         outputsSchema: AWSLifecycleAutomationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

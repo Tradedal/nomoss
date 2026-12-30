@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -240,6 +241,7 @@ export const AWSWorkspacesPool = Effect.fn("AWSWorkspacesPool")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSWorkspacesPoolProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -254,6 +256,7 @@ export const AWSWorkspacesPool = Effect.fn("AWSWorkspacesPool")(
         requestSchema: AWSWorkspacesPoolRequestSchema,
         outputsSchema: AWSWorkspacesPoolOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

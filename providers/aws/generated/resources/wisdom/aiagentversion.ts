@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -214,6 +215,7 @@ export const AWSAIAgentVersion = Effect.fn("AWSAIAgentVersion")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAIAgentVersionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -228,6 +230,7 @@ export const AWSAIAgentVersion = Effect.fn("AWSAIAgentVersion")(
         requestSchema: AWSAIAgentVersionRequestSchema,
         outputsSchema: AWSAIAgentVersionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

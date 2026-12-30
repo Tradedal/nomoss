@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -129,6 +130,7 @@ export const AWSServiceAction = Effect.fn("AWSServiceAction")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSServiceActionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -143,6 +145,7 @@ export const AWSServiceAction = Effect.fn("AWSServiceAction")(
         requestSchema: AWSServiceActionRequestSchema,
         outputsSchema: AWSServiceActionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

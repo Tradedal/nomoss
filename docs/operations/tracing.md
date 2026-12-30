@@ -10,7 +10,7 @@ Run Jaeger locally with its OTLP HTTP receiver listening on port 4318. After you
 OTEL_TRACES_EXPORTER=otlp \
 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 \
 OTEL_BSP_SCHEDULE_DELAY=1000 \
-yarn nomoss queue diff
+yarn examples queue diff
 ```
 
 After the command exits, open [Jaeger](http://127.0.0.1:16686). Select the `nomoss` service and search the time interval when you ran the command. Open the completed trace and check that the root outcome matches the terminal result. This trace covers the work Nomoss did to produce the plan. To inspect an AWS write, select the trace of a deployment that performed that write.

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -567,6 +568,7 @@ export function createAWSStudioDeclaration<Props>(
 export const AWSStudio = Effect.fn("AWSStudio")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStudioProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -579,6 +581,7 @@ export const AWSStudio = Effect.fn("AWSStudio")(function* (input: {
       requestSchema: AWSStudioRequestSchema,
       outputsSchema: AWSStudioOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

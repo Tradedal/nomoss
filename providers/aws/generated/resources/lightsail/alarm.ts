@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -192,6 +193,7 @@ export function createAWSAlarmDeclaration<Props>(
 export const AWSAlarm = Effect.fn("AWSAlarm")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAlarmProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -202,6 +204,7 @@ export const AWSAlarm = Effect.fn("AWSAlarm")(function* (input: {
     requestSchema: AWSAlarmRequestSchema,
     outputsSchema: AWSAlarmOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSAlarmResource = createAWSAlarmDeclaration(

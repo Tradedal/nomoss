@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -290,6 +291,7 @@ export const AWSInstanceFleetConfig = Effect.fn("AWSInstanceFleetConfig")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSInstanceFleetConfigProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -304,6 +306,7 @@ export const AWSInstanceFleetConfig = Effect.fn("AWSInstanceFleetConfig")(
         requestSchema: AWSInstanceFleetConfigRequestSchema,
         outputsSchema: AWSInstanceFleetConfigOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

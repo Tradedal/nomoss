@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -182,6 +183,7 @@ export const AWSClusterParameterGroup = Effect.fn("AWSClusterParameterGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSClusterParameterGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -196,6 +198,7 @@ export const AWSClusterParameterGroup = Effect.fn("AWSClusterParameterGroup")(
         requestSchema: AWSClusterParameterGroupRequestSchema,
         outputsSchema: AWSClusterParameterGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

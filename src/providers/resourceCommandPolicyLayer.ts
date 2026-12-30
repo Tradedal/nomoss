@@ -13,6 +13,7 @@ import {
   type ResourceCommandFailure,
   ResourceCommandPolicy,
 } from "../core/resource/resourceCommandPolicy.js";
+import { ResourceDeletionPolicy } from "../core/resource/resourceDeletionPolicy.js";
 
 type ProviderResourceCommandPolicy = ResourceCommandPolicy["Service"];
 
@@ -135,6 +136,15 @@ export const providerResourceCommandPolicyLayerLive = Layer.effect(
 
         yield* Effect.annotateCurrentSpan(resourceAttributes);
 
+        yield* ResourceDeletionPolicy.check(node).pipe(
+          Effect.when(
+            Effect.succeed(operation === "Delete" || operation === "Destroy"),
+          ),
+          Effect.mapError(
+            (cause) => new ResourceCommandExecutionFailed({ command, cause }),
+          ),
+        );
+
         // A saved Cloud Control identity cannot address a native AWS resource.
         yield* Effect.fail(
           new ResourceCommandExecutionFailed({
@@ -181,6 +191,13 @@ export const providerResourceCommandPolicyLayerLive = Layer.effect(
         const result: ResourceCommandResult = yield* policy
           .execute(command)
           .pipe(
+            (request) =>
+              Match.value(operation).pipe(
+                Match.when(Match.is("Delete", "Destroy"), () =>
+                  request.pipe(ResourceDeletionPolicy.forRemoval(node)),
+                ),
+                Match.orElse(() => request),
+              ),
             Effect.annotateSpans(resourceAttributes),
             Effect.annotateLogs(resourceAttributes),
           );

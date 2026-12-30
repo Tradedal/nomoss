@@ -137,7 +137,7 @@ Complete the [repository setup](../../docs/cli/stack-commands.md#repository-setu
 
 ```sh
 yarn nomoss whoami
-yarn nomoss appsync-notes diff
+yarn examples appsync-notes diff
 ```
 
 Check the account and region. For a first deployment, expect ten resources. The IAM role and DynamoDB table both use the name `nomoss-appsync-notes`. Confirm that the name is available before you run the application:
@@ -219,6 +219,6 @@ The example checks these fields in the AppSync error:
 The application removes the temporary accounts when it finishes. Each run leaves one note in DynamoDB. From the same checkout, delete the stack and its notes. The final command should list no resources.
 
 ```sh
-yarn nomoss appsync-notes delete
-yarn nomoss appsync-notes state list
+yarn examples appsync-notes delete
+yarn examples appsync-notes state list
 ```

@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -176,6 +177,7 @@ export const AWSVPNConnectionRoute = Effect.fn("AWSVPNConnectionRoute")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSVPNConnectionRouteProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -190,6 +192,7 @@ export const AWSVPNConnectionRoute = Effect.fn("AWSVPNConnectionRoute")(
         requestSchema: AWSVPNConnectionRouteRequestSchema,
         outputsSchema: AWSVPNConnectionRouteOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

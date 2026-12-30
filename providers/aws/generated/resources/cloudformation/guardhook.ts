@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -430,6 +431,7 @@ export function createAWSGuardHookDeclaration<Props>(
 export const AWSGuardHook = Effect.fn("AWSGuardHook")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGuardHookProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -444,6 +446,7 @@ export const AWSGuardHook = Effect.fn("AWSGuardHook")(function* (input: {
       requestSchema: AWSGuardHookRequestSchema,
       outputsSchema: AWSGuardHookOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

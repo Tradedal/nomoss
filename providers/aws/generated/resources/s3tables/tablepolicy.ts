@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -198,6 +199,7 @@ export function createAWSTablePolicyDeclaration<Props>(
 export const AWSTablePolicy = Effect.fn("AWSTablePolicy")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTablePolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -212,6 +214,7 @@ export const AWSTablePolicy = Effect.fn("AWSTablePolicy")(function* (input: {
       requestSchema: AWSTablePolicyRequestSchema,
       outputsSchema: AWSTablePolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

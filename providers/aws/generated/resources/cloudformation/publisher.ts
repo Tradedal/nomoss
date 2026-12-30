@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -196,6 +197,7 @@ export function createAWSPublisherDeclaration<Props>(
 export const AWSPublisher = Effect.fn("AWSPublisher")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPublisherProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -210,6 +212,7 @@ export const AWSPublisher = Effect.fn("AWSPublisher")(function* (input: {
       requestSchema: AWSPublisherRequestSchema,
       outputsSchema: AWSPublisherOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

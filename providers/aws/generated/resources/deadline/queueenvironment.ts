@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -191,6 +192,7 @@ export const AWSQueueEnvironment = Effect.fn("AWSQueueEnvironment")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSQueueEnvironmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -205,6 +207,7 @@ export const AWSQueueEnvironment = Effect.fn("AWSQueueEnvironment")(
         requestSchema: AWSQueueEnvironmentRequestSchema,
         outputsSchema: AWSQueueEnvironmentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

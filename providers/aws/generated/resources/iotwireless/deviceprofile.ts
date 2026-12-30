@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -252,6 +253,7 @@ export const AWSDeviceProfile = Effect.fn("AWSDeviceProfile")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDeviceProfileProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -266,6 +268,7 @@ export const AWSDeviceProfile = Effect.fn("AWSDeviceProfile")(
         requestSchema: AWSDeviceProfileRequestSchema,
         outputsSchema: AWSDeviceProfileOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

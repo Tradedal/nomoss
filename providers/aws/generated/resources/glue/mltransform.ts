@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -185,6 +186,7 @@ export function createAWSMLTransformDeclaration<Props>(
 export const AWSMLTransform = Effect.fn("AWSMLTransform")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMLTransformProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -199,6 +201,7 @@ export const AWSMLTransform = Effect.fn("AWSMLTransform")(function* (input: {
       requestSchema: AWSMLTransformRequestSchema,
       outputsSchema: AWSMLTransformOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

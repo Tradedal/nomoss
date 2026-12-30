@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -219,6 +220,7 @@ export function createAWSMonitorDeclaration<Props>(
 export const AWSMonitor = Effect.fn("AWSMonitor")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMonitorProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -231,6 +233,7 @@ export const AWSMonitor = Effect.fn("AWSMonitor")(function* (input: {
       requestSchema: AWSMonitorRequestSchema,
       outputsSchema: AWSMonitorOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -223,6 +224,7 @@ export function createAWSDnsViewDeclaration<Props>(
 export const AWSDnsView = Effect.fn("AWSDnsView")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDnsViewProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -235,6 +237,7 @@ export const AWSDnsView = Effect.fn("AWSDnsView")(function* (input: {
       requestSchema: AWSDnsViewRequestSchema,
       outputsSchema: AWSDnsViewOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

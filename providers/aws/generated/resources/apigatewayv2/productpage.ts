@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -193,6 +194,7 @@ export function createAWSProductPageDeclaration<Props>(
 export const AWSProductPage = Effect.fn("AWSProductPage")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSProductPageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -207,6 +209,7 @@ export const AWSProductPage = Effect.fn("AWSProductPage")(function* (input: {
       requestSchema: AWSProductPageRequestSchema,
       outputsSchema: AWSProductPageOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

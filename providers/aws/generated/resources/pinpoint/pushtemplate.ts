@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -182,6 +183,7 @@ export function createAWSPushTemplateDeclaration<Props>(
 export const AWSPushTemplate = Effect.fn("AWSPushTemplate")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPushTemplateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -196,6 +198,7 @@ export const AWSPushTemplate = Effect.fn("AWSPushTemplate")(function* (input: {
       requestSchema: AWSPushTemplateRequestSchema,
       outputsSchema: AWSPushTemplateOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

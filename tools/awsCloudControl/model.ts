@@ -1,5 +1,6 @@
 import {
   AwsPagination,
+  type AwsResourceDelete,
   AwsServiceDefinition,
   AwsXmlBindings,
 } from "@nomoss/aws-sdk-core/model";
@@ -257,6 +258,7 @@ export type AwsOpenApiDocument = typeof AwsOpenApiDocument.Type;
  * bind invocation and validation to the same OpenAPI definition.
  */
 export interface AwsOpenApiInvocation {
+  readonly resourceDelete?: typeof AwsResourceDelete.Type | undefined;
   readonly hostPrefix: string | undefined;
   readonly description: string | undefined;
   readonly name: string;

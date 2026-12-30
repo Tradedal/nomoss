@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -162,6 +163,7 @@ export function createAWSAwsLogSourceDeclaration<Props>(
 export const AWSAwsLogSource = Effect.fn("AWSAwsLogSource")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAwsLogSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -176,6 +178,7 @@ export const AWSAwsLogSource = Effect.fn("AWSAwsLogSource")(function* (input: {
       requestSchema: AWSAwsLogSourceRequestSchema,
       outputsSchema: AWSAwsLogSourceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -220,6 +221,7 @@ export function createAWSAccessSourceDeclaration<Props>(
 export const AWSAccessSource = Effect.fn("AWSAccessSource")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAccessSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -234,6 +236,7 @@ export const AWSAccessSource = Effect.fn("AWSAccessSource")(function* (input: {
       requestSchema: AWSAccessSourceRequestSchema,
       outputsSchema: AWSAccessSourceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

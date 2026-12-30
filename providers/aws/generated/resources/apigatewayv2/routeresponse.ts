@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -241,6 +242,7 @@ export const AWSRouteResponse = Effect.fn("AWSRouteResponse")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRouteResponseProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -255,6 +257,7 @@ export const AWSRouteResponse = Effect.fn("AWSRouteResponse")(
         requestSchema: AWSRouteResponseRequestSchema,
         outputsSchema: AWSRouteResponseOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

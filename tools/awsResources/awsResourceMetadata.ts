@@ -108,7 +108,10 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
        * finishes.
        */
       const prepare = Effect.fn("AwsResourceMetadataImporter.prepare")(
-        function* (input: unknown) {
+        function* (
+          input: unknown,
+          selectedType: (typeName: string) => boolean = () => true,
+        ) {
           // Import selection is validated before temporary files are created.
           // Decode original definitions here so later catalogs retain the
           // Registry's property classifications when the importer corrects its
@@ -179,6 +182,7 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
                 }),
               )(document);
 
+              const include = selectedType(typeName) && MutableRef.get(owner);
               yield* fs
                 .writeFileString(
                   path.join(
@@ -187,17 +191,20 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
                   ),
                   json,
                 )
-                .pipe(Effect.when(Effect.succeed(MutableRef.get(owner))));
+                .pipe(Effect.when(Effect.succeed(include)));
 
-              return MutableRef.get(owner);
+              return include;
             }),
           );
 
           // Relationship records belong to their owning resource type. Limit
           // owners to the selected definitions while retaining targets outside
           // that selection, which applications can declare separately.
-          const selected = Record.filter(request.relationships, (_, typeName) =>
-            Record.has(byName, Str.toLowerCase(typeName)),
+          const selected = Record.filter(
+            request.relationships,
+            (_, typeName) =>
+              selectedType(typeName) &&
+              Record.has(byName, Str.toLowerCase(typeName)),
           );
           const relationshipsPath = path.join(directory, "relationships.json");
 

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -402,6 +403,7 @@ export const AWSCloudWatchAlarmTemplate = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCloudWatchAlarmTemplateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -416,6 +418,7 @@ export const AWSCloudWatchAlarmTemplate = Effect.fn(
       requestSchema: AWSCloudWatchAlarmTemplateRequestSchema,
       outputsSchema: AWSCloudWatchAlarmTemplateOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

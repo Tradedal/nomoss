@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -351,6 +352,7 @@ export const AWSEmailIdentity = Effect.fn("AWSEmailIdentity")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSEmailIdentityProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -365,6 +367,7 @@ export const AWSEmailIdentity = Effect.fn("AWSEmailIdentity")(
         requestSchema: AWSEmailIdentityRequestSchema,
         outputsSchema: AWSEmailIdentityOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

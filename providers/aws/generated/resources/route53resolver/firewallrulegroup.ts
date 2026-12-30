@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -554,6 +555,7 @@ export const AWSFirewallRuleGroup = Effect.fn("AWSFirewallRuleGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSFirewallRuleGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -568,6 +570,7 @@ export const AWSFirewallRuleGroup = Effect.fn("AWSFirewallRuleGroup")(
         requestSchema: AWSFirewallRuleGroupRequestSchema,
         outputsSchema: AWSFirewallRuleGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

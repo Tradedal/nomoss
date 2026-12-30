@@ -17,15 +17,12 @@ export const workspacePackages = {
   "@nomoss/tastytrade-sdk": "src/providers/tastytrade",
   "@nomoss/dxfeed-sdk": "src/providers/dxfeed",
   "@nomoss/clearstreet-sdk": "src/providers/clearstreet",
-  "@nomoss/cms": "packages/cms",
 };
 
 /**
- * The configureWorkspaces function gives local consumers the TypeScript
- * source. The archive pairs compiled JavaScript with the original schema
- * definitions for SDKs or emitted declarations for packages that build them.
- *
- * @see refs/alchemy/packages/aws/package.json (exports and publishConfig.exports)
+ * SDK users resolve the original schema definitions when checking types.
+ * This keeps large inferred schema declarations out of the archive while
+ * Node loads JavaScript compiled for the same module.
  */
 export const configureWorkspaces = (
   project: javascript.NodeProject,
@@ -41,9 +38,6 @@ export const configureWorkspaces = (
       readonly keywords: ReadonlyArray<string>;
       readonly entries: Readonly<Record<string, string | null>>;
       readonly sources: ReadonlyArray<string>;
-      readonly documentation?: ReadonlyArray<string>;
-      readonly declarations?: true;
-      readonly devDependencies?: Readonly<Record<string, string>>;
       readonly licenses?: ReadonlyArray<string>;
       readonly dependencies?: Readonly<Record<string, string>>;
       readonly stackProvider?: true;
@@ -55,23 +49,6 @@ export const configureWorkspaces = (
       sources,
       (path) => `dist/${Str.replace(/\.ts$/, ".js")(path)}`,
     );
-
-    const types = Match.value(settings.declarations).pipe(
-      Match.when(true, () => ({
-        files: Arr.map(
-          sources,
-          (path) => `dist/${Str.replace(/\.ts$/, ".d.ts")(path)}`,
-        ),
-        entry: (module: string) => `./dist/${module}.d.ts`,
-        compilerOptions: { declaration: true },
-      })),
-      Match.orElse(() => ({
-        files: sources,
-        entry: (module: string) => `./${module}.ts`,
-        compilerOptions: { noCheck: true, noResolve: true },
-      })),
-    );
-
     const peerDependencies = Match.value(settings.stackProvider).pipe(
       Match.when(true, () => ({
         effect: effectVersion,
@@ -96,12 +73,7 @@ export const configureWorkspaces = (
           url: "git+https://github.com/Tradedal/nomoss.git",
           directory,
         },
-        files: [
-          ...types.files,
-          ...runtimeFiles,
-          ...licenses,
-          ...(settings.documentation ?? []),
-        ],
+        files: [...sources, ...runtimeFiles, ...licenses],
         exports: Record.map(entries, (path) =>
           Match.value(path).pipe(
             Match.when(Match.string, (module) => `./${module}.ts`),
@@ -113,7 +85,6 @@ export const configureWorkspaces = (
         devDependencies: {
           effect: effectVersion,
           typescript: typescriptVersion,
-          ...settings.devDependencies,
         },
         peerDependencies,
         publishConfig: {
@@ -121,7 +92,7 @@ export const configureWorkspaces = (
           exports: Record.map(entries, (path) =>
             Match.value(path).pipe(
               Match.when(Match.string, (module) => ({
-                types: types.entry(module),
+                types: `./${module}.ts`,
                 default: `./dist/${module}.js`,
               })),
               Match.orElse(() => null),
@@ -136,7 +107,8 @@ export const configureWorkspaces = (
         compilerOptions: {
           module: "NodeNext",
           noEmitOnError: true,
-          ...types.compilerOptions,
+          noCheck: true,
+          noResolve: true,
           outDir: "dist",
           rootDir: ".",
           skipLibCheck: true,
@@ -312,30 +284,5 @@ export const configureWorkspaces = (
     keywords: ["dxfeed", "dxlink", "market-data", "effect"],
     entries: { ".": "index" },
     sources: ["*.ts", "generated/**/*.ts"],
-  });
-
-  // The CMS reads local files through NodeFileSystem. Its consumers supply
-  // Effect so the catalog uses the same service keys as the host application.
-  // See refs/effect/packages/platform/node-shared/src/NodeFileSystem.ts (layer).
-  addPackage("@nomoss/cms", {
-    description:
-      "Validate file-based content, resolve links between collections and read image metadata with Effect on Node.js.",
-    keywords: [
-      "cms",
-      "headless-cms",
-      "content-management",
-      "content-modeling",
-      "schema-validation",
-      "effect",
-      "typescript",
-      "nodejs",
-    ],
-    entries: { ".": "src/index" },
-    sources: ["src/**/*.ts"],
-    declarations: true,
-    licenses: ["LICENSE"],
-    documentation: ["docs/usage.md", "examples/*.mts"],
-    dependencies: { "@effect/platform-node-shared": effectVersion },
-    devDependencies: { "@types/node": "^24.0.0" },
   });
 };

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -445,6 +446,7 @@ export function createAWSMicrovmDeclaration<Props>(
 export const AWSMicrovm = Effect.fn("AWSMicrovm")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMicrovmProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -457,6 +459,7 @@ export const AWSMicrovm = Effect.fn("AWSMicrovm")(function* (input: {
       requestSchema: AWSMicrovmRequestSchema,
       outputsSchema: AWSMicrovmOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

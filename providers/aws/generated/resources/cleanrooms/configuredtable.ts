@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -540,6 +541,7 @@ export const AWSConfiguredTable = Effect.fn("AWSConfiguredTable")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSConfiguredTableProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -554,6 +556,7 @@ export const AWSConfiguredTable = Effect.fn("AWSConfiguredTable")(
         requestSchema: AWSConfiguredTableRequestSchema,
         outputsSchema: AWSConfiguredTableOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

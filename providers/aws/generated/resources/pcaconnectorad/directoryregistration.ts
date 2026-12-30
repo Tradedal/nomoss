@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -166,6 +167,7 @@ export const AWSDirectoryRegistration = Effect.fn("AWSDirectoryRegistration")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDirectoryRegistrationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -180,6 +182,7 @@ export const AWSDirectoryRegistration = Effect.fn("AWSDirectoryRegistration")(
         requestSchema: AWSDirectoryRegistrationRequestSchema,
         outputsSchema: AWSDirectoryRegistrationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

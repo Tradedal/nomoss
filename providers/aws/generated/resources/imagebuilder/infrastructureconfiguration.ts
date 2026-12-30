@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -395,6 +396,7 @@ export const AWSInfrastructureConfiguration = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSInfrastructureConfigurationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -409,6 +411,7 @@ export const AWSInfrastructureConfiguration = Effect.fn(
       requestSchema: AWSInfrastructureConfigurationRequestSchema,
       outputsSchema: AWSInfrastructureConfigurationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

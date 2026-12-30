@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -228,6 +229,7 @@ export const AWSLocalGatewayRouteTableVPCAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLocalGatewayRouteTableVPCAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -242,6 +244,7 @@ export const AWSLocalGatewayRouteTableVPCAssociation = Effect.fn(
       requestSchema: AWSLocalGatewayRouteTableVPCAssociationRequestSchema,
       outputsSchema: AWSLocalGatewayRouteTableVPCAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

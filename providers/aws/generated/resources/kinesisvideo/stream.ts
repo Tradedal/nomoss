@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -232,6 +233,7 @@ export function createAWSStreamDeclaration<Props>(
 export const AWSStream = Effect.fn("AWSStream")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStreamProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -244,6 +246,7 @@ export const AWSStream = Effect.fn("AWSStream")(function* (input: {
       requestSchema: AWSStreamRequestSchema,
       outputsSchema: AWSStreamOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

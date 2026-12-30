@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -907,6 +908,7 @@ export function createAWSMemoryDeclaration<Props>(
 export const AWSMemory = Effect.fn("AWSMemory")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMemoryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -919,6 +921,7 @@ export const AWSMemory = Effect.fn("AWSMemory")(function* (input: {
       requestSchema: AWSMemoryRequestSchema,
       outputsSchema: AWSMemoryOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

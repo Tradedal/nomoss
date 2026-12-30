@@ -4,6 +4,10 @@ import {
   type ResourceOutputCatalog,
 } from "../codegen/resourceSchemas.js";
 
+const handler = Schema.optionalKey(
+  Schema.Struct({ permissions: Schema.Array(Schema.String) }),
+);
+
 /**
  * Registry classifications determine which properties applications may set
  * and which identity values must survive reads. Replacement strategies must
@@ -12,6 +16,15 @@ import {
  */
 export const RegistryResourceSchema = Schema.Struct({
   ...ResourceDefinition.fields,
+  handlers: Schema.optionalKey(
+    Schema.Struct({
+      create: handler,
+      read: handler,
+      update: handler,
+      delete: handler,
+      list: handler,
+    }),
+  ),
   typeName: Schema.String.check(Schema.isPattern(/^AWS::[^:]+::[^:]+$/)),
   replacementStrategy: Schema.optionalKey(
     Schema.Literals(["create_then_delete", "delete_then_create"]),

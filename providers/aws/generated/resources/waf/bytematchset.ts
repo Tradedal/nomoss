@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -135,6 +136,7 @@ export function createAWSByteMatchSetDeclaration<Props>(
 export const AWSByteMatchSet = Effect.fn("AWSByteMatchSet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSByteMatchSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -149,6 +151,7 @@ export const AWSByteMatchSet = Effect.fn("AWSByteMatchSet")(function* (input: {
       requestSchema: AWSByteMatchSetRequestSchema,
       outputsSchema: AWSByteMatchSetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

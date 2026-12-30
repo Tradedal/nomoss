@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -472,6 +473,7 @@ export function createAWSIndexDeclaration<Props>(
 export const AWSIndex = Effect.fn("AWSIndex")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIndexProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -482,6 +484,7 @@ export const AWSIndex = Effect.fn("AWSIndex")(function* (input: {
     requestSchema: AWSIndexRequestSchema,
     outputsSchema: AWSIndexOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSIndexResource = createAWSIndexDeclaration(

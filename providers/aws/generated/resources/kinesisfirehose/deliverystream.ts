@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -5008,6 +5009,7 @@ export const AWSDeliveryStream = Effect.fn("AWSDeliveryStream")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDeliveryStreamProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -5022,6 +5024,7 @@ export const AWSDeliveryStream = Effect.fn("AWSDeliveryStream")(
         requestSchema: AWSDeliveryStreamRequestSchema,
         outputsSchema: AWSDeliveryStreamOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

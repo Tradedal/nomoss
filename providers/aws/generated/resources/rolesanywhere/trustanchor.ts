@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -191,6 +192,7 @@ export function createAWSTrustAnchorDeclaration<Props>(
 export const AWSTrustAnchor = Effect.fn("AWSTrustAnchor")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTrustAnchorProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -205,6 +207,7 @@ export const AWSTrustAnchor = Effect.fn("AWSTrustAnchor")(function* (input: {
       requestSchema: AWSTrustAnchorRequestSchema,
       outputsSchema: AWSTrustAnchorOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

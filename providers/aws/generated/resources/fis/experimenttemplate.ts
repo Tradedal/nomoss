@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -557,6 +558,7 @@ export const AWSExperimentTemplate = Effect.fn("AWSExperimentTemplate")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSExperimentTemplateProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -571,6 +573,7 @@ export const AWSExperimentTemplate = Effect.fn("AWSExperimentTemplate")(
         requestSchema: AWSExperimentTemplateRequestSchema,
         outputsSchema: AWSExperimentTemplateOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -411,6 +412,7 @@ export function createAWSResponsePlanDeclaration<Props>(
 export const AWSResponsePlan = Effect.fn("AWSResponsePlan")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSResponsePlanProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -425,6 +427,7 @@ export const AWSResponsePlan = Effect.fn("AWSResponsePlan")(function* (input: {
       requestSchema: AWSResponsePlanRequestSchema,
       outputsSchema: AWSResponsePlanOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

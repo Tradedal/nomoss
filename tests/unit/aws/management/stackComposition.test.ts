@@ -1,12 +1,15 @@
 import { NodeServices } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
 import { makeEC2Client } from "@nomoss/aws-sdk/ec2";
+import { makeProductsClient } from "@nomoss/stripe-sdk/products";
 import { Effect, FileSystem, Layer, Option, Redacted, Schema } from "effect";
 import { AWSVPC } from "../../../../providers/aws/generated/resources/ec2/vpc.js";
 import { ResourceStackOperations } from "../../../../src/core/stack/resourceStackOperations.js";
 import { StripeBillingConfigurationExportDocumentSchema } from "../../../../src/providers/stripe/generated/resourceInputs/StripeBillingConfigurationExportDocumentSchema.js";
+import { StripeResources } from "../../../../src/providers/stripe/management/resources.js";
 import { providers as stripeProviders } from "../../../../src/providers/stripe/runtime.js";
 import { awsResourceTestLayer } from "../../../support/awsResourceTestLayer.js";
+import { deploymentPolicy } from "../../../support/resourcePolicy.js";
 import {
   StripeBillingFixture,
   stripeBillingFixtureLayer,
@@ -100,4 +103,43 @@ it.effect(
       );
       assert.strictEqual(document.webhookEndpoint.id, outputs.webhookId);
     }).pipe(Effect.provide(mixedRuntime)),
+);
+
+it.effect(
+  "A protected Stripe product stays active when production tries to retire it through a stack or SDK update",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const stripe = yield* StripeResources;
+      const products = yield* makeProductsClient;
+      const deployment = yield* stacks.Stack(
+        "catalog",
+        stripe
+          .Product({
+            logicalId: "Plan",
+            lifecycle: { protected: true },
+            props: { name: "Plan" },
+          })
+          .pipe(Effect.map((product) => () => ({ id: product.ProductId }))),
+      );
+      const { outputs } = yield* stacks.apply(deployment);
+
+      assert.match(
+        String(yield* Effect.flip(stacks.destroy(deployment))),
+        /preventDestroy/,
+      );
+      assert.match(
+        String(
+          yield* Effect.flip(
+            products.PostProductsId({ ...outputs, active: false }),
+          ),
+        ),
+        /preventDestroy/,
+      );
+      assert.strictEqual((yield* products.GetProductsId(outputs)).active, true);
+    }).pipe(
+      Effect.provide(
+        deploymentPolicy("prod").pipe(Layer.provideMerge(mixedRuntime)),
+      ),
+    ),
 );

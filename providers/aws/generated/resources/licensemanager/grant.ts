@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -151,6 +152,7 @@ export function createAWSGrantDeclaration<Props>(
 export const AWSGrant = Effect.fn("AWSGrant")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGrantProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -161,6 +163,7 @@ export const AWSGrant = Effect.fn("AWSGrant")(function* (input: {
     requestSchema: AWSGrantRequestSchema,
     outputsSchema: AWSGrantOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSGrantResource = createAWSGrantDeclaration(

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -269,6 +270,7 @@ export function createAWSNotificationDeclaration<Props>(
 export const AWSNotification = Effect.fn("AWSNotification")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSNotificationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -283,6 +285,7 @@ export const AWSNotification = Effect.fn("AWSNotification")(function* (input: {
       requestSchema: AWSNotificationRequestSchema,
       outputsSchema: AWSNotificationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

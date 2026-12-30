@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -256,6 +257,7 @@ export function createAWSDeviceFleetDeclaration<Props>(
 export const AWSDeviceFleet = Effect.fn("AWSDeviceFleet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDeviceFleetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -270,6 +272,7 @@ export const AWSDeviceFleet = Effect.fn("AWSDeviceFleet")(function* (input: {
       requestSchema: AWSDeviceFleetRequestSchema,
       outputsSchema: AWSDeviceFleetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

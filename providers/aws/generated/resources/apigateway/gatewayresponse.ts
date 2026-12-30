@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -187,6 +188,7 @@ export const AWSGatewayResponse = Effect.fn("AWSGatewayResponse")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSGatewayResponseProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -201,6 +203,7 @@ export const AWSGatewayResponse = Effect.fn("AWSGatewayResponse")(
         requestSchema: AWSGatewayResponseRequestSchema,
         outputsSchema: AWSGatewayResponseOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

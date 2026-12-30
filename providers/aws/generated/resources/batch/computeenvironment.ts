@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -455,6 +456,7 @@ export const AWSComputeEnvironment = Effect.fn("AWSComputeEnvironment")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSComputeEnvironmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -469,6 +471,7 @@ export const AWSComputeEnvironment = Effect.fn("AWSComputeEnvironment")(
         requestSchema: AWSComputeEnvironmentRequestSchema,
         outputsSchema: AWSComputeEnvironmentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -285,6 +286,7 @@ export const AWSCustomActionType = Effect.fn("AWSCustomActionType")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCustomActionTypeProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -299,6 +301,7 @@ export const AWSCustomActionType = Effect.fn("AWSCustomActionType")(
         requestSchema: AWSCustomActionTypeRequestSchema,
         outputsSchema: AWSCustomActionTypeOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -218,6 +219,7 @@ export const AWSLoadBalancerTlsCertificate = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLoadBalancerTlsCertificateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -232,6 +234,7 @@ export const AWSLoadBalancerTlsCertificate = Effect.fn(
       requestSchema: AWSLoadBalancerTlsCertificateRequestSchema,
       outputsSchema: AWSLoadBalancerTlsCertificateOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

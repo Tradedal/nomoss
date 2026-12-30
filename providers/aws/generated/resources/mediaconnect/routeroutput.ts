@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -684,6 +685,7 @@ export function createAWSRouterOutputDeclaration<Props>(
 export const AWSRouterOutput = Effect.fn("AWSRouterOutput")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRouterOutputProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -698,6 +700,7 @@ export const AWSRouterOutput = Effect.fn("AWSRouterOutput")(function* (input: {
       requestSchema: AWSRouterOutputRequestSchema,
       outputsSchema: AWSRouterOutputOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

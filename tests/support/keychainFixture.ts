@@ -5,10 +5,13 @@ import {
   Option,
   Record,
   Ref,
+  Schema,
   Sink,
+  String as Str,
   Stream,
+  Struct,
 } from "effect";
-import { ChildProcessSpawner } from "effect/process";
+import { type ChildProcess, ChildProcessSpawner } from "effect/process";
 import { MacOSKeychainStateSecretServiceLayer } from "../../src/core/state/stateSecretService.js";
 
 const keychainHandle = (value: Option.Option<string>) => {
@@ -43,25 +46,80 @@ const keychainHandle = (value: Option.Option<string>) => {
  *
  * @see ../../refs/effect/packages/effect/src/process/ChildProcessSpawner.ts (make and makeHandle)
  */
-export const keychainFixture = Effect.fnUntraced(function* () {
-  const secretStore = yield* Ref.make<Record<string, string>>({});
+export const keychainFixture = Effect.fnUntraced(function* (
+  initial: Readonly<Record<string, string>> = {},
+  grantAccess = true,
+) {
+  const secretStore = yield* Ref.make({
+    items: initial,
+    unlocked: Option.none<string>(),
+  });
   const keychain = ChildProcessSpawner.make((command) =>
     Match.value(command).pipe(
-      Match.tag("StandardCommand", ({ args }) => {
-        const key = String(args[args.indexOf("-a") + 1]);
-        return Match.value(args[0]).pipe(
-          Match.when("add-generic-password", () =>
-            Ref.update(
-              secretStore,
-              Record.set(key, String(args[args.indexOf("-w") + 1])),
+      Match.when({ _tag: "StandardCommand", args: ["-i"] }, ({ options }) => {
+        return Effect.gen(function* () {
+          const stdin = yield* Effect.fromOption(
+            Option.liftPredicate(
+              options.stdin,
+              (input): input is Extract<ChildProcess.CommandInput, object> =>
+                Stream.isStream(input),
             ),
+          );
+          const input = yield* stdin.pipe(Stream.decodeText(), Stream.mkString);
+          const [, name, service, hex] = yield* Effect.fromOption(
+            Str.match(
+              input,
+              /^add-generic-password -U -a (".*") -s (\S+) -X "([0-9a-f]*)"\n$/,
+            ),
+          );
+          const account = yield* Schema.decodeEffect(
+            Schema.fromJsonString(Schema.String),
+          )(name);
+          const value = yield* Schema.decodeEffect(Schema.StringFromHex)(hex);
+
+          yield* Ref.update(
+            secretStore,
+            Struct.evolve({
+              items: (items) =>
+                Record.set(items, `login/${service}/${account}`, `${value}\n`),
+            }),
+          );
+          return keychainHandle(Option.some(""));
+        }).pipe(
+          Effect.catch(() => Effect.succeed(keychainHandle(Option.none()))),
+        );
+      }),
+      Match.tag("StandardCommand", ({ args }) => {
+        const file = args.at(-1);
+        const item = `${args[args.indexOf("-s") + 1]}/${args[args.indexOf("-a") + 1]}`;
+        return Ref.modify(secretStore, (state) =>
+          Match.value({ operation: args[0], file, grantAccess }).pipe(
+            Match.when(
+              {
+                operation: "unlock-keychain",
+                file: Match.string,
+                grantAccess: true,
+              },
+              ({ file }) =>
+                [
+                  keychainHandle(Option.some("")),
+                  { ...state, unlocked: Option.some(file) },
+                ] as const,
+            ),
+            Match.when({ operation: "find-generic-password" }, () => {
+              const store = Match.value(
+                Option.exists(state.unlocked, (name) => name === file),
+              ).pipe(
+                Match.when(true, () => "nomoss"),
+                Match.orElse(() => "login"),
+              );
+              return [
+                keychainHandle(Record.get(state.items, `${store}/${item}`)),
+                state,
+              ] as const;
+            }),
+            Match.orElse(() => [keychainHandle(Option.none()), state] as const),
           ),
-          Match.when("find-generic-password", () => Effect.void),
-          Match.orElse(() =>
-            Effect.die(new Error("Unexpected Keychain operation")),
-          ),
-          Effect.andThen(Ref.get(secretStore)),
-          Effect.map((secrets) => keychainHandle(Record.get(secrets, key))),
         );
       }),
       Match.orElse(() => Effect.die(new Error("Expected a Keychain command"))),
@@ -69,7 +127,7 @@ export const keychainFixture = Effect.fnUntraced(function* () {
   );
 
   return MacOSKeychainStateSecretServiceLayer.pipe(
-    Layer.provide(
+    Layer.provideMerge(
       Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, keychain),
     ),
   );

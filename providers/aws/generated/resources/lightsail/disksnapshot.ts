@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -340,6 +341,7 @@ export function createAWSDiskSnapshotDeclaration<Props>(
 export const AWSDiskSnapshot = Effect.fn("AWSDiskSnapshot")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDiskSnapshotProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -354,6 +356,7 @@ export const AWSDiskSnapshot = Effect.fn("AWSDiskSnapshot")(function* (input: {
       requestSchema: AWSDiskSnapshotRequestSchema,
       outputsSchema: AWSDiskSnapshotOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

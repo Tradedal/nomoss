@@ -1,3 +1,4 @@
+import { AwsResourceDelete } from "@nomoss/aws-sdk-core/model";
 import {
   Array as Arr,
   Context,
@@ -359,6 +360,9 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
           ).pipe(Option.getOrUndefined);
 
           const operation: AwsOpenApiInvocation = {
+            resourceDelete: yield* Schema.decodeUnknownEffect(
+              Schema.UndefinedOr(AwsResourceDelete),
+            )(document["x-aws-resource-delete"]),
             hostPrefix: yield* Schema.decodeUnknownEffect(
               Schema.UndefinedOr(Schema.NonEmptyString),
             )(document["x-aws-host-prefix"]),

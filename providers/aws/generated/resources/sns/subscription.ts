@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -401,6 +402,7 @@ export function createAWSSubscriptionDeclaration<Props>(
 export const AWSSubscription = Effect.fn("AWSSubscription")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSubscriptionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -415,6 +417,7 @@ export const AWSSubscription = Effect.fn("AWSSubscription")(function* (input: {
       requestSchema: AWSSubscriptionRequestSchema,
       outputsSchema: AWSSubscriptionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

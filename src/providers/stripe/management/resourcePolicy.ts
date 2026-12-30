@@ -1,5 +1,5 @@
 import type { StripePayload } from "@nomoss/stripe-sdk";
-import { StripeClient } from "@nomoss/stripe-sdk";
+import { StripeClient, StripeRequestFilter } from "@nomoss/stripe-sdk";
 import {
   Array as Arr,
   Clock,
@@ -18,6 +18,7 @@ import {
   Tuple,
 } from "effect";
 import { SecureRandom } from "effect/crypto";
+import { ResourceDeletionPolicy } from "nomoss/core";
 import {
   ResourceCommand,
   ResourceCommandResult,
@@ -716,6 +717,15 @@ export const stripeResourcePolicyDefinition = <
   definition: StripeResourceConfiguration<Props, Outputs, State>,
 ) => ({
   annotation: readResourceSchemaAnnotation(definition.propsSchema),
+  removal: Option.fromUndefinedOr(definition.operations.remove).pipe(
+    Option.map((operation) => ({
+      name: operation.name,
+      values: definition.removalValues,
+      matches: (node: ResourceNode, payload: StripePayload) =>
+        Schema.is(definition.outputsSchema)(node.outputs) &&
+        Record.isSubrecord(definition.identify(node.outputs), payload),
+    })),
+  ),
   make: (schema: ResourceSchemaAnnotation) =>
     StripeResourcePolicy.use((policy) =>
       policy.makeResourceCommands(schema, definition),
@@ -756,6 +766,40 @@ export const stripeResourcePoliciesLayer = (
         }),
       );
 
-      return Context.mergeAll(...registrations);
+      const removals = Arr.getSomes(
+        Arr.map(definitions, ({ annotation, removal }) =>
+          Option.product(annotation, removal),
+        ),
+      );
+      return Context.mergeAll(...registrations).pipe(
+        Context.add(StripeRequestFilter, ({ operation, payload }) => {
+          const candidates = Arr.filter(
+            removals,
+            ([, rule]) =>
+              rule.name === operation.name &&
+              Record.isSubrecord(rule.values, payload),
+          );
+          return ResourceDeletionPolicy.checkRequest(
+            Option.liftPredicate(
+              candidates,
+              (rules) =>
+                operation.method === "DELETE" ||
+                Arr.isReadonlyArrayNonEmpty(rules),
+            ).pipe(
+              Option.map(
+                (rules) => (node: ResourceNode) =>
+                  Arr.some(
+                    rules,
+                    ([schema, rule]) =>
+                      schema.provider === node.schema.provider &&
+                      schema.service === node.schema.service &&
+                      schema.resource === node.schema.resource &&
+                      rule.matches(node, payload),
+                  ),
+              ),
+            ),
+          );
+        }),
+      );
     }),
   ).pipe(Layer.provide(stripeResourcePolicyLayer));

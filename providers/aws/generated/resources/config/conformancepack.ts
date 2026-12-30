@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -311,6 +312,7 @@ export const AWSConformancePack = Effect.fn("AWSConformancePack")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSConformancePackProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -325,6 +327,7 @@ export const AWSConformancePack = Effect.fn("AWSConformancePack")(
         requestSchema: AWSConformancePackRequestSchema,
         outputsSchema: AWSConformancePackOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

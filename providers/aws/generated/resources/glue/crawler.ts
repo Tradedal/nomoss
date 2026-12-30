@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -822,6 +823,7 @@ export function createAWSCrawlerDeclaration<Props>(
 export const AWSCrawler = Effect.fn("AWSCrawler")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCrawlerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -834,6 +836,7 @@ export const AWSCrawler = Effect.fn("AWSCrawler")(function* (input: {
       requestSchema: AWSCrawlerRequestSchema,
       outputsSchema: AWSCrawlerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

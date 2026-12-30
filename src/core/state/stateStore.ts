@@ -178,6 +178,32 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         changes.withPermits(1),
       );
 
+      const savedStacks = Stream.fromIterableEffect(storage.keys).pipe(
+        Stream.filter(Str.endsWith(".json")),
+        Stream.map(Str.replace(/\.json$/, "")),
+      );
+
+      /**
+       * The findOwnedResources method resolves a provider request without a
+       * stack name. It includes unfinished removals and keeps generations
+       * separate so a caller can reject ambiguous identities.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Stream.ts (mapEffect and runCollect)
+       */
+      const findOwnedResources = Effect.fn(
+        "ResourceStateStore.findOwnedResources",
+      )(
+        (matches: (node: ResourceNode) => boolean) =>
+          savedStacks.pipe(
+            Stream.mapEffect(readStateDocument),
+            Stream.map(ownedResources),
+            Stream.flattenIterable,
+            Stream.filter(matches),
+            Stream.runCollect,
+          ),
+        changes.withPermits(1),
+      );
+
       /**
        * An adoption can claim an existing provider object only when no other
        * stack in this store owns it or is applying a claim to it. Include
@@ -195,9 +221,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
           node: ResourceNode,
           matches: (candidate: ResourceNode) => boolean,
         ) =>
-          Stream.fromIterableEffect(storage.keys).pipe(
-            Stream.filter(Str.endsWith(".json")),
-            Stream.map(Str.replace(/\.json$/, "")),
+          savedStacks.pipe(
             Stream.mapEffect((owner) =>
               readStateDocument(owner).pipe(
                 Effect.map((states) => {
@@ -950,6 +974,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         currentResource,
         ownedResources,
         readSavedStates,
+        findOwnedResources,
         findResourceOwner,
         loadResourceStates,
         loadSnapshot,

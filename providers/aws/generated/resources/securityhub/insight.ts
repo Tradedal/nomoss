@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -974,6 +975,7 @@ export function createAWSInsightDeclaration<Props>(
 export const AWSInsight = Effect.fn("AWSInsight")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSInsightProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -986,6 +988,7 @@ export const AWSInsight = Effect.fn("AWSInsight")(function* (input: {
       requestSchema: AWSInsightRequestSchema,
       outputsSchema: AWSInsightOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

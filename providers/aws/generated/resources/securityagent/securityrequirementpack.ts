@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -200,6 +201,7 @@ export const AWSSecurityRequirementPack = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSecurityRequirementPackProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -214,6 +216,7 @@ export const AWSSecurityRequirementPack = Effect.fn(
       requestSchema: AWSSecurityRequirementPackRequestSchema,
       outputsSchema: AWSSecurityRequirementPackOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

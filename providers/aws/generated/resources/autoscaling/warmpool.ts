@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -151,6 +152,7 @@ export function createAWSWarmPoolDeclaration<Props>(
 export const AWSWarmPool = Effect.fn("AWSWarmPool")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWarmPoolProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -163,6 +165,7 @@ export const AWSWarmPool = Effect.fn("AWSWarmPool")(function* (input: {
       requestSchema: AWSWarmPoolRequestSchema,
       outputsSchema: AWSWarmPoolOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

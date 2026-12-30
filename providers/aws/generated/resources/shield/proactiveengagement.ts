@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -176,6 +177,7 @@ export const AWSProactiveEngagement = Effect.fn("AWSProactiveEngagement")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSProactiveEngagementProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -190,6 +192,7 @@ export const AWSProactiveEngagement = Effect.fn("AWSProactiveEngagement")(
         requestSchema: AWSProactiveEngagementRequestSchema,
         outputsSchema: AWSProactiveEngagementOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

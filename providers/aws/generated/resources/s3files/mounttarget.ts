@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -270,6 +271,7 @@ export function createAWSMountTargetDeclaration<Props>(
 export const AWSMountTarget = Effect.fn("AWSMountTarget")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMountTargetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -284,6 +286,7 @@ export const AWSMountTarget = Effect.fn("AWSMountTarget")(function* (input: {
       requestSchema: AWSMountTargetRequestSchema,
       outputsSchema: AWSMountTargetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -316,6 +317,7 @@ export const AWSDataIntegration = Effect.fn("AWSDataIntegration")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDataIntegrationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -330,6 +332,7 @@ export const AWSDataIntegration = Effect.fn("AWSDataIntegration")(
         requestSchema: AWSDataIntegrationRequestSchema,
         outputsSchema: AWSDataIntegrationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -2,10 +2,13 @@ import { assert, it } from "@effect/vitest";
 import { Effect } from "effect";
 import { AWSAccount } from "../../../../providers/aws/generated/resources/organizations/account.js";
 import { ResourceStackOperations } from "../../../../src/core/stack/resourceStackOperations.js";
-import { awsResourceTestLayer } from "../../../support/awsResourceTestLayer.js";
+import {
+  advanceAwsFixtureClock,
+  awsResourceTestLayer,
+} from "../../../support/awsResourceTestLayer.js";
 
 it.effect(
-  "A retry resumes an accepted account request after a denied status read",
+  "An account creation retries a conflict and resumes the accepted request after a denied status read",
   () =>
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
@@ -18,7 +21,9 @@ it.effect(
         }).pipe(Effect.map((account) => () => account.AccountId)),
       );
 
-      const failure = yield* stacks.apply(yield* declare).pipe(Effect.flip);
+      const failure = yield* stacks
+        .apply(yield* declare)
+        .pipe(Effect.flip, Effect.raceFirst(advanceAwsFixtureClock));
       assert.nestedPropertyVal(failure, "cause.code", "AccessDeniedException");
 
       const resumed = yield* stacks.apply(yield* declare);

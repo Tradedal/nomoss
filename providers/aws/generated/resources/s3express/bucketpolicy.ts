@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -146,6 +147,7 @@ export function createAWSBucketPolicyDeclaration<Props>(
 export const AWSBucketPolicy = Effect.fn("AWSBucketPolicy")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBucketPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -160,6 +162,7 @@ export const AWSBucketPolicy = Effect.fn("AWSBucketPolicy")(function* (input: {
       requestSchema: AWSBucketPolicyRequestSchema,
       outputsSchema: AWSBucketPolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

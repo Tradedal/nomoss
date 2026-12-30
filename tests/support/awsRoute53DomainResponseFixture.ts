@@ -46,6 +46,7 @@ const details = (id: string, names: ReadonlyArray<string>) =>
 export const makeAwsRoute53DomainResponseFixture = Effect.gen(function* () {
   const tags = yield* Ref.make("");
   const registrations = yield* Ref.make(0);
+  const statuses = yield* Ref.make<ReadonlyArray<string>>([]);
   const ambiguous = yield* Ref.make(false);
   const visible = yield* Ref.make(true);
   const responseLost = yield* Ref.make(false);
@@ -53,6 +54,9 @@ export const makeAwsRoute53DomainResponseFixture = Effect.gen(function* () {
   const register = Effect.fn("Route53DomainFixture.register")(() =>
     Ref.update(registrations, (count) => count + 1).pipe(
       Effect.andThen(Ref.get(responseLost)),
+      Effect.tap(() =>
+        Ref.set(statuses, ["SUBMITTED", "IN_PROGRESS", "SUCCESSFUL"]),
+      ),
       Effect.map((lost) =>
         Match.value(lost).pipe(
           Match.when(true, () =>
@@ -68,6 +72,40 @@ export const makeAwsRoute53DomainResponseFixture = Effect.gen(function* () {
       ),
     ),
   );
+
+  const operationDetail = Effect.fnUntraced(function* () {
+    const Status = yield* Ref.modify(statuses, (pending) =>
+      Arr.matchLeft(pending, {
+        onEmpty: () => ["SUCCESSFUL", pending] as const,
+        onNonEmpty: (status, rest) => [status, rest] as const,
+      }),
+    );
+    return Response.json({
+      OperationId: "operation-example",
+      DomainName: "example.test",
+      Type: "REGISTER_DOMAIN",
+      Status,
+    });
+  });
+
+  const domainDetail = Effect.fnUntraced(function* () {
+    const pending = yield* Ref.get(statuses);
+    return Arr.match(pending, {
+      onEmpty: () =>
+        Response.json({
+          DomainName: "EXAMPLE.TEST",
+          Nameservers: Arr.reverse(nameservers).map((name) => ({
+            Name: name.replace(/\.$/, "").toUpperCase(),
+          })),
+          AutoRenew: false,
+        }),
+      onNonEmpty: () =>
+        Response.json(
+          { __type: "InvalidInput", message: "Registration pending" },
+          { status: 400 },
+        ),
+    });
+  });
 
   const storeTags = Effect.fnUntraced(function* (bytes: Uint8Array) {
     const xml = new TextDecoder().decode(bytes);
@@ -138,27 +176,11 @@ export const makeAwsRoute53DomainResponseFixture = Effect.gen(function* () {
       path: url.pathname,
     }).pipe(
       Match.when({ target: "Route53Domains_v20140515.GetDomainDetail" }, () =>
-        Effect.succeed(
-          Response.json({
-            DomainName: "EXAMPLE.TEST",
-            Nameservers: Arr.reverse(nameservers).map((name) => ({
-              Name: name.replace(/\.$/, "").toUpperCase(),
-            })),
-            AutoRenew: false,
-          }),
-        ),
+        domainDetail(),
       ),
       Match.when(
         { target: "Route53Domains_v20140515.GetOperationDetail" },
-        () =>
-          Effect.succeed(
-            Response.json({
-              OperationId: "operation-example",
-              DomainName: "example.test",
-              Type: "REGISTER_DOMAIN",
-              Status: "SUCCESSFUL",
-            }),
-          ),
+        () => operationDetail(),
       ),
       Match.when({ target: "Route53Domains_v20140515.RegisterDomain" }, () =>
         register(),

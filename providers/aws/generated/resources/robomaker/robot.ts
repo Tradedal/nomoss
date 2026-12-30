@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -219,6 +220,7 @@ export function createAWSRobotDeclaration<Props>(
 export const AWSRobot = Effect.fn("AWSRobot")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRobotProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -229,6 +231,7 @@ export const AWSRobot = Effect.fn("AWSRobot")(function* (input: {
     requestSchema: AWSRobotRequestSchema,
     outputsSchema: AWSRobotOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSRobotResource = createAWSRobotDeclaration(

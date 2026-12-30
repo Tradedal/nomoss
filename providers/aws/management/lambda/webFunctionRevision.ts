@@ -13,7 +13,9 @@ import {
   AWSWebFunctionRevisionRequestSchema,
 } from "../../generated/resources/lambda/webfunctionrevision.js";
 import { resourceResponse } from "../resourceRequest.js";
+import { LambdaFunctionCode } from "./functionCode.js";
 import { makeLambdaPublication } from "./publication.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 import { webFunctionRequests } from "./webFunctionRequests.js";
 
 const identity = Schema.Struct({ FunctionArn: AwsArn, RevisionArn: AwsArn });
@@ -47,16 +49,16 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
       const model = yield* ResourceModel;
       const resources = yield* ResourceLifecycle;
       const publish = yield* makeLambdaPublication;
+      const code = yield* LambdaFunctionCode;
 
       const lifecycle = resources.forResource(
         {
           identity,
-          lookup: ({ FunctionArn, RevisionArn }) =>
+          lookup: (saved) =>
             lambda
-              .getWebFunctionRevision({
-                functionName: FunctionArn,
-                revisionId: RevisionArn,
-              })
+              .getWebFunctionRevision(
+                Struct.renameKeys(saved, lambdaIdentifierKeys),
+              )
               .pipe(
                 Effect.flatMap((reply) => decode(reply, {})),
                 Effect.asSome,
@@ -74,7 +76,7 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
               }),
           },
           confirmationFailure: ({ State, StateReason }) =>
-            Option.liftPredicate(StateReason, () => State === "FAILED").pipe(
+            Option.liftPredicate(StateReason, () => State === "Failed").pipe(
               Option.map(
                 (message) => new LambdaWebFunctionRevisionFailed({ message }),
               ),
@@ -89,9 +91,11 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
             node,
             AWSWebFunctionRevisionRequestSchema,
           );
+          const { codeConfig, runtimeConfig } = props.BuildConfig;
+          const location = yield* code.webCode(codeConfig);
           const request = yield* Schema.decodeEffect(
             webFunctionRequests.revision,
-          )(props);
+          )({ ...props, BuildConfig: { codeConfig: location, runtimeConfig } });
           const { observed } = yield* lifecycle.create(
             node,
             publish(
@@ -101,7 +105,7 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
             ).pipe(Effect.flatMap((reply) => decode(reply, {}))),
             {
               checkpoint: observation,
-              matches: (_, seen) => seen.State === "ACTIVE",
+              matches: (_, seen) => seen.State === "Active",
               definitiveRejection: AwsServiceError.hasCode(
                 "ValidationException",
                 "ConflictException",
@@ -116,10 +120,9 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
 
       const destroy = lifecycle.remove(({ identity }) =>
         lambda
-          .deleteWebFunctionRevision({
-            functionName: identity.FunctionArn,
-            revisionId: identity.RevisionArn,
-          })
+          .deleteWebFunctionRevision(
+            Struct.renameKeys(identity, lambdaIdentifierKeys),
+          )
           .pipe(
             Effect.asVoid,
             Effect.catchIf(missing, () => Effect.void),
@@ -144,5 +147,5 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
   static readonly layer = Layer.effect(
     LambdaWebFunctionRevisionPolicy,
     LambdaWebFunctionRevisionPolicy.make,
-  );
+  ).pipe(Layer.provide(LambdaFunctionCode.layer));
 }

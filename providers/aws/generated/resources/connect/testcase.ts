@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -282,6 +283,7 @@ export function createAWSTestCaseDeclaration<Props>(
 export const AWSTestCase = Effect.fn("AWSTestCase")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTestCaseProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -294,6 +296,7 @@ export const AWSTestCase = Effect.fn("AWSTestCase")(function* (input: {
       requestSchema: AWSTestCaseRequestSchema,
       outputsSchema: AWSTestCaseOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

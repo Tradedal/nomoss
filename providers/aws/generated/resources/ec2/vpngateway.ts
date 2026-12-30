@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -142,6 +143,7 @@ export function createAWSVPNGatewayDeclaration<Props>(
 export const AWSVPNGateway = Effect.fn("AWSVPNGateway")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVPNGatewayProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -156,6 +158,7 @@ export const AWSVPNGateway = Effect.fn("AWSVPNGateway")(function* (input: {
       requestSchema: AWSVPNGatewayRequestSchema,
       outputsSchema: AWSVPNGatewayOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

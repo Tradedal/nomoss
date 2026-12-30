@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -254,6 +255,7 @@ export const AWSReferenceStore = Effect.fn("AWSReferenceStore")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSReferenceStoreProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -268,6 +270,7 @@ export const AWSReferenceStore = Effect.fn("AWSReferenceStore")(
         requestSchema: AWSReferenceStoreRequestSchema,
         outputsSchema: AWSReferenceStoreOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -1304,6 +1305,7 @@ export function createAWSTopicRuleDeclaration<Props>(
 export const AWSTopicRule = Effect.fn("AWSTopicRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTopicRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1318,6 +1320,7 @@ export const AWSTopicRule = Effect.fn("AWSTopicRule")(function* (input: {
       requestSchema: AWSTopicRuleRequestSchema,
       outputsSchema: AWSTopicRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

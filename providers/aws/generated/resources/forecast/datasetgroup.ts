@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -186,6 +187,7 @@ export function createAWSDatasetGroupDeclaration<Props>(
 export const AWSDatasetGroup = Effect.fn("AWSDatasetGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDatasetGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -200,6 +202,7 @@ export const AWSDatasetGroup = Effect.fn("AWSDatasetGroup")(function* (input: {
       requestSchema: AWSDatasetGroupRequestSchema,
       outputsSchema: AWSDatasetGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

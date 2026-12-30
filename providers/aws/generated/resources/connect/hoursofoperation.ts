@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -478,6 +479,7 @@ export const AWSHoursOfOperation = Effect.fn("AWSHoursOfOperation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSHoursOfOperationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -492,6 +494,7 @@ export const AWSHoursOfOperation = Effect.fn("AWSHoursOfOperation")(
         requestSchema: AWSHoursOfOperationRequestSchema,
         outputsSchema: AWSHoursOfOperationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

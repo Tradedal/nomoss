@@ -1,10 +1,14 @@
 # Stack command configuration
 
-To deploy a Nomoss stack from an Effect CLI, register the [stack commands](stack-commands.md) with the resource declaration and the services that execute it. Give every command for that stack the same stack name and state store. Otherwise, `update` and `delete` may look for the previous deployment in the wrong place.
+Create `nomoss.run.ts` and export the result of `defineStack` from `nomoss/cli` as the default export. Give the stack a stable name, a `resources` Effect and a `runtime` Layer that supplies the stack operations and the services your resources need. Nomoss uses the name and the state store you supply to find the previous deployment.
+
+If your stack always uses the same services, supply the Layer directly. When the runtime depends on the deployment target, supply a function that returns a Layer. Nomoss passes the value of `--target` to that function, or `undefined` when you omit the flag.
+
+Run `yarn nomoss diff` beside the file to preview your changes. The [stack commands](stack-commands.md) load the module when you run an operation. State inspection and deletion use saved records without executing the `resources` Effect.
 
 The [SQS example](../../examples/queue/application.ts) names its stack `native-queue`. Its `resources` Effect declares the queue and returns a callback that reads `queue.QueueUrl`. Nomoss evaluates the callback after deployment, when AWS has assigned the URL, and returns it as the [stack output](../stacks.md#output-values-after-apply) `queueUrl`.
 
-## Stack registration
+## Embed stack commands in an application CLI
 
 In the [example CLI](../../examples/commands.ts), `withStackCommands` attaches the standard operations to an Effect command. `Command.provide` supplies the provider and local state to the same runtime that prepares and applies changes.
 

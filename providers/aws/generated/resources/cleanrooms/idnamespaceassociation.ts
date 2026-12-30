@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -282,6 +283,7 @@ export const AWSIdNamespaceAssociation = Effect.fn("AWSIdNamespaceAssociation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSIdNamespaceAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -296,6 +298,7 @@ export const AWSIdNamespaceAssociation = Effect.fn("AWSIdNamespaceAssociation")(
         requestSchema: AWSIdNamespaceAssociationRequestSchema,
         outputsSchema: AWSIdNamespaceAssociationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

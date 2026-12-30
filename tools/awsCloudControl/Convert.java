@@ -13,9 +13,12 @@ import software.amazon.smithy.protocol.traits.Rpcv2CborTrait;
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.build.FileManifest;
 import software.amazon.smithy.model.Model;
+import software.amazon.smithy.model.knowledge.BottomUpIndex;
+import software.amazon.smithy.model.knowledge.IdentifierBindingIndex;
 import software.amazon.smithy.model.knowledge.TopDownIndex;
 import software.amazon.smithy.model.loader.ModelAssembler;
 import software.amazon.smithy.model.node.Node;
+import software.amazon.smithy.model.node.ArrayNode;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
 import software.amazon.smithy.model.shapes.Shape;
@@ -157,7 +160,19 @@ public final class Convert {
 
     var result = prefix.map(pattern -> document.withMember("x-aws-host-prefix", pattern.toString()))
         .orElse(document);
-    return Node.prettyPrintJson(result) + "\n";
+    // The single-operation projection no longer contains the owning resource.
+    // Resolve its canonical delete and input members on the original model.
+    // See refs/smithy/docs/source-2.0/spec/service-types.rst (delete lifecycle)
+    // and refs/smithy/smithy-model (BottomUpIndex and IdentifierBindingIndex).
+    var deletion = BottomUpIndex.of(model).getResourceBinding(service, operation)
+        .filter(resource -> resource.getDelete().filter(operation::equals).isPresent())
+        .map(resource -> Node.objectNode()
+            .withMember("resource", resource.getId().getName())
+            .withMember("members", IdentifierBindingIndex.of(model)
+                .getOperationInputBindings(resource, operation).values().stream()
+                .sorted().map(Node::from).collect(ArrayNode.collect())));
+    return Node.prettyPrintJson(deletion.map(binding ->
+        result.withMember("x-aws-resource-delete", binding)).orElse(result)) + "\n";
   }
 
   /**

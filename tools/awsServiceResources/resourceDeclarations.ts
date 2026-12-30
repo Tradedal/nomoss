@@ -611,6 +611,12 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
             ),
             factory.createPropertySignature(
               undefined,
+              "lifecycle",
+              factory.createToken(ts.SyntaxKind.QuestionToken),
+              factory.createTypeReferenceNode("ResourceLifecycleOptions"),
+            ),
+            factory.createPropertySignature(
+              undefined,
               "props",
               undefined,
               factory.createTypeReferenceNode(`${name}Props`),
@@ -828,6 +834,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
         coreImport.addNamedImports([
           "ResourceDeclaration",
           { name: "ResourceEntity", isTypeOnly: true },
+          { name: "ResourceLifecycleOptions", isTypeOnly: true },
           "ResourceReferenceSchema",
         ]);
 

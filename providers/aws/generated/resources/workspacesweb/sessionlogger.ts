@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -331,6 +332,7 @@ export const AWSSessionLogger = Effect.fn("AWSSessionLogger")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSessionLoggerProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -345,6 +347,7 @@ export const AWSSessionLogger = Effect.fn("AWSSessionLogger")(
         requestSchema: AWSSessionLoggerRequestSchema,
         outputsSchema: AWSSessionLoggerOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -10,6 +10,7 @@ import {
   Predicate,
   Record,
   Schema,
+  String as Str,
   Struct,
 } from "effect";
 import type { AWSDistributionRequest } from "../../generated/resources/cloudfront/distribution.js";
@@ -285,9 +286,9 @@ export const distributionConfiguration = Effect.fn(
       CustomErrorResponses: items(
         Option.fromUndefinedOr(CustomErrorResponses).pipe(
           Option.map(
-            Arr.map((response) => ({
+            Arr.map(({ ResponseCode, ...response }) => ({
               ResponsePagePath: "",
-              ResponseCode: "",
+              ResponseCode: String(ResponseCode ?? ""),
               ...response,
             })),
           ),
@@ -342,6 +343,13 @@ const byOriginId = Order.mapInput(
 
 const orderedConfiguration = (config: CloudFront.DistributionConfig) =>
   Struct.evolve(config, {
+    CacheTagConfig: (tags) =>
+      Option.fromUndefinedOr(tags).pipe(
+        Option.map((value) =>
+          Struct.evolve(value, { HeaderName: Str.toLowerCase }),
+        ),
+        Option.getOrUndefined,
+      ),
     Aliases: (aliases) =>
       Option.fromUndefinedOr(aliases).pipe(
         Option.map((value) =>
@@ -356,12 +364,14 @@ const orderedConfiguration = (config: CloudFront.DistributionConfig) =>
   });
 
 /**
- * CloudFront returns aliases and origins in service order. Each behavior
- * selects its origin by ID. Cache behaviors retain their order because the first
- * matching path wins. AWS also supplies defaults for omitted settings.
+ * The distributionConfigurationMatches function checks whether CloudFront
+ * has applied the declared settings. CloudFront can reorder aliases and
+ * origins and return the cache tag header name in lowercase. Cache behavior
+ * order matters because CloudFront uses the first matching path.
  *
  * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (Origin.Id and CacheBehavior.PathPattern)
  * @see ../../../../refs/effect/packages/effect/src/Order.ts (mapInput)
+ * @see ../../../../refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (CacheTagConfig.HeaderName)
  */
 export const distributionConfigurationMatches = (
   expected: CloudFront.DistributionConfig,

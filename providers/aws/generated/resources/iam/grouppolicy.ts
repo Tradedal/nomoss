@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -187,6 +188,7 @@ export function createAWSGroupPolicyDeclaration<Props>(
 export const AWSGroupPolicy = Effect.fn("AWSGroupPolicy")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGroupPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -201,6 +203,7 @@ export const AWSGroupPolicy = Effect.fn("AWSGroupPolicy")(function* (input: {
       requestSchema: AWSGroupPolicyRequestSchema,
       outputsSchema: AWSGroupPolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -285,6 +286,7 @@ export function createAWSUsageProfileDeclaration<Props>(
 export const AWSUsageProfile = Effect.fn("AWSUsageProfile")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSUsageProfileProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -299,6 +301,7 @@ export const AWSUsageProfile = Effect.fn("AWSUsageProfile")(function* (input: {
       requestSchema: AWSUsageProfileRequestSchema,
       outputsSchema: AWSUsageProfileOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

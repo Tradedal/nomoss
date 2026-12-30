@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -593,6 +594,7 @@ export function createAWSNodegroupDeclaration<Props>(
 export const AWSNodegroup = Effect.fn("AWSNodegroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSNodegroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -607,6 +609,7 @@ export const AWSNodegroup = Effect.fn("AWSNodegroup")(function* (input: {
       requestSchema: AWSNodegroupRequestSchema,
       outputsSchema: AWSNodegroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

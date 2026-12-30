@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -1579,6 +1580,7 @@ export function createAWSDataProviderDeclaration<Props>(
 export const AWSDataProvider = Effect.fn("AWSDataProvider")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDataProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1593,6 +1595,7 @@ export const AWSDataProvider = Effect.fn("AWSDataProvider")(function* (input: {
       requestSchema: AWSDataProviderRequestSchema,
       outputsSchema: AWSDataProviderOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

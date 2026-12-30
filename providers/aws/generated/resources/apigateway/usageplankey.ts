@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -174,6 +175,7 @@ export function createAWSUsagePlanKeyDeclaration<Props>(
 export const AWSUsagePlanKey = Effect.fn("AWSUsagePlanKey")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSUsagePlanKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -188,6 +190,7 @@ export const AWSUsagePlanKey = Effect.fn("AWSUsagePlanKey")(function* (input: {
       requestSchema: AWSUsagePlanKeyRequestSchema,
       outputsSchema: AWSUsagePlanKeyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

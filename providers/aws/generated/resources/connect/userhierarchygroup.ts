@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -214,6 +215,7 @@ export const AWSUserHierarchyGroup = Effect.fn("AWSUserHierarchyGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSUserHierarchyGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -228,6 +230,7 @@ export const AWSUserHierarchyGroup = Effect.fn("AWSUserHierarchyGroup")(
         requestSchema: AWSUserHierarchyGroupRequestSchema,
         outputsSchema: AWSUserHierarchyGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

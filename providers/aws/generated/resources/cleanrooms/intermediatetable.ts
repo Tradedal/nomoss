@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -408,6 +409,7 @@ export const AWSIntermediateTable = Effect.fn("AWSIntermediateTable")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSIntermediateTableProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -422,6 +424,7 @@ export const AWSIntermediateTable = Effect.fn("AWSIntermediateTable")(
         requestSchema: AWSIntermediateTableRequestSchema,
         outputsSchema: AWSIntermediateTableOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

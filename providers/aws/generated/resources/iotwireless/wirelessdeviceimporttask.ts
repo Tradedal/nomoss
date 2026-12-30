@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -322,6 +323,7 @@ export const AWSWirelessDeviceImportTask = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWirelessDeviceImportTaskProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -336,6 +338,7 @@ export const AWSWirelessDeviceImportTask = Effect.fn(
       requestSchema: AWSWirelessDeviceImportTaskRequestSchema,
       outputsSchema: AWSWirelessDeviceImportTaskOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

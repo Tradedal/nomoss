@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -184,6 +185,7 @@ export const AWSClusterSubnetGroup = Effect.fn("AWSClusterSubnetGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSClusterSubnetGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -198,6 +200,7 @@ export const AWSClusterSubnetGroup = Effect.fn("AWSClusterSubnetGroup")(
         requestSchema: AWSClusterSubnetGroupRequestSchema,
         outputsSchema: AWSClusterSubnetGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

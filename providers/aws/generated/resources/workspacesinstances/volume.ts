@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -214,6 +215,7 @@ export function createAWSVolumeDeclaration<Props>(
 export const AWSVolume = Effect.fn("AWSVolume")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVolumeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -226,6 +228,7 @@ export const AWSVolume = Effect.fn("AWSVolume")(function* (input: {
       requestSchema: AWSVolumeRequestSchema,
       outputsSchema: AWSVolumeOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -455,6 +456,7 @@ export function createAWSStateMachineDeclaration<Props>(
 export const AWSStateMachine = Effect.fn("AWSStateMachine")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStateMachineProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -469,6 +471,7 @@ export const AWSStateMachine = Effect.fn("AWSStateMachine")(function* (input: {
       requestSchema: AWSStateMachineRequestSchema,
       outputsSchema: AWSStateMachineOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

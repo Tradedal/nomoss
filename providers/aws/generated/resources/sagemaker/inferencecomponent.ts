@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -584,6 +585,7 @@ export const AWSInferenceComponent = Effect.fn("AWSInferenceComponent")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSInferenceComponentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -598,6 +600,7 @@ export const AWSInferenceComponent = Effect.fn("AWSInferenceComponent")(
         requestSchema: AWSInferenceComponentRequestSchema,
         outputsSchema: AWSInferenceComponentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

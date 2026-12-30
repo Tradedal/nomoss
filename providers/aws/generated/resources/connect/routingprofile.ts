@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -362,6 +363,7 @@ export const AWSRoutingProfile = Effect.fn("AWSRoutingProfile")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRoutingProfileProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -376,6 +378,7 @@ export const AWSRoutingProfile = Effect.fn("AWSRoutingProfile")(
         requestSchema: AWSRoutingProfileRequestSchema,
         outputsSchema: AWSRoutingProfileOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

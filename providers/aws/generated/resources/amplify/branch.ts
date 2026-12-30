@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -304,6 +305,7 @@ export function createAWSBranchDeclaration<Props>(
 export const AWSBranch = Effect.fn("AWSBranch")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBranchProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -316,6 +318,7 @@ export const AWSBranch = Effect.fn("AWSBranch")(function* (input: {
       requestSchema: AWSBranchRequestSchema,
       outputsSchema: AWSBranchOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

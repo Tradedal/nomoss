@@ -2,7 +2,9 @@ import {
   CreateWebFunctionEndpointRequest,
   CreateWebFunctionRequest,
   CreateWebFunctionRevisionRequest,
+  PutResourcePolicyRequest,
 } from "@nomoss/aws-sdk/lambda-web/schemas";
+import { Struct } from "effect";
 import { resourceRequest } from "../resourceRequest.js";
 
 /**
@@ -14,6 +16,11 @@ import { resourceRequest } from "../resourceRequest.js";
  * @see ../resourceRequest.ts (resourceRequest)
  */
 export const webFunctionRequests = {
+  policy: resourceRequest(
+    PutResourcePolicyRequest.mapFields((fields) =>
+      Struct.omit(fields, ["RevisionId"]),
+    ),
+  ),
   function: resourceRequest(CreateWebFunctionRequest),
   revision: resourceRequest(CreateWebFunctionRevisionRequest),
   endpoint: resourceRequest(CreateWebFunctionEndpointRequest),

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -75,10 +76,31 @@ const RuntimeConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "RuntimeConfig" });
 
-const BuildConfig = Schema.Struct({
-  codeConfig: CodeConfig,
+const ResourceInputProperties = Schema.Struct({
+  codeConfig: Schema.Union([
+    CodeConfig,
+    Schema.Struct({
+      _tag: Schema.Literal("Asset"),
+      source: Schema.Union([
+        Schema.Struct({
+          _tag: Schema.Literal("File"),
+          path: Schema.String.check(Schema.isMinLength(1)),
+          preserveInternalLinks: Schema.optionalKey(Schema.Boolean),
+        }),
+        Schema.Struct({
+          _tag: Schema.Literal("Build"),
+          path: Schema.String.check(Schema.isMinLength(1)),
+          platform: Schema.Literals(["node", "browser", "neutral"]),
+          target: Schema.String.check(Schema.isMinLength(1)),
+          format: Schema.Literals(["esm", "cjs"]),
+          external: Schema.Array(Schema.String),
+        }),
+      ]),
+      digest: Schema.optionalKey(Schema.String.check(Schema.isMinLength(1))),
+    }),
+  ]),
   runtimeConfig: RuntimeConfig,
-}).annotate({ identifier: "BuildConfig" });
+});
 
 const EnvironmentVariables = Schema.Record(
   Schema.String,
@@ -122,11 +144,31 @@ const TelemetryConfig = Schema.Struct({
 }).annotate({ identifier: "TelemetryConfig" });
 
 const ServiceConfig = Schema.Struct({
-  executionRoleArn: Schema.String.check(
-    Schema.isMinCodePoints(20),
-    Schema.isMaxCodePoints(2048),
-    resourcePattern_5,
-  ),
+  executionRoleArn: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("iam"),
+          resource: Schema.Literal("role"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Arn"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.check(
+      Schema.isMinCodePoints(20),
+      Schema.isMaxCodePoints(2048),
+      resourcePattern_5,
+    ),
+  ]),
   timeoutSeconds: Schema.optionalKey(
     Schema.Finite.check(
       Schema.isGreaterThanOrEqualTo(3),
@@ -266,7 +308,7 @@ export const AWSWebFunctionRevisionPropsSchema = annotateResourceSchema(
         resourcePattern_7,
       ),
     ),
-    BuildConfig: BuildConfig,
+    BuildConfig: ResourceInputProperties,
     ServiceConfig: ServiceConfig,
   }),
   AWSWebFunctionRevisionResourceSchema,
@@ -317,7 +359,7 @@ export const AWSWebFunctionRevisionRequestSchema = Schema.Struct({
       resourcePattern_7,
     ),
   ),
-  BuildConfig: BuildConfig,
+  BuildConfig: ResourceInputProperties,
   ServiceConfig: ServiceConfig_1,
 });
 
@@ -458,6 +500,7 @@ export const AWSWebFunctionRevision = Effect.fn("AWSWebFunctionRevision")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSWebFunctionRevisionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -472,6 +515,7 @@ export const AWSWebFunctionRevision = Effect.fn("AWSWebFunctionRevision")(
         requestSchema: AWSWebFunctionRevisionRequestSchema,
         outputsSchema: AWSWebFunctionRevisionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

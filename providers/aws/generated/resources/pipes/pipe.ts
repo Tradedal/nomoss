@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -2003,6 +2004,7 @@ export function createAWSPipeDeclaration<Props>(
 export const AWSPipe = Effect.fn("AWSPipe")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPipeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -2013,6 +2015,7 @@ export const AWSPipe = Effect.fn("AWSPipe")(function* (input: {
     requestSchema: AWSPipeRequestSchema,
     outputsSchema: AWSPipeOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSPipeResource = createAWSPipeDeclaration(

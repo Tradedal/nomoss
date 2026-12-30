@@ -110,6 +110,7 @@ export const awsBootstrap = ({
     },
     assetBucketName: `nomoss-${qualifier}-assets-${account}-${region}`,
     assetKeyPrefix: `nomoss/${qualifier}/lambda/`,
+    webAssetKeyPrefix: `nomoss/${qualifier}/lambda/web/`,
   };
 };
 

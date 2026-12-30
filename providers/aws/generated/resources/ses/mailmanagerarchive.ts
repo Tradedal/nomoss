@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -224,6 +225,7 @@ export const AWSMailManagerArchive = Effect.fn("AWSMailManagerArchive")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSMailManagerArchiveProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -238,6 +240,7 @@ export const AWSMailManagerArchive = Effect.fn("AWSMailManagerArchive")(
         requestSchema: AWSMailManagerArchiveRequestSchema,
         outputsSchema: AWSMailManagerArchiveOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

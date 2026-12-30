@@ -101,11 +101,6 @@
       "type": "build"
     },
     {
-      "name": "@nomoss/cms",
-      "version": "workspace:*",
-      "type": "build"
-    },
-    {
       "name": "@nomoss/dxfeed-sdk",
       "version": "workspace:*",
       "type": "build"
@@ -213,6 +208,11 @@
       "name": "effect",
       "version": "4.2.1",
       "type": "peer"
+    },
+    {
+      "name": "@cedar-policy/cedar-wasm",
+      "version": "4.11.1",
+      "type": "runtime"
     },
     {
       "name": "@effect/platform-node",

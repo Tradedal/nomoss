@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -951,6 +952,7 @@ export const AWSAutomationRule = Effect.fn("AWSAutomationRule")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAutomationRuleProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -965,6 +967,7 @@ export const AWSAutomationRule = Effect.fn("AWSAutomationRule")(
         requestSchema: AWSAutomationRuleRequestSchema,
         outputsSchema: AWSAutomationRuleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -168,6 +169,7 @@ export function createAWSLabelDeclaration<Props>(
 export const AWSLabel = Effect.fn("AWSLabel")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLabelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -178,6 +180,7 @@ export const AWSLabel = Effect.fn("AWSLabel")(function* (input: {
     requestSchema: AWSLabelRequestSchema,
     outputsSchema: AWSLabelOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSLabelResource = createAWSLabelDeclaration(

@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -225,6 +226,7 @@ export const AWSChannelPlacementGroup = Effect.fn("AWSChannelPlacementGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSChannelPlacementGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -239,6 +241,7 @@ export const AWSChannelPlacementGroup = Effect.fn("AWSChannelPlacementGroup")(
         requestSchema: AWSChannelPlacementGroupRequestSchema,
         outputsSchema: AWSChannelPlacementGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

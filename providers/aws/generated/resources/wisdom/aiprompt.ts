@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -309,6 +310,7 @@ export function createAWSAIPromptDeclaration<Props>(
 export const AWSAIPrompt = Effect.fn("AWSAIPrompt")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAIPromptProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -321,6 +323,7 @@ export const AWSAIPrompt = Effect.fn("AWSAIPrompt")(function* (input: {
       requestSchema: AWSAIPromptRequestSchema,
       outputsSchema: AWSAIPromptOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

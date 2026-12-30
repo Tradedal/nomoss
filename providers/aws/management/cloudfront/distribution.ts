@@ -298,6 +298,11 @@ export class CloudFrontDistributionPolicy extends Context.Service<CloudFrontDist
         const DistributionConfig = yield* Schema.decodeEffect(
           Schema.toType(CloudFront.DistributionConfig),
         )({
+          // UpdateDistribution requires an empty DefaultRootObject to clear
+          // a filename the stack previously managed. A retained or newly
+          // declared filename overrides this default. See
+          // refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (DistributionConfig.DefaultRootObject).
+          DefaultRootObject: "",
           ...retained,
           ...desired.configuration,
         });

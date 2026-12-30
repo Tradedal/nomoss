@@ -2,6 +2,7 @@ import { Effect } from "effect";
 import packageManifest from "nomoss/package.json" with { type: "json" };
 
 export {
+  defineStack,
   nomossCliCommand,
   stackCommandRuntimeLayer,
   stackCommands,

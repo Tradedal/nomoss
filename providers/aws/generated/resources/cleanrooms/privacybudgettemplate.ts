@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -280,6 +281,7 @@ export const AWSPrivacyBudgetTemplate = Effect.fn("AWSPrivacyBudgetTemplate")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSPrivacyBudgetTemplateProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -294,6 +296,7 @@ export const AWSPrivacyBudgetTemplate = Effect.fn("AWSPrivacyBudgetTemplate")(
         requestSchema: AWSPrivacyBudgetTemplateRequestSchema,
         outputsSchema: AWSPrivacyBudgetTemplateOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

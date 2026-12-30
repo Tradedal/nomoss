@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -128,6 +129,7 @@ export function createAWSAPNSChannelDeclaration<Props>(
 export const AWSAPNSChannel = Effect.fn("AWSAPNSChannel")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAPNSChannelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -142,6 +144,7 @@ export const AWSAPNSChannel = Effect.fn("AWSAPNSChannel")(function* (input: {
       requestSchema: AWSAPNSChannelRequestSchema,
       outputsSchema: AWSAPNSChannelOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

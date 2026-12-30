@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -367,6 +368,7 @@ export function createAWSIPAMPoolDeclaration<Props>(
 export const AWSIPAMPool = Effect.fn("AWSIPAMPool")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIPAMPoolProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -379,6 +381,7 @@ export const AWSIPAMPool = Effect.fn("AWSIPAMPool")(function* (input: {
       requestSchema: AWSIPAMPoolRequestSchema,
       outputsSchema: AWSIPAMPoolOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -194,6 +195,7 @@ export const AWSGroupMembership = Effect.fn("AWSGroupMembership")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSGroupMembershipProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -208,6 +210,7 @@ export const AWSGroupMembership = Effect.fn("AWSGroupMembership")(
         requestSchema: AWSGroupMembershipRequestSchema,
         outputsSchema: AWSGroupMembershipOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

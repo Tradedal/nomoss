@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -300,6 +301,7 @@ export function createAWSVPCCidrBlockDeclaration<Props>(
 export const AWSVPCCidrBlock = Effect.fn("AWSVPCCidrBlock")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVPCCidrBlockProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -314,6 +316,7 @@ export const AWSVPCCidrBlock = Effect.fn("AWSVPCCidrBlock")(function* (input: {
       requestSchema: AWSVPCCidrBlockRequestSchema,
       outputsSchema: AWSVPCCidrBlockOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

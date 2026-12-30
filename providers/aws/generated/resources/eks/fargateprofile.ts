@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -211,6 +212,7 @@ export const AWSFargateProfile = Effect.fn("AWSFargateProfile")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSFargateProfileProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -225,6 +227,7 @@ export const AWSFargateProfile = Effect.fn("AWSFargateProfile")(
         requestSchema: AWSFargateProfileRequestSchema,
         outputsSchema: AWSFargateProfileOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

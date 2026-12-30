@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -253,6 +254,7 @@ export function createAWSStageDeclaration<Props>(
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -263,6 +265,7 @@ export const AWSStage = Effect.fn("AWSStage")(function* (input: {
     requestSchema: AWSStageRequestSchema,
     outputsSchema: AWSStageOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSStageResource = createAWSStageDeclaration(

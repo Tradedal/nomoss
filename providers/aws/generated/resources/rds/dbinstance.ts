@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -1705,6 +1706,7 @@ export function createAWSDBInstanceDeclaration<Props>(
 export const AWSDBInstance = Effect.fn("AWSDBInstance")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDBInstanceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1719,6 +1721,7 @@ export const AWSDBInstance = Effect.fn("AWSDBInstance")(function* (input: {
       requestSchema: AWSDBInstanceRequestSchema,
       outputsSchema: AWSDBInstanceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

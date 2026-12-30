@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -229,6 +230,7 @@ export const AWSHostedZoneAssociation = Effect.fn("AWSHostedZoneAssociation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSHostedZoneAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -243,6 +245,7 @@ export const AWSHostedZoneAssociation = Effect.fn("AWSHostedZoneAssociation")(
         requestSchema: AWSHostedZoneAssociationRequestSchema,
         outputsSchema: AWSHostedZoneAssociationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

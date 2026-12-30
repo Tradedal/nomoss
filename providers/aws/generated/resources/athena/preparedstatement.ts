@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -189,6 +190,7 @@ export const AWSPreparedStatement = Effect.fn("AWSPreparedStatement")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSPreparedStatementProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -203,6 +205,7 @@ export const AWSPreparedStatement = Effect.fn("AWSPreparedStatement")(
         requestSchema: AWSPreparedStatementRequestSchema,
         outputsSchema: AWSPreparedStatementOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

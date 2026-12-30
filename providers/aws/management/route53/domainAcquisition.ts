@@ -1,8 +1,5 @@
 import { makeRegisterDomain } from "@nomoss/aws-sdk/route-53-domains";
-import {
-  OperationId,
-  RegisterDomainRequest,
-} from "@nomoss/aws-sdk/route-53-domains/schemas";
+import { OperationId } from "@nomoss/aws-sdk/route-53-domains/schemas";
 import { AwsSingleAttempt } from "@nomoss/aws-sdk-core/http-transport";
 import { Context, Effect, FileSystem, Layer, Option, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
@@ -12,18 +9,49 @@ import {
   domainSelection,
   registeredDomainName,
 } from "./domains.js";
+import {
+  registrationAuthorization,
+  registrationRequest,
+} from "./registrationRequest.js";
 
 const selection = domainSelection.pipe(
   Schema.fieldsAssign({
-    authorization: Schema.Literal("register-domain"),
-    request: RegisterDomainRequest.mapFields((fields) => ({
+    authorization: registrationAuthorization,
+    request: registrationRequest.mapFields((fields) => ({
       ...fields,
       DomainName: registeredDomainName,
-      Consent: Schema.requiredKey(fields.Consent),
-      AutoRenew: Schema.requiredKey(fields.AutoRenew),
     })),
   }),
 );
+
+/**
+ * Callers of the makeRegistrationSubmission effect must verify the account
+ * and record the authorized attempt before submission. RegisterDomain has
+ * no idempotency token. Check the operation history after a lost response
+ * because another submission could incur another charge.
+ *
+ * @see ../../../../refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json (RegisterDomainRequest and RegisterDomainResponse.OperationId)
+ */
+export const makeRegistrationSubmission = Effect.gen(function* () {
+  const register = yield* makeRegisterDomain();
+
+  return Effect.fn("Route53Domains.submit")(function* (
+    request: typeof registrationRequest.Type,
+  ) {
+    return yield* register(request).pipe(
+      Effect.provideService(AwsSingleAttempt, true),
+      Effect.flatMap(({ OperationId: id }) =>
+        Schema.decodeUnknownEffect(OperationId.check(Schema.isNonEmpty()))(id),
+      ),
+      Effect.mapError(
+        () =>
+          new DomainRegistrationRejected({
+            message: `Route 53 Domains did not return a usable receipt for ${request.DomainName}. Check AWS operation history before taking further action.`,
+          }),
+      ),
+    );
+  });
+});
 
 const directory = ".nomoss/route53-domains";
 const receipt = Schema.fromJsonString(
@@ -49,7 +77,7 @@ export class DomainAcquisition extends Context.Service<DomainAcquisition>()(
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const registrations = yield* DomainRegistrations;
-      const register = yield* makeRegisterDomain();
+      const submit = yield* makeRegistrationSubmission;
 
       const journalPath = ({
         account,
@@ -132,20 +160,7 @@ export class DomainAcquisition extends Context.Service<DomainAcquisition>()(
           ),
         );
 
-        const operationId = yield* register(selected.request).pipe(
-          Effect.provideService(AwsSingleAttempt, true),
-          Effect.flatMap(({ OperationId: id }) =>
-            Schema.decodeUnknownEffect(OperationId.check(Schema.isNonEmpty()))(
-              id,
-            ),
-          ),
-          Effect.mapError(
-            () =>
-              new DomainRegistrationRejected({
-                message: `Route 53 Domains did not return a usable receipt for ${selected.domainName}. Check AWS operation history before taking further action.`,
-              }),
-          ),
-        );
+        const operationId = yield* submit(selected.request);
         const result = {
           account: selected.account,
           domainName: selected.domainName,

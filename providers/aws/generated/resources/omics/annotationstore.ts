@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -395,6 +396,7 @@ export const AWSAnnotationStore = Effect.fn("AWSAnnotationStore")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAnnotationStoreProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -409,6 +411,7 @@ export const AWSAnnotationStore = Effect.fn("AWSAnnotationStore")(
         requestSchema: AWSAnnotationStoreRequestSchema,
         outputsSchema: AWSAnnotationStoreOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

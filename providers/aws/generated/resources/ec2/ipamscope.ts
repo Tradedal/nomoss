@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -237,6 +238,7 @@ export function createAWSIPAMScopeDeclaration<Props>(
 export const AWSIPAMScope = Effect.fn("AWSIPAMScope")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIPAMScopeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -251,6 +253,7 @@ export const AWSIPAMScope = Effect.fn("AWSIPAMScope")(function* (input: {
       requestSchema: AWSIPAMScopeRequestSchema,
       outputsSchema: AWSIPAMScopeOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

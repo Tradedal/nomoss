@@ -511,6 +511,9 @@ declare module "effect/Schema" {
   }
 }
 
+const lifecycleSchema = Schema.Struct({ protected: Schema.Boolean });
+export type ResourceLifecycleOptions = typeof lifecycleSchema.Type;
+
 /**
  * The ResourceNodeSchema schema retains request relationships alongside the
  * provider identity and outputs needed for later mutations. Its generation
@@ -530,6 +533,12 @@ export const ResourceNodeSchema = Schema.Struct({
   adoption: Schema.optionalKey(Schema.JsonObject),
   /** A saved true value releases ownership on removal without deleting the provider object. */
   retainOnDelete: Schema.optionalKey(Schema.Boolean),
+  lifecycle: Schema.optionalKey(
+    Schema.Union([
+      lifecycleSchema,
+      lifecycleSchema.pipe(Schema.encodeKeys({ protected: "preventDestroy" })),
+    ]),
+  ),
   cloudControlIdentifier: Schema.optionalKey(Schema.NonEmptyString),
   relationships: Schema.optionalKey(Schema.Array(ResourceRelationshipSchema)),
   dependencyLogicalIds: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
@@ -539,6 +548,22 @@ export const ResourceNodeSchema = Schema.Struct({
 });
 
 export type ResourceNode = Schema.Schema.Type<typeof ResourceNodeSchema>;
+
+const lifecycleOptions = Context.Reference<ResourceNode["lifecycle"]>(
+  "nomoss/core/resource/model/lifecycleOptions",
+  { defaultValue: () => undefined },
+);
+
+/**
+ * The withLifecycle function applies the protection setting to resources
+ * registered by the enclosed declaration. The saved instance keeps the
+ * setting after the declaration disappears.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Effect.ts (provideService)
+ */
+export const withLifecycle = (
+  options: NonNullable<ResourceNode["lifecycle"]>,
+) => Effect.provideService(lifecycleOptions, options);
 
 /**
  * The selectResourceOutput function follows a path in validated outputs. A missing
@@ -696,6 +721,7 @@ export const PlanAction = Data.taggedEnum<PlanAction>();
  * update succeeds. Explicit teardown uses its own removal order.
  */
 export type ResourcePlan = {
+  readonly protectionChanges?: ReadonlyArray<ResourceNode>;
   readonly createOrUpdate: ReadonlyArray<ReadonlyArray<PlanAction>>;
   readonly delete: ReadonlyArray<ReadonlyArray<PlanAction>>;
   readonly deleteAfterUpdate?: ReadonlyArray<ReadonlyArray<PlanAction>>;
@@ -1024,6 +1050,7 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
         >(input: {
           readonly key: ResourceKey;
           readonly retainOnDelete?: boolean | undefined;
+          readonly lifecycle?: ResourceLifecycleOptions | undefined;
           readonly propsSchema: PropsSchema;
           readonly outputsSchema: OutputsSchema;
           readonly requestSchema?: Schema.Schema<Schema.Json> | undefined;
@@ -1063,12 +1090,21 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
           );
 
           const relationships = relationshipsFromProps(resourceProps);
-          const declaration = {
+          const base = {
             key: input.key,
             schema,
             props: resourceProps,
             outputs: resourceOutputs,
           };
+          const declaration = Option.match(
+            Option.fromUndefinedOr(
+              input.lifecycle ?? (yield* lifecycleOptions),
+            ),
+            {
+              onNone: () => base,
+              onSome: (lifecycle) => Struct.assign(base, { lifecycle }),
+            },
+          );
           const removal = Option.match(
             Option.fromUndefinedOr(input.retainOnDelete),
             {

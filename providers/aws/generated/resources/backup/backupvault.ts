@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -245,6 +246,7 @@ export function createAWSBackupVaultDeclaration<Props>(
 export const AWSBackupVault = Effect.fn("AWSBackupVault")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBackupVaultProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -259,6 +261,7 @@ export const AWSBackupVault = Effect.fn("AWSBackupVault")(function* (input: {
       requestSchema: AWSBackupVaultRequestSchema,
       outputsSchema: AWSBackupVaultOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

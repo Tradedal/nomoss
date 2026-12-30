@@ -33,6 +33,7 @@ import {
   AWSWebFunctionEndpointRequestSchema,
 } from "../../generated/resources/lambda/webfunctionendpoint.js";
 import { resourceResponse } from "../resourceRequest.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 import { webFunctionRequests } from "./webFunctionRequests.js";
 
 const identity = Schema.Struct({ FunctionArn: AwsArn, EndpointArn: AwsArn });
@@ -71,9 +72,9 @@ const matches = (
   request: typeof updateRequest.Type,
   seen: typeof observation.Type,
 ) =>
-  seen.State === "ACTIVE" &&
-  seen.UpdateStatus !== "IN_PROGRESS" &&
-  seen.UpdateStatus !== "FAILED" &&
+  seen.State === "Active" &&
+  seen.UpdateStatus !== "InProgress" &&
+  seen.UpdateStatus !== "Failed" &&
   (request.authType === undefined ||
     request.authType === seen.Settings?.authType) &&
   (request.description === undefined ||
@@ -107,12 +108,11 @@ export class LambdaWebFunctionEndpointPolicy extends Context.Service<LambdaWebFu
       const lifecycle = resources.forResource(
         {
           identity,
-          lookup: ({ FunctionArn, EndpointArn }) =>
+          lookup: (saved) =>
             lambda
-              .getWebFunctionEndpoint({
-                functionName: FunctionArn,
-                endpointName: EndpointArn,
-              })
+              .getWebFunctionEndpoint(
+                Struct.renameKeys(saved, lambdaIdentifierKeys),
+              )
               .pipe(
                 Effect.flatMap((reply) => decode(reply, { Settings: reply })),
                 Effect.asSome,
@@ -133,7 +133,7 @@ export class LambdaWebFunctionEndpointPolicy extends Context.Service<LambdaWebFu
             Option.liftPredicate(
               seen,
               ({ State, UpdateStatus }) =>
-                State === "FAILED" || UpdateStatus === "FAILED",
+                State === "Failed" || UpdateStatus === "Failed",
             ).pipe(
               Option.map(
                 ({ StateReason, UpdateStatusReason, EndpointArn }) =>
@@ -276,10 +276,9 @@ export class LambdaWebFunctionEndpointPolicy extends Context.Service<LambdaWebFu
 
       const destroy = lifecycle.remove(({ identity }) =>
         lambda
-          .deleteWebFunctionEndpoint({
-            functionName: identity.FunctionArn,
-            endpointName: identity.EndpointArn,
-          })
+          .deleteWebFunctionEndpoint(
+            Struct.renameKeys(identity, lambdaIdentifierKeys),
+          )
           .pipe(
             Effect.asVoid,
             Effect.catchIf(missing, () => Effect.void),

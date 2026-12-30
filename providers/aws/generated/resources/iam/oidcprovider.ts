@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -159,6 +160,7 @@ export function createAWSOIDCProviderDeclaration<Props>(
 export const AWSOIDCProvider = Effect.fn("AWSOIDCProvider")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSOIDCProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -173,6 +175,7 @@ export const AWSOIDCProvider = Effect.fn("AWSOIDCProvider")(function* (input: {
       requestSchema: AWSOIDCProviderRequestSchema,
       outputsSchema: AWSOIDCProviderOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

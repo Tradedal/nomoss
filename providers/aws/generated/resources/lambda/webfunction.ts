@@ -8,7 +8,9 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -44,22 +46,22 @@ const resourcePattern_6 = Schema.isPattern(
 );
 
 const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp("^([a-z]{2,}-){2,}[0-9]$", "u"),
+);
+
+const resourcePattern_8 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9 _\\.:/=+\\-@]*$", "u"),
+);
+
+const resourcePattern_9 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9 _\\.:/=+\\-@]+$", "u"),
+);
+
+const resourcePattern_10 = Schema.isPattern(
   new globalThis.RegExp(
     "^arn:(aws[a-z-]*):kms:[a-z0-9-]+:[0-9]{12}:key\\/[a-z0-9-]+$",
     "u",
   ),
-);
-
-const resourcePattern_8 = Schema.isPattern(
-  new globalThis.RegExp("^([a-z]{2,}-){2,}[0-9]$", "u"),
-);
-
-const resourcePattern_9 = Schema.isPattern(
-  new globalThis.RegExp("^[a-zA-Z0-9 _\\.:/=+\\-@]*$", "u"),
-);
-
-const resourcePattern_10 = Schema.isPattern(
-  new globalThis.RegExp("^[a-zA-Z0-9 _\\.:/=+\\-@]+$", "u"),
 );
 
 const S3Object = Schema.Struct({
@@ -86,10 +88,31 @@ const RuntimeConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "RuntimeConfig" });
 
-const BuildConfig = Schema.Struct({
-  codeConfig: CodeConfig,
+const ResourceInputProperties = Schema.Struct({
+  codeConfig: Schema.Union([
+    CodeConfig,
+    Schema.Struct({
+      _tag: Schema.Literal("Asset"),
+      source: Schema.Union([
+        Schema.Struct({
+          _tag: Schema.Literal("File"),
+          path: Schema.String.check(Schema.isMinLength(1)),
+          preserveInternalLinks: Schema.optionalKey(Schema.Boolean),
+        }),
+        Schema.Struct({
+          _tag: Schema.Literal("Build"),
+          path: Schema.String.check(Schema.isMinLength(1)),
+          platform: Schema.Literals(["node", "browser", "neutral"]),
+          target: Schema.String.check(Schema.isMinLength(1)),
+          format: Schema.Literals(["esm", "cjs"]),
+          external: Schema.Array(Schema.String),
+        }),
+      ]),
+      digest: Schema.optionalKey(Schema.String.check(Schema.isMinLength(1))),
+    }),
+  ]),
   runtimeConfig: RuntimeConfig,
-}).annotate({ identifier: "BuildConfig" });
+});
 
 const EnvironmentVariables = Schema.Record(
   Schema.String,
@@ -133,11 +156,31 @@ const TelemetryConfig = Schema.Struct({
 }).annotate({ identifier: "TelemetryConfig" });
 
 const ServiceConfig = Schema.Struct({
-  executionRoleArn: Schema.String.check(
-    Schema.isMinCodePoints(20),
-    Schema.isMaxCodePoints(2048),
-    resourcePattern_5,
-  ),
+  executionRoleArn: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("iam"),
+          resource: Schema.Literal("role"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["Arn"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.check(
+      Schema.isMinCodePoints(20),
+      Schema.isMaxCodePoints(2048),
+      resourcePattern_5,
+    ),
+  ]),
   timeoutSeconds: Schema.optionalKey(
     Schema.Finite.check(
       Schema.isGreaterThanOrEqualTo(3),
@@ -160,21 +203,6 @@ const ServiceConfig = Schema.Struct({
   environmentVariables: Schema.optionalKey(EnvironmentVariables),
   telemetryConfig: Schema.optionalKey(TelemetryConfig),
 }).annotate({ identifier: "ServiceConfig" });
-
-const RevisionConfig = Schema.Struct({
-  description: Schema.optionalKey(
-    Schema.String.check(Schema.isMaxCodePoints(256)),
-  ),
-  kmsKeyArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20),
-      Schema.isMaxCodePoints(2048),
-      resourcePattern_7,
-    ),
-  ),
-  buildConfig: BuildConfig,
-  serviceConfig: ServiceConfig,
-}).annotate({ identifier: "RevisionConfig" });
 
 const EndpointType = Schema.String.annotate({ identifier: "EndpointType" });
 
@@ -215,7 +243,7 @@ const EndpointConfig = Schema.Struct({
       Schema.String.check(
         Schema.isMinLength(1),
         Schema.isMaxCodePoints(50),
-        resourcePattern_8,
+        resourcePattern_7,
       ),
     ).check(Schema.isMinLength(1), Schema.isMaxLength(100), Schema.isUnique()),
   ),
@@ -226,9 +254,9 @@ const EndpointConfig = Schema.Struct({
 const Tags = Schema.Record(
   Schema.String,
   Schema.Union([
-    Schema.String.check(Schema.isMaxCodePoints(256), resourcePattern_9),
+    Schema.String.check(Schema.isMaxCodePoints(256), resourcePattern_8),
     ResourceOutputSchema(
-      Schema.String.check(Schema.isMaxCodePoints(256), resourcePattern_9),
+      Schema.String.check(Schema.isMaxCodePoints(256), resourcePattern_8),
     ).annotate({ expected: "ResourceOutput" }),
   ]),
 ).check(
@@ -238,7 +266,7 @@ const Tags = Schema.Record(
     Schema.String.check(
       Schema.isMinLength(1),
       Schema.isMaxCodePoints(128),
-      resourcePattern_10,
+      resourcePattern_9,
     ),
   ).annotate({
     expected: "an object with property names matching the schema",
@@ -291,24 +319,9 @@ const ServiceConfig_1 = Schema.Struct({
   telemetryConfig: Schema.optionalKey(TelemetryConfig),
 }).annotate({ identifier: "ServiceConfig_1" });
 
-const RevisionConfig_1 = Schema.Struct({
-  description: Schema.optionalKey(
-    Schema.String.check(Schema.isMaxCodePoints(256)),
-  ),
-  kmsKeyArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20),
-      Schema.isMaxCodePoints(2048),
-      resourcePattern_7,
-    ),
-  ),
-  buildConfig: BuildConfig,
-  serviceConfig: ServiceConfig_1,
-}).annotate({ identifier: "RevisionConfig_1" });
-
 const Tags_1 = Schema.Record(
   Schema.String,
-  Schema.String.check(Schema.isMaxCodePoints(256), resourcePattern_9),
+  Schema.String.check(Schema.isMaxCodePoints(256), resourcePattern_8),
 ).check(
   Schema.isMinProperties(0),
   Schema.isMaxProperties(200),
@@ -316,7 +329,7 @@ const Tags_1 = Schema.Record(
     Schema.String.check(
       Schema.isMinLength(1),
       Schema.isMaxCodePoints(128),
-      resourcePattern_10,
+      resourcePattern_9,
     ),
   ).annotate({
     expected: "an object with property names matching the schema",
@@ -348,7 +361,22 @@ export const AWSWebFunctionPropsSchema = annotateResourceSchema(
       Schema.isMinLength(1),
       Schema.isMaxCodePoints(256),
     ),
-    RevisionConfig: Schema.optionalKey(RevisionConfig),
+    RevisionConfig: Schema.optionalKey(
+      Schema.Struct({
+        description: Schema.optionalKey(
+          Schema.String.check(Schema.isMaxCodePoints(256)),
+        ),
+        kmsKeyArn: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isMinCodePoints(20),
+            Schema.isMaxCodePoints(2048),
+            resourcePattern_10,
+          ),
+        ),
+        buildConfig: ResourceInputProperties,
+        serviceConfig: ServiceConfig,
+      }),
+    ),
     EndpointConfig: Schema.optionalKey(EndpointConfig),
     Tags: Schema.optionalKey(Tags),
   }),
@@ -375,7 +403,22 @@ export const AWSWebFunctionRequestSchema = Schema.Struct({
     Schema.isMinLength(1),
     Schema.isMaxCodePoints(256),
   ),
-  RevisionConfig: Schema.optionalKey(RevisionConfig_1),
+  RevisionConfig: Schema.optionalKey(
+    Schema.Struct({
+      description: Schema.optionalKey(
+        Schema.String.check(Schema.isMaxCodePoints(256)),
+      ),
+      kmsKeyArn: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(20),
+          Schema.isMaxCodePoints(2048),
+          resourcePattern_10,
+        ),
+      ),
+      buildConfig: ResourceInputProperties,
+      serviceConfig: ServiceConfig_1,
+    }),
+  ),
   EndpointConfig: Schema.optionalKey(EndpointConfig),
   Tags: Schema.optionalKey(Tags_1),
 });
@@ -490,6 +533,7 @@ export function createAWSWebFunctionDeclaration<Props>(
 export const AWSWebFunction = Effect.fn("AWSWebFunction")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWebFunctionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -504,6 +548,7 @@ export const AWSWebFunction = Effect.fn("AWSWebFunction")(function* (input: {
       requestSchema: AWSWebFunctionRequestSchema,
       outputsSchema: AWSWebFunctionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

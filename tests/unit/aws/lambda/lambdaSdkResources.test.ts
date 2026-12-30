@@ -1,18 +1,20 @@
 import { assert, it } from "@effect/vitest";
 import { makeLambdaMicroVMsClient } from "@nomoss/aws-sdk/lambda-microvms";
 import { makeLambdaWebClient } from "@nomoss/aws-sdk/lambda-web";
-import { Effect, Match, Option, Struct } from "effect";
+import { Effect, Layer, Match, Option, Struct } from "effect";
 import { AWSMicrovm } from "../../../../providers/aws/generated/resources/lambda/microvm.js";
 import { AWSMicrovmImage } from "../../../../providers/aws/generated/resources/lambda/microvmimage.js";
 import { AWSWebFunction } from "../../../../providers/aws/generated/resources/lambda/webfunction.js";
 import { AWSWebFunctionEndpoint } from "../../../../providers/aws/generated/resources/lambda/webfunctionendpoint.js";
 import { AWSWebFunctionRevision } from "../../../../providers/aws/generated/resources/lambda/webfunctionrevision.js";
+import { withLifecycle } from "../../../../src/core/resource/model.js";
 import { ResourceStackOperations } from "../../../../src/core/stack/resourceStackOperations.js";
 import { ResourceStateStore } from "../../../../src/core/state/stateStore.js";
 import {
   advanceAwsFixtureClock,
   awsLambdaResourceTestLayer,
 } from "../../../support/awsResourceTestLayer.js";
+import { deploymentPolicy } from "../../../support/resourcePolicy.js";
 
 const role = "arn:aws:iam::123456789012:role/reports-operator";
 const webReports = Effect.fnUntraced(function* (release: "preview" | "public") {
@@ -101,6 +103,40 @@ it.effect(
     }).pipe(
       Effect.raceFirst(advanceAwsFixtureClock),
       Effect.provide(awsLambdaResourceTestLayer),
+    ),
+);
+
+it.effect(
+  "A direct delete must identify the parent function and respect protection on its live route",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const web = yield* makeLambdaWebClient;
+      const stack = yield* stacks.Stack(
+        "protected-reports",
+        webReports("preview").pipe(withLifecycle({ protected: true })),
+      );
+      const { outputs } = yield* stacks.apply(stack);
+      const route = {
+        functionName: outputs.functionArn,
+        endpointName: outputs.routeArn,
+      };
+
+      const wrongParent = yield* Effect.flip(
+        web.deleteWebFunctionEndpoint({ ...route, functionName: "other" }),
+      );
+      assert.match(String(wrongParent), /Cannot identify/);
+      const denied = yield* Effect.flip(web.deleteWebFunctionEndpoint(route));
+      assert.match(String(denied), /preventDestroy.*LiveReports/);
+      const live = yield* web.getWebFunctionEndpoint(route);
+      assert.strictEqual(live.domainName, outputs.domain);
+    }).pipe(
+      Effect.raceFirst(advanceAwsFixtureClock),
+      Effect.provide(
+        deploymentPolicy("prod").pipe(
+          Layer.provideMerge(awsLambdaResourceTestLayer),
+        ),
+      ),
     ),
 );
 

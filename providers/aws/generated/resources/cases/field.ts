@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -258,6 +259,7 @@ export function createAWSFieldDeclaration<Props>(
 export const AWSField = Effect.fn("AWSField")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFieldProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -268,6 +270,7 @@ export const AWSField = Effect.fn("AWSField")(function* (input: {
     requestSchema: AWSFieldRequestSchema,
     outputsSchema: AWSFieldOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSFieldResource = createAWSFieldDeclaration(

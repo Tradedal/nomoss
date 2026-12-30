@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -197,6 +198,7 @@ export function createAWSArchiveDeclaration<Props>(
 export const AWSArchive = Effect.fn("AWSArchive")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSArchiveProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -209,6 +211,7 @@ export const AWSArchive = Effect.fn("AWSArchive")(function* (input: {
       requestSchema: AWSArchiveRequestSchema,
       outputsSchema: AWSArchiveOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

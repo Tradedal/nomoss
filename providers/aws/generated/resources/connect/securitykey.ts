@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -200,6 +201,7 @@ export function createAWSSecurityKeyDeclaration<Props>(
 export const AWSSecurityKey = Effect.fn("AWSSecurityKey")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSecurityKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -214,6 +216,7 @@ export const AWSSecurityKey = Effect.fn("AWSSecurityKey")(function* (input: {
       requestSchema: AWSSecurityKeyRequestSchema,
       outputsSchema: AWSSecurityKeyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

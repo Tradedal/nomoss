@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -432,6 +433,7 @@ export function createAWSPartnershipDeclaration<Props>(
 export const AWSPartnership = Effect.fn("AWSPartnership")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPartnershipProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -446,6 +448,7 @@ export const AWSPartnership = Effect.fn("AWSPartnership")(function* (input: {
       requestSchema: AWSPartnershipRequestSchema,
       outputsSchema: AWSPartnershipOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

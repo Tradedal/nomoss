@@ -856,6 +856,12 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
       ) {
         const module = project.createSourceFile("resourceDeclarations.ts");
         module.addImportDeclarations([
+          {
+            moduleSpecifier: "nomoss/core",
+            namedImports: [
+              { name: "ResourceLifecycleOptions", isTypeOnly: true },
+            ],
+          },
           { moduleSpecifier: "effect", namedImports: ["Effect", "Schema"] },
           {
             moduleSpecifier: "nomoss/core/resource/resourceGraphBuilder",
@@ -918,6 +924,12 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
               "logicalId",
               undefined,
               factory.createKeywordTypeNode(ts.SyntaxKind.StringKeyword),
+            ),
+            factory.createPropertySignature(
+              [factory.createModifier(ts.SyntaxKind.ReadonlyKeyword)],
+              "lifecycle",
+              factory.createToken(ts.SyntaxKind.QuestionToken),
+              factory.createTypeReferenceNode("ResourceLifecycleOptions"),
             ),
             factory.createPropertySignature(
               [factory.createModifier(ts.SyntaxKind.ReadonlyKeyword)],

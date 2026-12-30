@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -247,6 +248,7 @@ export function createAWSPortalDeclaration<Props>(
 export const AWSPortal = Effect.fn("AWSPortal")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPortalProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -259,6 +261,7 @@ export const AWSPortal = Effect.fn("AWSPortal")(function* (input: {
       requestSchema: AWSPortalRequestSchema,
       outputsSchema: AWSPortalOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

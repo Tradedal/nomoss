@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -192,6 +193,7 @@ export const AWSVPCDHCPOptionsAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVPCDHCPOptionsAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -206,6 +208,7 @@ export const AWSVPCDHCPOptionsAssociation = Effect.fn(
       requestSchema: AWSVPCDHCPOptionsAssociationRequestSchema,
       outputsSchema: AWSVPCDHCPOptionsAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

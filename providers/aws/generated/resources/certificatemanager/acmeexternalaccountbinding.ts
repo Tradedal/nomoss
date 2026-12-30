@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -173,6 +174,7 @@ export const AWSAcmeExternalAccountBinding = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAcmeExternalAccountBindingProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -187,6 +189,7 @@ export const AWSAcmeExternalAccountBinding = Effect.fn(
       requestSchema: AWSAcmeExternalAccountBindingRequestSchema,
       outputsSchema: AWSAcmeExternalAccountBindingOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -245,6 +246,7 @@ export const AWSAlarmMuteRule = Effect.fn("AWSAlarmMuteRule")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAlarmMuteRuleProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -259,6 +261,7 @@ export const AWSAlarmMuteRule = Effect.fn("AWSAlarmMuteRule")(
         requestSchema: AWSAlarmMuteRuleRequestSchema,
         outputsSchema: AWSAlarmMuteRuleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

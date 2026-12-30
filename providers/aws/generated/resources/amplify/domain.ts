@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -369,6 +370,7 @@ export function createAWSDomainDeclaration<Props>(
 export const AWSDomain = Effect.fn("AWSDomain")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDomainProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -381,6 +383,7 @@ export const AWSDomain = Effect.fn("AWSDomain")(function* (input: {
       requestSchema: AWSDomainRequestSchema,
       outputsSchema: AWSDomainOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -145,6 +146,7 @@ export const AWSDataQualityRuleset = Effect.fn("AWSDataQualityRuleset")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDataQualityRulesetProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -159,6 +161,7 @@ export const AWSDataQualityRuleset = Effect.fn("AWSDataQualityRuleset")(
         requestSchema: AWSDataQualityRulesetRequestSchema,
         outputsSchema: AWSDataQualityRulesetOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

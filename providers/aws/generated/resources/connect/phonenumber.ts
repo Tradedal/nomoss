@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -230,6 +231,7 @@ export function createAWSPhoneNumberDeclaration<Props>(
 export const AWSPhoneNumber = Effect.fn("AWSPhoneNumber")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPhoneNumberProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -244,6 +246,7 @@ export const AWSPhoneNumber = Effect.fn("AWSPhoneNumber")(function* (input: {
       requestSchema: AWSPhoneNumberRequestSchema,
       outputsSchema: AWSPhoneNumberOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

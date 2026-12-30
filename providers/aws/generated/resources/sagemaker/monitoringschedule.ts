@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -1001,6 +1002,7 @@ export const AWSMonitoringSchedule = Effect.fn("AWSMonitoringSchedule")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSMonitoringScheduleProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -1015,6 +1017,7 @@ export const AWSMonitoringSchedule = Effect.fn("AWSMonitoringSchedule")(
         requestSchema: AWSMonitoringScheduleRequestSchema,
         outputsSchema: AWSMonitoringScheduleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

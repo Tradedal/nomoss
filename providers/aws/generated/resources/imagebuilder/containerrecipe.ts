@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -521,6 +522,7 @@ export const AWSContainerRecipe = Effect.fn("AWSContainerRecipe")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSContainerRecipeProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -535,6 +537,7 @@ export const AWSContainerRecipe = Effect.fn("AWSContainerRecipe")(
         requestSchema: AWSContainerRecipeRequestSchema,
         outputsSchema: AWSContainerRecipeOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

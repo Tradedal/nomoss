@@ -80,7 +80,7 @@ export const makeAwsLambdaWebResponseFixture = Effect.fn(
     const resource = {
       functionName,
       functionArn,
-      state: "ACTIVE",
+      state: "Active",
       stateReason: "",
       updatedAt: time,
       createdAt: time,
@@ -111,7 +111,7 @@ export const makeAwsLambdaWebResponseFixture = Effect.fn(
         functionArn,
         revisionId,
         revisionArn,
-        state: "ACTIVE",
+        state: "Active",
         stateReason: "",
         createdAt: time,
       };
@@ -169,7 +169,7 @@ export const makeAwsLambdaWebResponseFixture = Effect.fn(
         autoDeploymentMode: props.autoDeploymentMode ?? "Disabled",
         revisionWeights: props.revisionWeights ?? [],
         regions: props.regions ?? [region],
-        state: "ACTIVE",
+        state: "Active",
         stateReason: "",
         regionalEndpoints: {},
         createdAt: time,
@@ -197,7 +197,7 @@ export const makeAwsLambdaWebResponseFixture = Effect.fn(
       Option.match(HashMap.get(values, arn), {
         onNone: () => [absent(), values],
         onSome: (previous) => {
-          const route = { ...previous, ...props, updateStatus: "SUCCESSFUL" };
+          const route = { ...previous, ...props, updateStatus: "Successful" };
 
           return [
             Response.json(route, { status: 202 }),

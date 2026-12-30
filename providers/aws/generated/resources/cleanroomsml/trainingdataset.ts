@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -282,6 +283,7 @@ export const AWSTrainingDataset = Effect.fn("AWSTrainingDataset")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSTrainingDatasetProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -296,6 +298,7 @@ export const AWSTrainingDataset = Effect.fn("AWSTrainingDataset")(
         requestSchema: AWSTrainingDatasetRequestSchema,
         outputsSchema: AWSTrainingDatasetOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

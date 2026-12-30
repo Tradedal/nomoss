@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -154,6 +155,7 @@ export const AWSThreatIntelSet = Effect.fn("AWSThreatIntelSet")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSThreatIntelSetProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -168,6 +170,7 @@ export const AWSThreatIntelSet = Effect.fn("AWSThreatIntelSet")(
         requestSchema: AWSThreatIntelSetRequestSchema,
         outputsSchema: AWSThreatIntelSetOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -636,6 +637,7 @@ export function createAWSMethodDeclaration<Props>(
 export const AWSMethod = Effect.fn("AWSMethod")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMethodProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -648,6 +650,7 @@ export const AWSMethod = Effect.fn("AWSMethod")(function* (input: {
       requestSchema: AWSMethodRequestSchema,
       outputsSchema: AWSMethodOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

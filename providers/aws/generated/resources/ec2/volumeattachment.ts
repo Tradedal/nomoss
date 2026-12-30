@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -206,6 +207,7 @@ export const AWSVolumeAttachment = Effect.fn("AWSVolumeAttachment")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSVolumeAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -220,6 +222,7 @@ export const AWSVolumeAttachment = Effect.fn("AWSVolumeAttachment")(
         requestSchema: AWSVolumeAttachmentRequestSchema,
         outputsSchema: AWSVolumeAttachmentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

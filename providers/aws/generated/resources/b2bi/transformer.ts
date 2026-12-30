@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -697,6 +698,7 @@ export function createAWSTransformerDeclaration<Props>(
 export const AWSTransformer = Effect.fn("AWSTransformer")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTransformerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -711,6 +713,7 @@ export const AWSTransformer = Effect.fn("AWSTransformer")(function* (input: {
       requestSchema: AWSTransformerRequestSchema,
       outputsSchema: AWSTransformerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

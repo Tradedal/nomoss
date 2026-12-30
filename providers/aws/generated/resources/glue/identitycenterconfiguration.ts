@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -193,6 +194,7 @@ export const AWSIdentityCenterConfiguration = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIdentityCenterConfigurationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -207,6 +209,7 @@ export const AWSIdentityCenterConfiguration = Effect.fn(
       requestSchema: AWSIdentityCenterConfigurationRequestSchema,
       outputsSchema: AWSIdentityCenterConfigurationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

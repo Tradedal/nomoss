@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -450,6 +451,7 @@ export const AWSNetworkInsightsAnalysis = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSNetworkInsightsAnalysisProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -464,6 +466,7 @@ export const AWSNetworkInsightsAnalysis = Effect.fn(
       requestSchema: AWSNetworkInsightsAnalysisRequestSchema,
       outputsSchema: AWSNetworkInsightsAnalysisOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

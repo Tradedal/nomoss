@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -350,6 +351,7 @@ export const AWSBrowserProfile = Effect.fn("AWSBrowserProfile")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSBrowserProfileProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -364,6 +366,7 @@ export const AWSBrowserProfile = Effect.fn("AWSBrowserProfile")(
         requestSchema: AWSBrowserProfileRequestSchema,
         outputsSchema: AWSBrowserProfileOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

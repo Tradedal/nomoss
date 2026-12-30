@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -306,6 +307,7 @@ export const AWSInstanceSnapshot = Effect.fn("AWSInstanceSnapshot")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSInstanceSnapshotProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -320,6 +322,7 @@ export const AWSInstanceSnapshot = Effect.fn("AWSInstanceSnapshot")(
         requestSchema: AWSInstanceSnapshotRequestSchema,
         outputsSchema: AWSInstanceSnapshotOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

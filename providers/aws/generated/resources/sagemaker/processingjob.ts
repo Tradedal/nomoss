@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -981,6 +982,7 @@ export const AWSProcessingJob = Effect.fn("AWSProcessingJob")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSProcessingJobProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -995,6 +997,7 @@ export const AWSProcessingJob = Effect.fn("AWSProcessingJob")(
         requestSchema: AWSProcessingJobRequestSchema,
         outputsSchema: AWSProcessingJobOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

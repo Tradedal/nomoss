@@ -1713,6 +1713,10 @@
       "stableOutputsOnUpdate": ["FunctionArn"]
     },
     {
+      "sdk": "AWS::Lambda::WebFunctionResourcePolicy",
+      "management": { "module": "lambda/webFunctionResourcePolicy", "export": "LambdaWebFunctionResourcePolicy" }
+    },
+    {
       "sdk": "AWS::Lambda::WebFunctionRevision",
       "management": { "module": "lambda/webFunctionRevision", "export": "LambdaWebFunctionRevisionPolicy" }
     },
@@ -2853,7 +2857,17 @@
         "export": "CloudFrontOriginAccessControlPolicy"
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
-      "sha256": "8da07949408f364515b8078c1801f9247969775521be31a920cb51126ce9e214"
+      "sha256": "8da07949408f364515b8078c1801f9247969775521be31a920cb51126ce9e214",
+      "corrections": [
+        {
+          "id": "cloudfront-web-function-signing",
+          "reason": "CloudFront requires always-amz-auth to sign requests to Lambda Web Functions. The CloudFront API includes this value in OriginAccessControlSigningBehaviors.",
+          "op": "replace",
+          "path": ["definitions", "OriginAccessControlConfig", "properties", "SigningBehavior", "pattern"],
+          "expected": "^(never|no-override|always)$",
+          "value": "^(never|no-override|always|always-amz-auth)$"
+        }
+      ]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originrequestpolicy.json",
@@ -2908,6 +2922,15 @@
       },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "41baab245d4ae1412f5dad2bafec29c3b600f4a3a1d3c001c1dea665fd4d6106"
+    },
+    {
+      "sdk": "AWS::Route53Domains::RegisteredDomain",
+      "management": {
+        "module": "route53/registeredDomain",
+        "export": "RegisteredDomainPolicy"
+      },
+      "stateSecretInputKeys": ["ExpectedAccountId", "AdminContact", "RegistrantContact", "TechContact", "BillingContact"],
+      "stateSecretOutputKeys": ["AccountId"]
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-healthcheck.json",
@@ -4093,8 +4116,25 @@
         ]
       }
     },
+    "AWS::Lambda::WebFunction": {
+      "relationships": {
+        "RevisionConfig/serviceConfig/executionRoleArn": [
+          { "cloudformationType": "AWS::IAM::Role", "propertyPath": "/properties/Arn" }
+        ]
+      }
+    },
+    "AWS::Lambda::WebFunctionResourcePolicy": {
+      "relationships": {
+        "ResourceArn": [
+          { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
+        ]
+      }
+    },
     "AWS::Lambda::WebFunctionRevision": {
       "relationships": {
+        "ServiceConfig/executionRoleArn": [
+          { "cloudformationType": "AWS::IAM::Role", "propertyPath": "/properties/Arn" }
+        ],
         "FunctionName": [
           { "cloudformationType": "AWS::Lambda::WebFunction", "propertyPath": "/properties/FunctionArn" }
         ]

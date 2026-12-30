@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -244,6 +245,7 @@ export const AWSStreamConsumer = Effect.fn("AWSStreamConsumer")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSStreamConsumerProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -258,6 +260,7 @@ export const AWSStreamConsumer = Effect.fn("AWSStreamConsumer")(
         requestSchema: AWSStreamConsumerRequestSchema,
         outputsSchema: AWSStreamConsumerOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

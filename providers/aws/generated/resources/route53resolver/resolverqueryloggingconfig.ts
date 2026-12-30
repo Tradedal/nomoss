@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -344,6 +345,7 @@ export const AWSResolverQueryLoggingConfig = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSResolverQueryLoggingConfigProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -358,6 +360,7 @@ export const AWSResolverQueryLoggingConfig = Effect.fn(
       requestSchema: AWSResolverQueryLoggingConfigRequestSchema,
       outputsSchema: AWSResolverQueryLoggingConfigOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

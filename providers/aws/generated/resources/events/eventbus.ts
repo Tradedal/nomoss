@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -222,6 +223,7 @@ export function createAWSEventBusDeclaration<Props>(
 export const AWSEventBus = Effect.fn("AWSEventBus")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEventBusProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -234,6 +236,7 @@ export const AWSEventBus = Effect.fn("AWSEventBus")(function* (input: {
       requestSchema: AWSEventBusRequestSchema,
       outputsSchema: AWSEventBusOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -268,6 +269,7 @@ export function createAWSBillingGroupDeclaration<Props>(
 export const AWSBillingGroup = Effect.fn("AWSBillingGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBillingGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -282,6 +284,7 @@ export const AWSBillingGroup = Effect.fn("AWSBillingGroup")(function* (input: {
       requestSchema: AWSBillingGroupRequestSchema,
       outputsSchema: AWSBillingGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

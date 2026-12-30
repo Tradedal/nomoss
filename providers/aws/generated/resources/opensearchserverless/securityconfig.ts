@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -283,6 +284,7 @@ export const AWSSecurityConfig = Effect.fn("AWSSecurityConfig")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSecurityConfigProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -297,6 +299,7 @@ export const AWSSecurityConfig = Effect.fn("AWSSecurityConfig")(
         requestSchema: AWSSecurityConfigRequestSchema,
         outputsSchema: AWSSecurityConfigOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

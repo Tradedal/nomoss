@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -198,6 +199,7 @@ export function createAWSStoredQueryDeclaration<Props>(
 export const AWSStoredQuery = Effect.fn("AWSStoredQuery")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStoredQueryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -212,6 +214,7 @@ export const AWSStoredQuery = Effect.fn("AWSStoredQuery")(function* (input: {
       requestSchema: AWSStoredQueryRequestSchema,
       outputsSchema: AWSStoredQueryOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -376,6 +377,7 @@ export function createAWSRecipeDeclaration<Props>(
 export const AWSRecipe = Effect.fn("AWSRecipe")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRecipeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -388,6 +390,7 @@ export const AWSRecipe = Effect.fn("AWSRecipe")(function* (input: {
       requestSchema: AWSRecipeRequestSchema,
       outputsSchema: AWSRecipeOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

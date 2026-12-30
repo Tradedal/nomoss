@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -702,6 +703,7 @@ export function createAWSGuardrailDeclaration<Props>(
 export const AWSGuardrail = Effect.fn("AWSGuardrail")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGuardrailProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -716,6 +718,7 @@ export const AWSGuardrail = Effect.fn("AWSGuardrail")(function* (input: {
       requestSchema: AWSGuardrailRequestSchema,
       outputsSchema: AWSGuardrailOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

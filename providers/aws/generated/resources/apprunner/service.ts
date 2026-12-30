@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -701,6 +702,7 @@ export function createAWSServiceDeclaration<Props>(
 export const AWSService = Effect.fn("AWSService")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSServiceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -713,6 +715,7 @@ export const AWSService = Effect.fn("AWSService")(function* (input: {
       requestSchema: AWSServiceRequestSchema,
       outputsSchema: AWSServiceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

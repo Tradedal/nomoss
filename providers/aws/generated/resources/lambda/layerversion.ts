@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -224,6 +225,7 @@ export function createAWSLayerVersionDeclaration<Props>(
 export const AWSLayerVersion = Effect.fn("AWSLayerVersion")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLayerVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -238,6 +240,7 @@ export const AWSLayerVersion = Effect.fn("AWSLayerVersion")(function* (input: {
       requestSchema: AWSLayerVersionRequestSchema,
       outputsSchema: AWSLayerVersionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

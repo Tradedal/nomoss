@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -314,6 +315,7 @@ export function createAWSPortalDeclaration<Props>(
 export const AWSPortal = Effect.fn("AWSPortal")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPortalProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -326,6 +328,7 @@ export const AWSPortal = Effect.fn("AWSPortal")(function* (input: {
       requestSchema: AWSPortalRequestSchema,
       outputsSchema: AWSPortalOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

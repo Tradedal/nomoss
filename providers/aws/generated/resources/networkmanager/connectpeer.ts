@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -310,6 +311,7 @@ export function createAWSConnectPeerDeclaration<Props>(
 export const AWSConnectPeer = Effect.fn("AWSConnectPeer")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSConnectPeerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -324,6 +326,7 @@ export const AWSConnectPeer = Effect.fn("AWSConnectPeer")(function* (input: {
       requestSchema: AWSConnectPeerRequestSchema,
       outputsSchema: AWSConnectPeerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

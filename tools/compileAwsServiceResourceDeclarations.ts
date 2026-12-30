@@ -85,6 +85,11 @@ Effect.gen(function* () {
   const service = Option.fromUndefinedOr(process.argv[5]).pipe(
     Option.filter(() => process.argv[4] === "--declarations-only"),
   );
+  const selectedType = (typeName: string) =>
+    Option.match(service, {
+      onNone: () => true,
+      onSome: (name) => typeName.startsWith(`AWS::${name}::`),
+    });
 
   yield* Effect.fail(
     new Cause.IllegalArgumentError(
@@ -97,7 +102,7 @@ Effect.gen(function* () {
   const prepared = yield* sources
     .prepareDeclarations(
       process.argv[2] ?? "tools/awsServiceResources/sources/resources.json",
-      { registryOnly },
+      { registryOnly, selectedType },
     )
     .pipe(Effect.withSpan("codegen.sources.prepareDeclarations"));
   yield* Effect.annotateCurrentSpan({
@@ -181,16 +186,13 @@ Effect.gen(function* () {
     prepared.resources,
     (resource) =>
       (!registryOnly || resource.management !== undefined) &&
-      Option.match(service, {
-        onNone: () => true,
-        onSome: (name) =>
-          resource.definition.typeName.startsWith(`AWS::${name}::`),
-      }),
+      selectedType(resource.definition.typeName),
   );
 
   // A Registry refresh can change several unrelated schemas. Collect all
   // rejected types in one run before publishing any of the new declarations.
   // See refs/effect/packages/effect/src/Effect.ts (validate and catchCause).
+  const observations = MutableHashSet.empty<string>();
   const rendered = yield* Effect.validate(selected, (resource) => {
     const { name, type } = resourceDeclarationType(
       resource.definition.typeName,
@@ -228,6 +230,33 @@ Effect.gen(function* () {
           })),
           registration: Option.map(management, (binding) => {
             const key = providerCommandPolicyTag(type).key;
+            const handlers = resource.definition.handlers;
+
+            // A delete handler can poll another resource. Security group
+            // deletion needs DescribeInstances. Only the owning service can
+            // classify a permission as a read for other types: API Gateway
+            // lists IAM role deletion among its own read permissions.
+            // See ../refs/cloudformation-resource-schema/README.md (handlers).
+            // See ../refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-vpclink.json (handlers.read).
+            // See ../refs/effect/packages/effect/src/MutableHashSet.ts (add and has).
+            const reads = [
+              ...(handlers?.read?.permissions ?? []),
+              ...(handlers?.list?.permissions ?? []),
+            ];
+            Arr.forEach(
+              Arr.filter(reads, (permission) =>
+                permission.startsWith(`${type.service}:`),
+              ),
+              (permission) => MutableHashSet.add(observations, permission),
+            );
+            const candidates = Arr.difference(
+              Arr.dedupe(handlers?.delete?.permissions ?? []),
+              [
+                ...reads,
+                ...(handlers?.create?.permissions ?? []),
+                ...(handlers?.update?.permissions ?? []),
+              ],
+            );
 
             // The catalog entry's load function imports the policy and its
             // schemas together. A stack can resolve one resource type
@@ -275,16 +304,27 @@ Effect.gen(function* () {
               body,
             );
 
-            const entry = factory.createPropertyAssignment(
-              literal(key),
-              factory.createObjectLiteralExpression(
-                [
-                  property("resourceType", jsonExpression(type)),
-                  property("load", load),
-                ],
-                true,
-              ),
-            );
+            const entry = () =>
+              factory.createPropertyAssignment(
+                literal(key),
+                factory.createObjectLiteralExpression(
+                  [
+                    property("resourceType", jsonExpression(type)),
+                    property(
+                      "deletePermissions",
+                      jsonExpression(
+                        Arr.filter(
+                          candidates,
+                          (permission) =>
+                            !MutableHashSet.has(observations, permission),
+                        ),
+                      ),
+                    ),
+                    property("load", load),
+                  ],
+                  true,
+                ),
+              );
 
             return { key, entry };
           }),
@@ -320,7 +360,7 @@ Effect.gen(function* () {
   );
 
   const table = factory.createObjectLiteralExpression(
-    Arr.map(entries, ({ entry }) => entry),
+    Arr.map(entries, ({ entry }) => entry()),
     true,
   );
 

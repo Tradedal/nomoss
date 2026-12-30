@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -217,6 +218,7 @@ export function createAWSAccessorDeclaration<Props>(
 export const AWSAccessor = Effect.fn("AWSAccessor")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAccessorProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -229,6 +231,7 @@ export const AWSAccessor = Effect.fn("AWSAccessor")(function* (input: {
       requestSchema: AWSAccessorRequestSchema,
       outputsSchema: AWSAccessorOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -341,6 +342,7 @@ export const AWSEndpointAuthorization = Effect.fn("AWSEndpointAuthorization")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSEndpointAuthorizationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -355,6 +357,7 @@ export const AWSEndpointAuthorization = Effect.fn("AWSEndpointAuthorization")(
         requestSchema: AWSEndpointAuthorizationRequestSchema,
         outputsSchema: AWSEndpointAuthorizationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

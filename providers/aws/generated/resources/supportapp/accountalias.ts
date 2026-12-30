@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -136,6 +137,7 @@ export function createAWSAccountAliasDeclaration<Props>(
 export const AWSAccountAlias = Effect.fn("AWSAccountAlias")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAccountAliasProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -150,6 +152,7 @@ export const AWSAccountAlias = Effect.fn("AWSAccountAlias")(function* (input: {
       requestSchema: AWSAccountAliasRequestSchema,
       outputsSchema: AWSAccountAliasOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

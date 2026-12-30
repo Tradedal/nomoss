@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -335,6 +336,7 @@ export const AWSDataTableAttribute = Effect.fn("AWSDataTableAttribute")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDataTableAttributeProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -349,6 +351,7 @@ export const AWSDataTableAttribute = Effect.fn("AWSDataTableAttribute")(
         requestSchema: AWSDataTableAttributeRequestSchema,
         outputsSchema: AWSDataTableAttributeOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

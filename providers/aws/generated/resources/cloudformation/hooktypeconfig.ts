@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -178,6 +179,7 @@ export const AWSHookTypeConfig = Effect.fn("AWSHookTypeConfig")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSHookTypeConfigProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -192,6 +194,7 @@ export const AWSHookTypeConfig = Effect.fn("AWSHookTypeConfig")(
         requestSchema: AWSHookTypeConfigRequestSchema,
         outputsSchema: AWSHookTypeConfigOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

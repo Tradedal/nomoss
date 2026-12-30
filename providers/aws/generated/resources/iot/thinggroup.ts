@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -258,6 +259,7 @@ export function createAWSThingGroupDeclaration<Props>(
 export const AWSThingGroup = Effect.fn("AWSThingGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSThingGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -272,6 +274,7 @@ export const AWSThingGroup = Effect.fn("AWSThingGroup")(function* (input: {
       requestSchema: AWSThingGroupRequestSchema,
       outputsSchema: AWSThingGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

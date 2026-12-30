@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -310,6 +311,7 @@ export const AWSDeliveryDestination = Effect.fn("AWSDeliveryDestination")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDeliveryDestinationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -324,6 +326,7 @@ export const AWSDeliveryDestination = Effect.fn("AWSDeliveryDestination")(
         requestSchema: AWSDeliveryDestinationRequestSchema,
         outputsSchema: AWSDeliveryDestinationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

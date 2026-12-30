@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -126,6 +127,7 @@ export function createAWSGeoMatchSetDeclaration<Props>(
 export const AWSGeoMatchSet = Effect.fn("AWSGeoMatchSet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGeoMatchSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -140,6 +142,7 @@ export const AWSGeoMatchSet = Effect.fn("AWSGeoMatchSet")(function* (input: {
       requestSchema: AWSGeoMatchSetRequestSchema,
       outputsSchema: AWSGeoMatchSetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -351,6 +352,7 @@ export const AWSPrivateConnection = Effect.fn("AWSPrivateConnection")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSPrivateConnectionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -365,6 +367,7 @@ export const AWSPrivateConnection = Effect.fn("AWSPrivateConnection")(
         requestSchema: AWSPrivateConnectionRequestSchema,
         outputsSchema: AWSPrivateConnectionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

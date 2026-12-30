@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -181,6 +182,7 @@ export const AWSPortalProduct = Effect.fn("AWSPortalProduct")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSPortalProductProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -195,6 +197,7 @@ export const AWSPortalProduct = Effect.fn("AWSPortalProduct")(
         requestSchema: AWSPortalProductRequestSchema,
         outputsSchema: AWSPortalProductOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

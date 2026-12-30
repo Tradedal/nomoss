@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -537,6 +538,7 @@ export function createAWSSignalMapDeclaration<Props>(
 export const AWSSignalMap = Effect.fn("AWSSignalMap")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSignalMapProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -551,6 +553,7 @@ export const AWSSignalMap = Effect.fn("AWSSignalMap")(function* (input: {
       requestSchema: AWSSignalMapRequestSchema,
       outputsSchema: AWSSignalMapOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

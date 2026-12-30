@@ -12,8 +12,6 @@ import {
 } from "nomoss/cli";
 import { localState } from "nomoss/core";
 import { notesStack } from "./appsync-notes/stack.js";
-import { bootstrapCommand } from "./aws/bootstrapCommand.js";
-import { identityCommand } from "./aws/cli.js";
 import { roleVerificationStack } from "./aws/roleVerificationStack.js";
 import { itemsStack, itemsTarget } from "./items-api/index.js";
 import { queueStack } from "./queue/application.js";
@@ -38,7 +36,7 @@ const items = stackCommands(itemsStack);
 const billing = stackCommands(billingStack);
 const billingRuntime = runtime(providers());
 
-export const exampleCommands = Command.make("nomoss").pipe(
+export const exampleCommands = Command.make("examples").pipe(
   Command.withDescription("Run the Nomoss examples"),
   Command.withSubcommands([
     Command.make("settings").pipe(
@@ -102,12 +100,10 @@ export const exampleCommands = Command.make("nomoss").pipe(
       ]),
     ),
     tastytradeCommands.pipe(Command.provide(NodeHttpClient.layerUndici)),
-    identityCommand,
     Command.make("test-role").pipe(
       Command.withDescription("Manage the role for credential tests"),
       withStackCommands(roleVerificationStack),
       Command.provide(awsRuntime),
     ),
-    bootstrapCommand,
   ]),
 );

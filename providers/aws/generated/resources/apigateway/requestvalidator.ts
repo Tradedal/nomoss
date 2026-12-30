@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -176,6 +177,7 @@ export const AWSRequestValidator = Effect.fn("AWSRequestValidator")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRequestValidatorProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -190,6 +192,7 @@ export const AWSRequestValidator = Effect.fn("AWSRequestValidator")(
         requestSchema: AWSRequestValidatorRequestSchema,
         outputsSchema: AWSRequestValidatorOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

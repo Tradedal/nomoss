@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -239,6 +240,7 @@ export function createAWSVpcEndpointDeclaration<Props>(
 export const AWSVpcEndpoint = Effect.fn("AWSVpcEndpoint")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVpcEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -253,6 +255,7 @@ export const AWSVpcEndpoint = Effect.fn("AWSVpcEndpoint")(function* (input: {
       requestSchema: AWSVpcEndpointRequestSchema,
       outputsSchema: AWSVpcEndpointOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

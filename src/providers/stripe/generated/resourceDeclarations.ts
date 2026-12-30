@@ -1,4 +1,5 @@
 import { Effect, Predicate, Record, Schema } from "effect";
+import { type ResourceLifecycleOptions } from "nomoss/core";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import {
   createStripeAccountDeclaration,
@@ -981,6 +982,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const V1Account = Effect.fn("StripeResources.V1Account")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeV1AccountPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -996,6 +998,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeV1AccountPropsSchema,
         outputsSchema: StripeV1AccountOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1011,6 +1014,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const BankAccount = Effect.fn("StripeResources.BankAccount")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeBankAccountPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1026,6 +1030,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeBankAccountPropsSchema,
           outputsSchema: StripeBankAccountOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1038,6 +1043,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Card = Effect.fn("StripeResources.Card")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeCardPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1053,6 +1059,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeCardPropsSchema,
         outputsSchema: StripeCardOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1068,6 +1075,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const ApplePayDomain = Effect.fn("StripeResources.ApplePayDomain")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeApplePayDomainPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1083,6 +1091,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeApplePayDomainPropsSchema,
           outputsSchema: StripeApplePayDomainOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1100,6 +1109,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const AppsInstall = Effect.fn("StripeResources.AppsInstall")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeAppsInstallPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1115,6 +1125,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeAppsInstallPropsSchema,
           outputsSchema: StripeAppsInstallOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1128,6 +1139,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const BillingAlert = Effect.fn("StripeResources.BillingAlert")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeBillingAlertPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1143,6 +1155,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeBillingAlertPropsSchema,
           outputsSchema: StripeBillingAlertOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1156,6 +1169,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const BillingCreditGrant = Effect.fn("StripeResources.BillingCreditGrant")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeBillingCreditGrantPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1171,6 +1185,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeBillingCreditGrantPropsSchema,
           outputsSchema: StripeBillingCreditGrantOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1189,6 +1204,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.BillingFeedbackOption",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeBillingFeedbackOptionPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1204,6 +1220,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeBillingFeedbackOptionPropsSchema,
         outputsSchema: StripeBillingFeedbackOptionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1220,6 +1237,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const BillingMeter = Effect.fn("StripeResources.BillingMeter")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeBillingMeterPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1235,6 +1253,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeBillingMeterPropsSchema,
           outputsSchema: StripeBillingMeterOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1249,6 +1268,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.BillingPortalConfiguration",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeBillingPortalConfigurationPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1264,6 +1284,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeBillingPortalConfigurationPropsSchema,
         outputsSchema: StripeBillingPortalConfigurationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1279,6 +1300,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Charge = Effect.fn("StripeResources.Charge")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeChargePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1294,6 +1316,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeChargePropsSchema,
         outputsSchema: StripeChargeOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1308,6 +1331,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Refund = Effect.fn("StripeResources.Refund")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeRefundPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1323,6 +1347,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeRefundPropsSchema,
         outputsSchema: StripeRefundOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1338,6 +1363,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const CheckoutSession = Effect.fn("StripeResources.CheckoutSession")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeCheckoutSessionPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1353,6 +1379,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeCheckoutSessionPropsSchema,
           outputsSchema: StripeCheckoutSessionOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1370,6 +1397,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const ClimateOrder = Effect.fn("StripeResources.ClimateOrder")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeClimateOrderPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1385,6 +1413,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeClimateOrderPropsSchema,
           outputsSchema: StripeClimateOrderOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1397,6 +1426,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Coupon = Effect.fn("StripeResources.Coupon")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeCouponPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1412,6 +1442,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeCouponPropsSchema,
         outputsSchema: StripeCouponOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1426,6 +1457,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const CreditNote = Effect.fn("StripeResources.CreditNote")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeCreditNotePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1441,6 +1473,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeCreditNotePropsSchema,
         outputsSchema: StripeCreditNoteOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1452,6 +1485,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Customer = Effect.fn("StripeResources.Customer")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeCustomerPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1467,6 +1501,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeCustomerPropsSchema,
         outputsSchema: StripeCustomerOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1482,6 +1517,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const Subscription = Effect.fn("StripeResources.Subscription")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeSubscriptionPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1497,6 +1533,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeSubscriptionPropsSchema,
           outputsSchema: StripeSubscriptionOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1509,6 +1546,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const TaxId = Effect.fn("StripeResources.TaxId")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTaxIdPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1524,6 +1562,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTaxIdPropsSchema,
         outputsSchema: StripeTaxIdOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1539,6 +1578,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const EntitlementsFeature = Effect.fn("StripeResources.EntitlementsFeature")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeEntitlementsFeaturePropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1554,6 +1594,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeEntitlementsFeaturePropsSchema,
           outputsSchema: StripeEntitlementsFeatureOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1570,6 +1611,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const FileLink = Effect.fn("StripeResources.FileLink")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeFileLinkPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1585,6 +1627,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeFileLinkPropsSchema,
         outputsSchema: StripeFileLinkOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1601,6 +1644,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.FinancialConnectionsSession",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeFinancialConnectionsSessionPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1616,6 +1660,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeFinancialConnectionsSessionPropsSchema,
         outputsSchema: StripeFinancialConnectionsSessionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1632,6 +1677,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const ForwardingRequest = Effect.fn("StripeResources.ForwardingRequest")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeForwardingRequestPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1647,6 +1693,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeForwardingRequestPropsSchema,
           outputsSchema: StripeForwardingRequestOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1665,6 +1712,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.IdentityVerificationSession",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeIdentityVerificationSessionPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1680,6 +1728,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeIdentityVerificationSessionPropsSchema,
         outputsSchema: StripeIdentityVerificationSessionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1696,6 +1745,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const Invoiceitem = Effect.fn("StripeResources.Invoiceitem")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeInvoiceitemPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1711,6 +1761,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeInvoiceitemPropsSchema,
           outputsSchema: StripeInvoiceitemOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1723,6 +1774,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Invoice = Effect.fn("StripeResources.Invoice")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeInvoicePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1738,6 +1790,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeInvoicePropsSchema,
         outputsSchema: StripeInvoiceOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1753,6 +1806,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const IssuingCardholder = Effect.fn("StripeResources.IssuingCardholder")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeIssuingCardholderPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1768,6 +1822,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeIssuingCardholderPropsSchema,
           outputsSchema: StripeIssuingCardholderOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1785,6 +1840,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const IssuingCard = Effect.fn("StripeResources.IssuingCard")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeIssuingCardPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1800,6 +1856,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeIssuingCardPropsSchema,
           outputsSchema: StripeIssuingCardOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1813,6 +1870,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const IssuingDispute = Effect.fn("StripeResources.IssuingDispute")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeIssuingDisputePropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1828,6 +1886,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeIssuingDisputePropsSchema,
           outputsSchema: StripeIssuingDisputeOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1846,6 +1905,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.IssuingPersonalizationDesign",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeIssuingPersonalizationDesignPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1861,6 +1921,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeIssuingPersonalizationDesignPropsSchema,
         outputsSchema: StripeIssuingPersonalizationDesignOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1877,6 +1938,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const PaymentIntent = Effect.fn("StripeResources.PaymentIntent")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripePaymentIntentPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1892,6 +1954,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripePaymentIntentPropsSchema,
           outputsSchema: StripePaymentIntentOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1909,6 +1972,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const PaymentLink = Effect.fn("StripeResources.PaymentLink")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripePaymentLinkPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1924,6 +1988,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripePaymentLinkPropsSchema,
           outputsSchema: StripePaymentLinkOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -1938,6 +2003,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.PaymentMethodConfiguration",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripePaymentMethodConfigurationPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -1953,6 +2019,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripePaymentMethodConfigurationPropsSchema,
         outputsSchema: StripePaymentMethodConfigurationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -1969,6 +2036,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const PaymentMethodDomain = Effect.fn("StripeResources.PaymentMethodDomain")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripePaymentMethodDomainPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -1984,6 +2052,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripePaymentMethodDomainPropsSchema,
           outputsSchema: StripePaymentMethodDomainOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2001,6 +2070,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const PaymentMethod = Effect.fn("StripeResources.PaymentMethod")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripePaymentMethodPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2016,6 +2086,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripePaymentMethodPropsSchema,
           outputsSchema: StripePaymentMethodOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2032,6 +2103,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Payout = Effect.fn("StripeResources.Payout")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripePayoutPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2047,6 +2119,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripePayoutPropsSchema,
         outputsSchema: StripePayoutOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2061,6 +2134,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Plan = Effect.fn("StripeResources.Plan")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripePlanPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2076,6 +2150,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripePlanPropsSchema,
         outputsSchema: StripePlanOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2090,6 +2165,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Price = Effect.fn("StripeResources.Price")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripePricePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2105,6 +2181,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripePricePropsSchema,
         outputsSchema: StripePriceOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2121,6 +2198,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.ProductCatalogTrialOffer",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeProductCatalogTrialOfferPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2136,6 +2214,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeProductCatalogTrialOfferPropsSchema,
         outputsSchema: StripeProductCatalogTrialOfferOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2151,6 +2230,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Product = Effect.fn("StripeResources.Product")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeProductPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2166,6 +2246,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeProductPropsSchema,
         outputsSchema: StripeProductOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2181,6 +2262,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const PromotionCode = Effect.fn("StripeResources.PromotionCode")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripePromotionCodePropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2196,6 +2278,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripePromotionCodePropsSchema,
           outputsSchema: StripePromotionCodeOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2212,6 +2295,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Quote = Effect.fn("StripeResources.Quote")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeQuotePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2227,6 +2311,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeQuotePropsSchema,
         outputsSchema: StripeQuoteOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2242,6 +2327,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const RadarValueListItem = Effect.fn("StripeResources.RadarValueListItem")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeRadarValueListItemPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2257,6 +2343,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeRadarValueListItemPropsSchema,
           outputsSchema: StripeRadarValueListItemOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2274,6 +2361,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const RadarValueList = Effect.fn("StripeResources.RadarValueList")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeRadarValueListPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2289,6 +2377,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeRadarValueListPropsSchema,
           outputsSchema: StripeRadarValueListOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2306,6 +2395,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const ReportingReportRun = Effect.fn("StripeResources.ReportingReportRun")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeReportingReportRunPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2321,6 +2411,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeReportingReportRunPropsSchema,
           outputsSchema: StripeReportingReportRunOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2338,6 +2429,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const SetupIntent = Effect.fn("StripeResources.SetupIntent")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeSetupIntentPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2353,6 +2445,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeSetupIntentPropsSchema,
           outputsSchema: StripeSetupIntentOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2366,6 +2459,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const ShippingRate = Effect.fn("StripeResources.ShippingRate")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeShippingRatePropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2381,6 +2475,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeShippingRatePropsSchema,
           outputsSchema: StripeShippingRateOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2393,6 +2488,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Source = Effect.fn("StripeResources.Source")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeSourcePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2408,6 +2504,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeSourcePropsSchema,
         outputsSchema: StripeSourceOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2423,6 +2520,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const SubscriptionItem = Effect.fn("StripeResources.SubscriptionItem")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeSubscriptionItemPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2438,6 +2536,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeSubscriptionItemPropsSchema,
           outputsSchema: StripeSubscriptionItemOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2456,6 +2555,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.SubscriptionSchedule",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeSubscriptionSchedulePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2471,6 +2571,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeSubscriptionSchedulePropsSchema,
         outputsSchema: StripeSubscriptionScheduleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2487,6 +2588,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const TaxLocation = Effect.fn("StripeResources.TaxLocation")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeTaxLocationPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2502,6 +2604,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeTaxLocationPropsSchema,
           outputsSchema: StripeTaxLocationOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2515,6 +2618,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const TaxRegistration = Effect.fn("StripeResources.TaxRegistration")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeTaxRegistrationPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2530,6 +2634,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeTaxRegistrationPropsSchema,
           outputsSchema: StripeTaxRegistrationOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2546,6 +2651,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const TaxRate = Effect.fn("StripeResources.TaxRate")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTaxRatePropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2561,6 +2667,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTaxRatePropsSchema,
         outputsSchema: StripeTaxRateOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2577,6 +2684,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TerminalConfiguration",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTerminalConfigurationPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2592,6 +2700,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTerminalConfigurationPropsSchema,
         outputsSchema: StripeTerminalConfigurationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2608,6 +2717,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const TerminalDeployPlan = Effect.fn("StripeResources.TerminalDeployPlan")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeTerminalDeployPlanPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2623,6 +2733,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeTerminalDeployPlanPropsSchema,
           outputsSchema: StripeTerminalDeployPlanOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2641,6 +2752,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TerminalDeviceAssetVersion",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTerminalDeviceAssetVersionPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2656,6 +2768,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTerminalDeviceAssetVersionPropsSchema,
         outputsSchema: StripeTerminalDeviceAssetVersionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2672,6 +2785,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const TerminalDeviceAsset = Effect.fn("StripeResources.TerminalDeviceAsset")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeTerminalDeviceAssetPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2687,6 +2801,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeTerminalDeviceAssetPropsSchema,
           outputsSchema: StripeTerminalDeviceAssetOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2705,6 +2820,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TerminalDeviceDeployGroup",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTerminalDeviceDeployGroupPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2720,6 +2836,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTerminalDeviceDeployGroupPropsSchema,
         outputsSchema: StripeTerminalDeviceDeployGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2736,6 +2853,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const TerminalLocation = Effect.fn("StripeResources.TerminalLocation")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeTerminalLocationPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2751,6 +2869,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeTerminalLocationPropsSchema,
           outputsSchema: StripeTerminalLocationOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2768,6 +2887,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const TerminalReader = Effect.fn("StripeResources.TerminalReader")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeTerminalReaderPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -2783,6 +2903,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeTerminalReaderPropsSchema,
           outputsSchema: StripeTerminalReaderOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -2801,6 +2922,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TestHelpersTestClock",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTestHelpersTestClockPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2816,6 +2938,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTestHelpersTestClockPropsSchema,
         outputsSchema: StripeTestHelpersTestClockOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2833,6 +2956,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.ThreeDSecureAuthentication",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeThreeDSecureAuthenticationPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2848,6 +2972,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeThreeDSecureAuthenticationPropsSchema,
         outputsSchema: StripeThreeDSecureAuthenticationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2863,6 +2988,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Token = Effect.fn("StripeResources.Token")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTokenPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2878,6 +3004,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTokenPropsSchema,
         outputsSchema: StripeTokenOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2892,6 +3019,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Topup = Effect.fn("StripeResources.Topup")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTopupPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2907,6 +3035,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTopupPropsSchema,
         outputsSchema: StripeTopupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2921,6 +3050,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Transfer = Effect.fn("StripeResources.Transfer")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTransferPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2936,6 +3066,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTransferPropsSchema,
         outputsSchema: StripeTransferOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2952,6 +3083,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TreasuryCreditReversal",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTreasuryCreditReversalPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2967,6 +3099,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTreasuryCreditReversalPropsSchema,
         outputsSchema: StripeTreasuryCreditReversalOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -2984,6 +3117,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TreasuryDebitReversal",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTreasuryDebitReversalPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -2999,6 +3133,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTreasuryDebitReversalPropsSchema,
         outputsSchema: StripeTreasuryDebitReversalOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3016,6 +3151,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TreasuryFinancialAccount",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTreasuryFinancialAccountPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3031,6 +3167,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTreasuryFinancialAccountPropsSchema,
         outputsSchema: StripeTreasuryFinancialAccountOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3048,6 +3185,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TreasuryInboundTransfer",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTreasuryInboundTransferPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3063,6 +3201,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTreasuryInboundTransferPropsSchema,
         outputsSchema: StripeTreasuryInboundTransferOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3080,6 +3219,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TreasuryOutboundPayment",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTreasuryOutboundPaymentPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3095,6 +3235,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTreasuryOutboundPaymentPropsSchema,
         outputsSchema: StripeTreasuryOutboundPaymentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3112,6 +3253,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.TreasuryOutboundTransfer",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeTreasuryOutboundTransferPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3127,6 +3269,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeTreasuryOutboundTransferPropsSchema,
         outputsSchema: StripeTreasuryOutboundTransferOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3144,6 +3287,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     function* (
       input: {
         readonly logicalId: string;
+        readonly lifecycle?: ResourceLifecycleOptions;
         readonly props: StripeWebhookEndpointDeclarationPropsEntity["endpoint"];
       } & Omit<StripeWebhookEndpointDeclarationPropsEntity, "endpoint">,
     ) {
@@ -3168,6 +3312,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeWebhookEndpointDeclarationPropsSchema,
           outputsSchema: StripeWebhookEndpointOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3186,6 +3331,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.ProductCatalogImport",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeProductCatalogImportPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3201,6 +3347,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeProductCatalogImportPropsSchema,
         outputsSchema: StripeProductCatalogImportOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3217,6 +3364,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const AccountToken = Effect.fn("StripeResources.AccountToken")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeAccountTokenPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3232,6 +3380,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeAccountTokenPropsSchema,
           outputsSchema: StripeAccountTokenOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3244,6 +3393,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
 
   const Account = Effect.fn("StripeResources.Account")(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeAccountPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3259,6 +3409,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeAccountPropsSchema,
         outputsSchema: StripeAccountOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3274,6 +3425,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const ClaimableSandbox = Effect.fn("StripeResources.ClaimableSandbox")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeClaimableSandboxPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3289,6 +3441,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeClaimableSandboxPropsSchema,
           outputsSchema: StripeClaimableSandboxOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3306,6 +3459,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const EventDestination = Effect.fn("StripeResources.EventDestination")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeEventDestinationPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3321,6 +3475,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeEventDestinationPropsSchema,
           outputsSchema: StripeEventDestinationOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3338,6 +3493,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const GBBankAccount = Effect.fn("StripeResources.GBBankAccount")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeGBBankAccountPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3353,6 +3509,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeGBBankAccountPropsSchema,
           outputsSchema: StripeGBBankAccountOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3370,6 +3527,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const USBankAccount = Effect.fn("StripeResources.USBankAccount")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeUSBankAccountPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3385,6 +3543,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeUSBankAccountPropsSchema,
           outputsSchema: StripeUSBankAccountOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3402,6 +3561,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const FinancialAddress = Effect.fn("StripeResources.FinancialAddress")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeFinancialAddressPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3417,6 +3577,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeFinancialAddressPropsSchema,
           outputsSchema: StripeFinancialAddressOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3434,6 +3595,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const InboundTransfer = Effect.fn("StripeResources.InboundTransfer")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeInboundTransferPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3449,6 +3611,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeInboundTransferPropsSchema,
           outputsSchema: StripeInboundTransferOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3466,6 +3629,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const OutboundPayment = Effect.fn("StripeResources.OutboundPayment")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeOutboundPaymentPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3481,6 +3645,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeOutboundPaymentPropsSchema,
           outputsSchema: StripeOutboundPaymentOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3498,6 +3663,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const OutboundSetupIntent = Effect.fn("StripeResources.OutboundSetupIntent")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeOutboundSetupIntentPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3513,6 +3679,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeOutboundSetupIntentPropsSchema,
           outputsSchema: StripeOutboundSetupIntentOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3530,6 +3697,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const PayoutIntent = Effect.fn("StripeResources.PayoutIntent")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripePayoutIntentPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3545,6 +3713,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripePayoutIntentPropsSchema,
           outputsSchema: StripePayoutIntentOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3559,6 +3728,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.RecipientVerification",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeRecipientVerificationPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3574,6 +3744,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeRecipientVerificationPropsSchema,
         outputsSchema: StripeRecipientVerificationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 
@@ -3590,6 +3761,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const AccountActivity = Effect.fn("StripeResources.AccountActivity")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeAccountActivityPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3605,6 +3777,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeAccountActivityPropsSchema,
           outputsSchema: StripeAccountActivityOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3622,6 +3795,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
   const AccountEvaluation = Effect.fn("StripeResources.AccountEvaluation")(
     function* (input: {
       readonly logicalId: string;
+      readonly lifecycle?: ResourceLifecycleOptions;
       readonly props: StripeAccountEvaluationPropsEntity;
     }) {
       const props = yield* Schema.decodeEffect(
@@ -3637,6 +3811,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
           requestSchema: StripeAccountEvaluationPropsSchema,
           outputsSchema: StripeAccountEvaluationOutputsSchema,
           props,
+          lifecycle: input.lifecycle,
         },
       );
 
@@ -3655,6 +3830,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
     "StripeResources.BillingConfigurationExport",
   )(function* (input: {
     readonly logicalId: string;
+    readonly lifecycle?: ResourceLifecycleOptions;
     readonly props: StripeBillingConfigurationExportPropsEntity;
   }) {
     const props = yield* Schema.decodeEffect(
@@ -3670,6 +3846,7 @@ export const makeStripeResourceDeclarations = Effect.gen(function* () {
         requestSchema: StripeBillingConfigurationExportPropsSchema,
         outputsSchema: StripeBillingConfigurationExportOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
       },
     );
 

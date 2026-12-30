@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -225,6 +226,7 @@ export function createAWSThemeDeclaration<Props>(
 export const AWSTheme = Effect.fn("AWSTheme")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSThemeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -235,6 +237,7 @@ export const AWSTheme = Effect.fn("AWSTheme")(function* (input: {
     requestSchema: AWSThemeRequestSchema,
     outputsSchema: AWSThemeOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSThemeResource = createAWSThemeDeclaration(

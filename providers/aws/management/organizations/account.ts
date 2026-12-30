@@ -5,6 +5,7 @@ import {
   RootId,
   Tag,
 } from "@nomoss/aws-sdk/organizations/schemas";
+import { AwsSingleAttempt } from "@nomoss/aws-sdk-core/http-transport";
 import { AwsAccountId, AwsServiceError } from "@nomoss/aws-sdk-core/model";
 import {
   Context,
@@ -30,6 +31,13 @@ import { OrganizationHierarchy } from "./hierarchy.js";
 import { organizationTags } from "./tags.js";
 
 const identity = Schema.Struct({ AccountId: AwsAccountId });
+
+const createConflict = Schema.is(
+  Schema.TaggedStruct("AwsServiceError", {
+    operation: Schema.Literal("CreateAccount"),
+    code: Schema.Literal("ConcurrentModificationException"),
+  }),
+);
 
 const receipt = Schema.Struct({
   Id: CreateAccountRequestId.pipe(
@@ -76,6 +84,10 @@ export class AccountManagement extends Context.Service<AccountManagement>()(
       const tags = yield* organizationTags();
 
       const attempt = yield* makeAwsCreateAttempt(uncertain);
+      const retryConflict = stabilization.retrySchedule(
+        createConflict,
+        "2 minutes",
+      );
       const decode = Schema.decodeUnknownEffect(snapshot);
 
       const lookup = ({ AccountId }: typeof identity.Type) =>
@@ -148,7 +160,14 @@ export class AccountManagement extends Context.Service<AccountManagement>()(
           yield* saved.record;
 
           return yield* Effect.uninterruptibleMask((restore) =>
-            restore(aws.createAccount(request)).pipe(
+            restore(
+              aws
+                .createAccount(request)
+                .pipe(
+                  Effect.provideService(AwsSingleAttempt, true),
+                  Effect.retry(retryConflict),
+                ),
+            ).pipe(
               Effect.flatMap(({ CreateAccountStatus }) =>
                 Schema.decodeUnknownEffect(receipt)(CreateAccountStatus),
               ),
@@ -255,6 +274,7 @@ export class AccountManagement extends Context.Service<AccountManagement>()(
 
       return lifecycle.direct({
         verifyRead: true,
+        definitiveRejection: createConflict,
         checkpoint: snapshot,
 
         prepare: (node, update) =>

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -258,6 +259,7 @@ export const AWSCodeSigningConfig = Effect.fn("AWSCodeSigningConfig")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCodeSigningConfigProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -272,6 +274,7 @@ export const AWSCodeSigningConfig = Effect.fn("AWSCodeSigningConfig")(
         requestSchema: AWSCodeSigningConfigRequestSchema,
         outputsSchema: AWSCodeSigningConfigOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

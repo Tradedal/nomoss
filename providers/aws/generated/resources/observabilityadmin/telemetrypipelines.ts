@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -271,6 +272,7 @@ export const AWSTelemetryPipelines = Effect.fn("AWSTelemetryPipelines")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSTelemetryPipelinesProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -285,6 +287,7 @@ export const AWSTelemetryPipelines = Effect.fn("AWSTelemetryPipelines")(
         requestSchema: AWSTelemetryPipelinesRequestSchema,
         outputsSchema: AWSTelemetryPipelinesOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

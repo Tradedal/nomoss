@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -146,6 +147,7 @@ export const AWSFileSystemPolicy = Effect.fn("AWSFileSystemPolicy")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSFileSystemPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -160,6 +162,7 @@ export const AWSFileSystemPolicy = Effect.fn("AWSFileSystemPolicy")(
         requestSchema: AWSFileSystemPolicyRequestSchema,
         outputsSchema: AWSFileSystemPolicyOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -818,6 +819,7 @@ export const AWSModelQualityJobDefinition = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSModelQualityJobDefinitionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -832,6 +834,7 @@ export const AWSModelQualityJobDefinition = Effect.fn(
       requestSchema: AWSModelQualityJobDefinitionRequestSchema,
       outputsSchema: AWSModelQualityJobDefinitionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

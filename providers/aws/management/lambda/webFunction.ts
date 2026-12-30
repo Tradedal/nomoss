@@ -27,6 +27,8 @@ import {
   AWSWebFunctionRequestSchema,
 } from "../../generated/resources/lambda/webfunction.js";
 import { resourceResponse } from "../resourceRequest.js";
+import { LambdaFunctionCode } from "./functionCode.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 import { makeLambdaTagsFor } from "./tags.js";
 import { webFunctionRequests } from "./webFunctionRequests.js";
 
@@ -55,6 +57,7 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
   {
     make: Effect.gen(function* () {
       const lambda = yield* makeLambdaWebClient;
+      const code = yield* LambdaFunctionCode;
       const model = yield* ResourceModel;
       const resources = yield* ResourceLifecycle;
       const tags = yield* makeLambdaTagsFor({
@@ -68,12 +71,14 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
       const lifecycle = resources.forResource(
         {
           identity,
-          lookup: ({ FunctionArn }) =>
-            lambda.getWebFunction({ functionName: FunctionArn }).pipe(
-              Effect.flatMap((reply) => decode(reply, {})),
-              Effect.asSome,
-              Effect.catchIf(missing, () => Effect.succeedNone),
-            ),
+          lookup: (saved) =>
+            lambda
+              .getWebFunction(Struct.renameKeys(saved, lambdaIdentifierKeys))
+              .pipe(
+                Effect.flatMap((reply) => decode(reply, {})),
+                Effect.asSome,
+                Effect.catchIf(missing, () => Effect.succeedNone),
+              ),
           ownership: {
             matches: (saved, seen) => saved.FunctionArn === seen.FunctionArn,
             onMismatch: ({ FunctionArn }) =>
@@ -84,7 +89,7 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
               }),
           },
           confirmationFailure: ({ State, StateReason }) =>
-            Option.liftPredicate(StateReason, () => State === "FAILED").pipe(
+            Option.liftPredicate(StateReason, () => State === "Failed").pipe(
               Option.map((message) => new LambdaWebFunctionFailed({ message })),
             ),
         },
@@ -100,9 +105,26 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
           node,
           AWSWebFunctionRequestSchema,
         );
+        const { RevisionConfig, ...settings } = props;
+        const initial = yield* Option.fromUndefinedOr(RevisionConfig).pipe(
+          Option.map(({ buildConfig, ...revision }) =>
+            code.webCode(buildConfig.codeConfig).pipe(
+              Effect.map((codeConfig) => ({
+                ...revision,
+                buildConfig: { ...buildConfig, codeConfig },
+              })),
+            ),
+          ),
+          Effect.transposeOption,
+        );
         const request = yield* Schema.decodeEffect(
           webFunctionRequests.function,
-        )(props);
+        )(
+          Option.match(initial, {
+            onNone: () => settings,
+            onSome: (RevisionConfig) => ({ ...settings, RevisionConfig }),
+          }),
+        );
         const tagsPlan = yield* tags.plan(entries(request.tags));
         const { observed, afterConfiguration } = yield* lifecycle.create(
           node,
@@ -111,7 +133,7 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
             .pipe(Effect.flatMap((reply) => decode(reply, {}))),
           {
             checkpoint: observation,
-            matches: (_, seen) => seen.State === "ACTIVE",
+            matches: (_, seen) => seen.State === "Active",
             definitiveRejection: AwsServiceError.hasCode(
               "ValidationException",
               "ConflictException",
@@ -137,15 +159,9 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
             prior: model.decodeProps(current, AWSWebFunctionRequestSchema),
             saved: lifecycle.readForUpdate(current),
           });
-          const desired = yield* Schema.decodeEffect(
-            webFunctionRequests.function,
-          )(props);
-          const previous = yield* Schema.decodeEffect(
-            webFunctionRequests.function,
-          )(prior);
           const plan = yield* tags.plan(
-            entries(desired.tags),
-            entries(previous.tags),
+            entries(props.Tags),
+            entries(prior.Tags),
           );
 
           return plan.forArn(saved.FunctionArn);
@@ -162,10 +178,12 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
       });
 
       const destroy = lifecycle.remove(({ identity }) =>
-        lambda.deleteWebFunction({ functionName: identity.FunctionArn }).pipe(
-          Effect.asVoid,
-          Effect.catchIf(missing, () => Effect.void),
-        ),
+        lambda
+          .deleteWebFunction(Struct.renameKeys(identity, lambdaIdentifierKeys))
+          .pipe(
+            Effect.asVoid,
+            Effect.catchIf(missing, () => Effect.void),
+          ),
       );
       const execute = Effect.fn("LambdaWebFunctionPolicy.execute")(
         ResourceLifecycle.commandAction,
@@ -186,5 +204,5 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
   static readonly layer = Layer.effect(
     LambdaWebFunctionPolicy,
     LambdaWebFunctionPolicy.make,
-  );
+  ).pipe(Layer.provide(LambdaFunctionCode.layer));
 }

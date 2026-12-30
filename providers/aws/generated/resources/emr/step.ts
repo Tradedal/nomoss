@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -157,6 +158,7 @@ export function createAWSStepDeclaration<Props>(
 export const AWSStep = Effect.fn("AWSStep")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStepProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -167,6 +169,7 @@ export const AWSStep = Effect.fn("AWSStep")(function* (input: {
     requestSchema: AWSStepRequestSchema,
     outputsSchema: AWSStepOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSStepResource = createAWSStepDeclaration(

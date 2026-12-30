@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -229,6 +230,7 @@ export const AWSMigrationProject = Effect.fn("AWSMigrationProject")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSMigrationProjectProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -243,6 +245,7 @@ export const AWSMigrationProject = Effect.fn("AWSMigrationProject")(
         requestSchema: AWSMigrationProjectRequestSchema,
         outputsSchema: AWSMigrationProjectOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

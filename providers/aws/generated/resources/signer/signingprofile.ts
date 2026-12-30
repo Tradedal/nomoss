@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -234,6 +235,7 @@ export const AWSSigningProfile = Effect.fn("AWSSigningProfile")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSigningProfileProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -248,6 +250,7 @@ export const AWSSigningProfile = Effect.fn("AWSSigningProfile")(
         requestSchema: AWSSigningProfileRequestSchema,
         outputsSchema: AWSSigningProfileOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

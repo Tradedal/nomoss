@@ -13,6 +13,7 @@ import {
   Stream,
 } from "effect";
 
+import { Hex } from "effect/encoding";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import {
@@ -159,109 +160,113 @@ const stateSecretReferenceFor = (
 };
 
 /**
- * executeSecurity runs a Keychain command in the caller's process scope.
- * Process completion and stdout consumption run together so buffered output
- * cannot block completion. Nonzero exit status produces a typed storage error.
+ * The security tool reads one command per line from standard input. A line
+ * that exceeds its buffer could overwrite a recovery password with a prefix.
+ * Reserve one byte for the terminator and include the newline in the count.
+ *
+ * @see https://github.com/apple-oss-distributions/Security/blob/main/SecurityTool/macOS/security.c (MAX_LINE_LEN and split_line)
+ * @see ../../../refs/effect/packages/effect/src/Schema.ts (isMaxLength)
  */
-const executeSecurity = Effect.fn("StateSecretService.executeSecurity")(
-  function* (
-    args: ReadonlyArray<string>,
-    key: string,
-    operation: "read" | "write",
-  ) {
-    const process = yield* ChildProcess.make("security", args).pipe(
-      Effect.mapError(
-        (cause) =>
-          new StateSecretServiceError({
-            key,
-            operation,
-            cause,
-          }),
-      ),
-    );
+const keychainLine = Schema.Uint8Array.check(Schema.isMaxLength(4095));
+const keychainAccount = Schema.NonEmptyString.check(
+  Schema.isPattern(/^[^\p{Cc}]+$/u),
+);
 
-    const [exitCode, stdout] = yield* Effect.all(
+/**
+ * The writeMacOSKeychainSecret operation keeps recovery values out of the
+ * argument list. Hexadecimal input lets passwords contain quotes and line
+ * breaks without changing how the security tool parses the command.
+ *
+ * @see https://github.com/apple-oss-distributions/Security/blob/main/SecurityTool/macOS/keychain_add.c (convertPasswordData)
+ * @see ../../../refs/effect/packages/effect/src/encoding/Hex.ts (encode)
+ * @see ../../../refs/effect/packages/effect/src/process/ChildProcess.ts (CommandInput)
+ */
+const writeMacOSKeychainSecret = Effect.fnUntraced(function* (
+  { key }: StateSecretReference,
+  value: string,
+) {
+  const failure = (cause: string) =>
+    new StateSecretServiceError({
+      key,
+      operation: "write",
+      cause,
+    });
+
+  const account = yield* Schema.encodeEffect(
+    Schema.fromJsonString(keychainAccount),
+  )(key).pipe(Effect.mapError(() => failure("Invalid Keychain account name.")));
+  const line = new TextEncoder().encode(
+    `add-generic-password -U -a ${account} -s ${MacOSKeychainServiceName.NomossState} -X "${Hex.encode(value)}"\n`,
+  );
+
+  yield* Effect.succeed(line).pipe(
+    Effect.filterOrFail(Schema.is(keychainLine), () =>
+      failure("The recovery value exceeds the Keychain command size limit."),
+    ),
+  );
+
+  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+  const command = ChildProcess.make("/usr/bin/security", ["-i"], {
+    shell: false,
+    env: {},
+    stdin: Stream.succeed(line),
+    stdout: "ignore",
+    stderr: "ignore",
+  });
+
+  yield* spawner.exitCode(command).pipe(
+    Effect.mapError(() => failure("Cannot run the Keychain command.")),
+    Effect.filterOrFail(
+      (code) => code === 0,
+      () => failure("Keychain rejected the recovery value."),
+    ),
+  );
+});
+
+/**
+ * A failed Keychain read can still produce output. The state store must
+ * check the exit code before it supplies the password to the provider.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Stream.ts (decodeText and mkString)
+ * @see ../../../refs/effect/packages/effect/src/Effect.ts (all and scoped)
+ */
+const readMacOSKeychainSecret = Effect.fnUntraced(
+  function* ({ key }: StateSecretReference) {
+    const process = yield* ChildProcess.make(
+      "/usr/bin/security",
       [
-        process.exitCode.pipe(
-          Effect.mapError(
-            (cause) =>
-              new StateSecretServiceError({
-                key,
-                operation,
-                cause,
-              }),
-          ),
-        ),
-        process.stdout.pipe(
-          Stream.decodeText(),
-          Stream.runFold(
-            () => "",
-            (output, chunk) => `${output}${chunk}`,
-          ),
-          Effect.mapError(
-            (cause) =>
-              new StateSecretServiceError({
-                key,
-                operation,
-                cause,
-              }),
-          ),
-        ),
+        "find-generic-password",
+        "-a",
+        key,
+        "-s",
+        MacOSKeychainServiceName.NomossState,
+        "-w",
+      ],
+      { shell: false, env: {}, stdin: "ignore", stderr: "ignore" },
+    );
+    const [, output] = yield* Effect.all(
+      [
+        process.exitCode.pipe(Effect.filterOrFail((code) => code === 0)),
+        process.stdout.pipe(Stream.decodeText(), Stream.mkString),
       ],
       { concurrency: 2 },
     );
 
-    return yield* Effect.succeed(stdout).pipe(
-      Effect.filterOrFail(
-        () => exitCode === 0,
+    return Str.replace(output, /\n$/, "");
+  },
+  (read, { key }) =>
+    read.pipe(
+      Effect.scoped,
+      Effect.mapError(
         () =>
           new StateSecretServiceError({
             key,
-            operation,
-            cause: { exitCode },
+            operation: "read",
+            cause: "Cannot read the Keychain recovery value.",
           }),
       ),
-    );
-  },
+    ),
 );
-
-const writeMacOSKeychainSecret = (
-  reference: StateSecretReference,
-  value: string,
-) =>
-  executeSecurity(
-    [
-      "add-generic-password",
-      "-U",
-      "-a",
-      reference.key,
-      "-s",
-      MacOSKeychainServiceName.NomossState,
-      "-w",
-      value,
-    ],
-    reference.key,
-    "write",
-  ).pipe(Effect.scoped, Effect.asVoid);
-
-const readMacOSKeychainSecret = Effect.fn(
-  "StateSecretService.readMacOSKeychainSecret",
-)(function* (reference: StateSecretReference) {
-  const secret = yield* executeSecurity(
-    [
-      "find-generic-password",
-      "-a",
-      reference.key,
-      "-s",
-      MacOSKeychainServiceName.NomossState,
-      "-w",
-    ],
-    reference.key,
-    "read",
-  ).pipe(Effect.scoped);
-
-  return Str.replace(/\n$/, "")(secret);
-});
 
 /**
  * persistStateSecretOutput replaces an annotated output with its Keychain

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -253,6 +254,7 @@ export const AWSRefreshSchedule = Effect.fn("AWSRefreshSchedule")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRefreshScheduleProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -267,6 +269,7 @@ export const AWSRefreshSchedule = Effect.fn("AWSRefreshSchedule")(
         requestSchema: AWSRefreshScheduleRequestSchema,
         outputsSchema: AWSRefreshScheduleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

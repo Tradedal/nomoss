@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -126,6 +127,7 @@ export const AWSSourceCredential = Effect.fn("AWSSourceCredential")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSourceCredentialProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -140,6 +142,7 @@ export const AWSSourceCredential = Effect.fn("AWSSourceCredential")(
         requestSchema: AWSSourceCredentialRequestSchema,
         outputsSchema: AWSSourceCredentialOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

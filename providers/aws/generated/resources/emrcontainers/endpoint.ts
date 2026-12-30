@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -442,6 +443,7 @@ export function createAWSEndpointDeclaration<Props>(
 export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -454,6 +456,7 @@ export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
       requestSchema: AWSEndpointRequestSchema,
       outputsSchema: AWSEndpointOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

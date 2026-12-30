@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -379,6 +380,7 @@ export function createAWSDistributionDeclaration<Props>(
 export const AWSDistribution = Effect.fn("AWSDistribution")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDistributionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -393,6 +395,7 @@ export const AWSDistribution = Effect.fn("AWSDistribution")(function* (input: {
       requestSchema: AWSDistributionRequestSchema,
       outputsSchema: AWSDistributionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

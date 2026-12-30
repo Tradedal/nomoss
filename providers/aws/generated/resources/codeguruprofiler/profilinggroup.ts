@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -349,6 +350,7 @@ export const AWSProfilingGroup = Effect.fn("AWSProfilingGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSProfilingGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -363,6 +365,7 @@ export const AWSProfilingGroup = Effect.fn("AWSProfilingGroup")(
         requestSchema: AWSProfilingGroupRequestSchema,
         outputsSchema: AWSProfilingGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

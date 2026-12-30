@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -231,6 +232,7 @@ export function createAWSSnapshotDeclaration<Props>(
 export const AWSSnapshot = Effect.fn("AWSSnapshot")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSnapshotProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -243,6 +245,7 @@ export const AWSSnapshot = Effect.fn("AWSSnapshot")(function* (input: {
       requestSchema: AWSSnapshotRequestSchema,
       outputsSchema: AWSSnapshotOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

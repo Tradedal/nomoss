@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -217,6 +218,7 @@ export const AWSLicenseEndpoint = Effect.fn("AWSLicenseEndpoint")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSLicenseEndpointProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -231,6 +233,7 @@ export const AWSLicenseEndpoint = Effect.fn("AWSLicenseEndpoint")(
         requestSchema: AWSLicenseEndpointRequestSchema,
         outputsSchema: AWSLicenseEndpointOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

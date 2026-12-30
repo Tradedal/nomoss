@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -173,6 +174,7 @@ export function createAWSFarmDeclaration<Props>(
 export const AWSFarm = Effect.fn("AWSFarm")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFarmProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -183,6 +185,7 @@ export const AWSFarm = Effect.fn("AWSFarm")(function* (input: {
     requestSchema: AWSFarmRequestSchema,
     outputsSchema: AWSFarmOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSFarmResource = createAWSFarmDeclaration(

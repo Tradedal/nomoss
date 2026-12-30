@@ -6,9 +6,9 @@ import { Boolean as Bool, Effect, Match, Option, Ref, Schema } from "effect";
 import { makeOrganizationsHierarchyFixture } from "./awsOrganizationsHierarchyFixture.js";
 
 /**
- * AWS can accept a new account before the caller can read its status.
- * The first status read fails here so a second deployment must recover
- * the original request ID. A second submission fails the test.
+ * A concurrent organization change rejects the first request. Once AWS
+ * accepts the member account request, a denied status read
+ * forces the next deployment to recover the saved request ID.
  *
  * @see ../../refs/aws-api-models/models/organizations/service/2016-11-28/organizations-2016-11-28.json (CreateAccount and DescribeCreateAccountStatus)
  * @see ../../refs/effect/packages/effect/src/Ref.ts (getAndSet)
@@ -19,18 +19,35 @@ export const makeAwsOrganizationsResponseFixture = Effect.gen(function* () {
     ResourcePolicy: { ResourcePolicySummary: { Id: "rp-abcd" }, Content },
   });
   const hierarchy = yield* makeOrganizationsHierarchyFixture;
+  const busy = yield* Ref.make(true);
   const submitted = yield* Ref.make(false);
   const denied = yield* Ref.make(true);
   const Id = "car-abc12345";
   const AccountId = "111122223333";
 
-  const create = Effect.fnUntraced(function* () {
+  const accept = Effect.fnUntraced(function* () {
     const duplicate = yield* Ref.getAndSet(submitted, true);
     yield* Effect.die(new Error("Duplicate account submission")).pipe(
       Effect.when(Effect.succeed(duplicate)),
     );
     return Response.json({
       CreateAccountStatus: { Id, State: "IN_PROGRESS" },
+    });
+  });
+
+  const create = Effect.fnUntraced(function* () {
+    return yield* Bool.match(yield* Ref.getAndSet(busy, false), {
+      onTrue: () =>
+        Effect.succeed(
+          Response.json(
+            {
+              __type: "ConcurrentModificationException",
+              message: "Organization busy",
+            },
+            { status: 409 },
+          ),
+        ),
+      onFalse: accept,
     });
   });
 

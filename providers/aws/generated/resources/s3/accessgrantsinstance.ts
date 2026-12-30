@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -164,6 +165,7 @@ export const AWSAccessGrantsInstance = Effect.fn("AWSAccessGrantsInstance")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAccessGrantsInstanceProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -178,6 +180,7 @@ export const AWSAccessGrantsInstance = Effect.fn("AWSAccessGrantsInstance")(
         requestSchema: AWSAccessGrantsInstanceRequestSchema,
         outputsSchema: AWSAccessGrantsInstanceOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

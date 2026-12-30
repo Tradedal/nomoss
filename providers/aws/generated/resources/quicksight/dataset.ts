@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -2016,6 +2017,7 @@ export function createAWSDataSetDeclaration<Props>(
 export const AWSDataSet = Effect.fn("AWSDataSet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDataSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -2028,6 +2030,7 @@ export const AWSDataSet = Effect.fn("AWSDataSet")(function* (input: {
       requestSchema: AWSDataSetRequestSchema,
       outputsSchema: AWSDataSetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

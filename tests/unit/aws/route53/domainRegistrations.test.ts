@@ -1,17 +1,20 @@
 import { assert, it } from "@effect/vitest";
 import { DomainAcquisition, DomainRegistrations } from "@nomoss/aws-provider";
 import { adoptRegisteredDomainHostedZone } from "@nomoss/aws-provider/adoption";
+import { AWSRegisteredDomain } from "@nomoss/aws-provider/resources/route53domains/registereddomain";
 import {
   makeGetHostedZone,
   makeListTagsForResource,
 } from "@nomoss/aws-sdk/route-53";
-import { Effect, FileSystem, Layer } from "effect";
+import { Effect, FileSystem, Layer, Schema } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { ResourceStackOperations } from "../../../../src/core/stack/resourceStackOperations.js";
+import { ResourceStateSchema } from "../../../../src/core/state/resourceState.js";
 import { ResourceStateStore } from "../../../../src/core/state/stateStore.js";
 import {
   AwsResponseFixture,
   advanceAwsFixtureClock,
+  awsKeychainTestLayer,
   awsResourceTestLayer,
   awsServiceTestLayer,
 } from "../../../support/awsResourceTestLayer.js";
@@ -23,6 +26,76 @@ const testLayer = DomainRegistrations.layer.pipe(
 );
 const acquisitionLayer = DomainAcquisition.layer.pipe(
   Layer.provideMerge(awsServiceTestLayer),
+);
+
+const contact = { FirstName: "PrivateRegistrant", LastName: "Operator" };
+const declareRegistration = () =>
+  AWSRegisteredDomain({
+    logicalId: "Site",
+    retainOnDelete: true,
+    props: {
+      ExpectedAccountId: selection.account,
+      DomainName: "example.test",
+      Authorization: "register-domain",
+      Consent: { MaxPrice: 17, Currency: "USD" },
+      DurationInYears: 1,
+      AutoRenew: false,
+      RegistrantContact: contact,
+      TechContact: contact,
+      AdminContact: contact,
+    },
+  }).pipe(Effect.map((domain) => () => domain.OperationId));
+
+it.effect(
+  "The stack buys a domain once and saves its receipt without exposing the account or contact",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const aws = yield* AwsResponseFixture;
+      const stack = yield* stacks.Stack("domain", declareRegistration());
+      const review = yield* stacks.planPrepared(stack);
+
+      assert.strictEqual(review.plan.createOrUpdate[0]?.[0]?._tag, "Create");
+      assert.strictEqual(yield* aws.route53Domains.registrationRequests, 0);
+
+      const result = yield* stacks
+        .applyPrepared(review)
+        .pipe(Effect.raceFirst(advanceAwsFixtureClock));
+      assert.strictEqual(result.outputs, "operation-example");
+
+      const store = yield* ResourceStateStore;
+      const saved = yield* store.readSavedStates("domain");
+      const document = yield* Schema.encodeEffect(
+        Schema.fromJsonString(Schema.Array(ResourceStateSchema)),
+      )(saved);
+
+      assert.include(document, "operation-example");
+      assert.notInclude(document, selection.account);
+      assert.notInclude(document, contact.FirstName);
+
+      assert.isFalse((yield* stacks.apply(stack)).applied);
+      yield* stacks.destroy(stack);
+      assert.strictEqual(yield* aws.route53Domains.registrationRequests, 1);
+    }).pipe(Effect.provide(awsKeychainTestLayer)),
+);
+
+it.effect(
+  "A retry after a lost registration response requires operator review",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const aws = yield* AwsResponseFixture;
+      const stack = yield* stacks.Stack("domain", declareRegistration());
+      yield* aws.route53Domains.loseRegistrationReply;
+
+      yield* stacks
+        .apply(stack)
+        .pipe(Effect.flip, Effect.raceFirst(advanceAwsFixtureClock));
+      const failure = yield* stacks.apply(stack).pipe(Effect.flip);
+
+      assert.match(failure.message, /operation history/);
+      assert.strictEqual(yield* aws.route53Domains.registrationRequests, 1);
+    }).pipe(Effect.provide(awsKeychainTestLayer)),
 );
 
 const declareZone = (

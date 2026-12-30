@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -200,6 +201,7 @@ export const AWSTrustStoreRevocation = Effect.fn("AWSTrustStoreRevocation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSTrustStoreRevocationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -214,6 +216,7 @@ export const AWSTrustStoreRevocation = Effect.fn("AWSTrustStoreRevocation")(
         requestSchema: AWSTrustStoreRevocationRequestSchema,
         outputsSchema: AWSTrustStoreRevocationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

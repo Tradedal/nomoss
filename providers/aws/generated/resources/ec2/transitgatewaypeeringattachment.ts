@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -265,6 +266,7 @@ export const AWSTransitGatewayPeeringAttachment = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTransitGatewayPeeringAttachmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -279,6 +281,7 @@ export const AWSTransitGatewayPeeringAttachment = Effect.fn(
       requestSchema: AWSTransitGatewayPeeringAttachmentRequestSchema,
       outputsSchema: AWSTransitGatewayPeeringAttachmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

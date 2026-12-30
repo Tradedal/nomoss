@@ -25,6 +25,7 @@ import {
   type ResourceCommandFailure,
   ResourceUpdateRejected,
 } from "./resourceCommandPolicy.js";
+import { ResourceDeletionPolicy } from "./resourceDeletionPolicy.js";
 import { ResourceStabilization } from "./resourceStabilization.js";
 
 // CLEANUP_Q [manual-effect-channels] Keep the identity and ownership contract here and infer channels from the composed provider read.
@@ -187,6 +188,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
           node,
           pendingUpdate,
         }: ResourceRemoval) {
+          yield* ResourceDeletionPolicy.check(node);
           const identity = yield* model.decodeOutputs(node, resource.identity);
 
           const observeActive = () =>
@@ -203,6 +205,7 @@ const makeResourceLifecycle = Effect.gen(function* () {
                   node,
                   pendingUpdate,
                 }).pipe(
+                  ResourceDeletionPolicy.forRemoval(node),
                   Effect.andThen(
                     observeActive().pipe(stabilization.waitForAbsence(timeout)),
                   ),

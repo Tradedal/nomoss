@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -269,6 +270,7 @@ export function createAWSApplicationDeclaration<Props>(
 export const AWSApplication = Effect.fn("AWSApplication")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApplicationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -283,6 +285,7 @@ export const AWSApplication = Effect.fn("AWSApplication")(function* (input: {
       requestSchema: AWSApplicationRequestSchema,
       outputsSchema: AWSApplicationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

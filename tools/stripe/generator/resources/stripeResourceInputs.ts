@@ -588,6 +588,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                 Effect.succeed(
                   Record.has(declaration.properties, declaration.property) ||
                     Record.has(declaration.properties, "logicalId") ||
+                    Record.has(declaration.properties, "lifecycle") ||
                     Record.has(declaration.properties, "props") ||
                     !Arr.every(declaration.required ?? [], (name) =>
                       Record.has(declaration.properties, name),

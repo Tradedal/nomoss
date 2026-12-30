@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -153,6 +154,7 @@ export const AWSInputSecurityGroup = Effect.fn("AWSInputSecurityGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSInputSecurityGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -167,6 +169,7 @@ export const AWSInputSecurityGroup = Effect.fn("AWSInputSecurityGroup")(
         requestSchema: AWSInputSecurityGroupRequestSchema,
         outputsSchema: AWSInputSecurityGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

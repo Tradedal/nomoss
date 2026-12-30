@@ -11,20 +11,20 @@ The [stack](application.ts) sets the timeout in seconds. After you increase it, 
 After [repository setup](../../docs/cli/stack-commands.md#repository-setup), set `AWS_PROFILE` to a sandbox profile with permission to manage SQS queues. The stack deploys to `us-east-1` regardless of `AWS_REGION`. Check that `nomoss-native-sqs-example` is available there, then preview the deployment from the repository root:
 
 ```sh
-yarn nomoss queue diff
+yarn examples queue diff
 ```
 
 For a new deployment, expect `create` beside `Queue`. Continue to the creation step only if the plan proposes a new queue and the name is available in your sandbox.
 
-If the plan reports `update` or `unchanged`, run `yarn nomoss queue state read Queue`. Check that `QueueUrl` identifies your sandbox account and the exercise queue. Save that URL for comparison. If the saved timeout is 30 seconds, continue with [the update](#increase-the-visibility-timeout). If it is already 60 seconds, set the declaration to 60 and confirm that `diff` reports `unchanged` before [cleanup](#delete-the-exercise-queue).
+If the plan reports `update` or `unchanged`, run `yarn examples queue state read Queue`. Check that `QueueUrl` identifies your sandbox account and the exercise queue. Save that URL for comparison. If the saved timeout is 30 seconds, continue with [the update](#increase-the-visibility-timeout). If it is already 60 seconds, set the declaration to 60 and confirm that `diff` reports `unchanged` before [cleanup](#delete-the-exercise-queue).
 
 ## Create the queue and record its URL
 
 The stack starts with a 30-second visibility timeout. Deploy it, then inspect the state Nomoss saved for the resource named `Queue`:
 
 ```sh
-yarn nomoss queue create
-yarn nomoss queue state read Queue
+yarn examples queue create
+yarn examples queue state read Queue
 ```
 
 Copy `QueueUrl` from the resource outputs. When you update the queue, the AWS provider uses this URL to send the new settings to SQS.
@@ -36,7 +36,7 @@ Copy `QueueUrl` from the resource outputs. When you update the queue, the AWS pr
 In [application.ts](application.ts), change `VisibilityTimeout: 30` to `VisibilityTimeout: 60`. Keep the queue name and logical ID unchanged. Compare the edited declaration with the saved state:
 
 ```sh
-yarn nomoss queue diff --detailed
+yarn examples queue diff --detailed
 ```
 
 Check that the plan shows an update to `Queue` and that only the timeout changes. For a fresh exercise, the old value is 30 seconds and the new one is 60. If the plan proposes replacement or deletion, check the name and logical ID before you apply the plan.
@@ -44,9 +44,9 @@ Check that the plan shows an update to `Queue` and that only the timeout changes
 Apply the update, inspect the saved values and check for outstanding changes:
 
 ```sh
-yarn nomoss queue update
-yarn nomoss queue state read Queue
-yarn nomoss queue diff
+yarn examples queue update
+yarn examples queue state read Queue
+yarn examples queue diff
 ```
 
 The saved timeout should be 60 seconds and `QueueUrl` should match the URL you copied. The final `diff` should report `unchanged`, which means the saved configuration matches the declaration.
@@ -56,8 +56,8 @@ The saved timeout should be 60 seconds and `QueueUrl` should match the URL you c
 Run these commands in the same checkout to delete the queue and its messages, then check the stack state:
 
 ```sh
-yarn nomoss queue delete
-yarn nomoss queue state list
+yarn examples queue delete
+yarn examples queue state list
 ```
 
 The stack should now be empty. Restore `VisibilityTimeout: 30` in [application.ts](application.ts) before the next run.

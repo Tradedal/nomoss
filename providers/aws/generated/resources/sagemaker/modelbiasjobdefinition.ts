@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -795,6 +796,7 @@ export const AWSModelBiasJobDefinition = Effect.fn("AWSModelBiasJobDefinition")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSModelBiasJobDefinitionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -809,6 +811,7 @@ export const AWSModelBiasJobDefinition = Effect.fn("AWSModelBiasJobDefinition")(
         requestSchema: AWSModelBiasJobDefinitionRequestSchema,
         outputsSchema: AWSModelBiasJobDefinitionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

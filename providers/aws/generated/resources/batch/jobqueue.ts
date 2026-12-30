@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -260,6 +261,7 @@ export function createAWSJobQueueDeclaration<Props>(
 export const AWSJobQueue = Effect.fn("AWSJobQueue")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSJobQueueProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -272,6 +274,7 @@ export const AWSJobQueue = Effect.fn("AWSJobQueue")(function* (input: {
       requestSchema: AWSJobQueueRequestSchema,
       outputsSchema: AWSJobQueueOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

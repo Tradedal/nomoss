@@ -319,7 +319,13 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
         "AwsServiceResourceSources.prepareDeclarations",
       )(function* (
         manifestPath: string,
-        { registryOnly } = { registryOnly: false },
+        {
+          registryOnly,
+          selectedType,
+        }: {
+          readonly registryOnly: boolean;
+          readonly selectedType: (typeName: string) => boolean;
+        },
       ) {
         // The declaration manifest selects a region and a complete resource
         // set. Verify its documents before importing relationships among them.
@@ -424,14 +430,17 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
           }),
         );
 
-        const metadata = yield* metadataImporter.prepare({
-          region: source.region,
-          documents,
-          relationships,
-          reportDirectory: yield* fs.makeTempDirectory({
-            prefix: "nomoss-resource-metadata-",
-          }),
-        });
+        const metadata = yield* metadataImporter.prepare(
+          {
+            region: source.region,
+            documents,
+            relationships,
+            reportDirectory: yield* fs.makeTempDirectory({
+              prefix: "nomoss-resource-metadata-",
+            }),
+          },
+          selectedType,
+        );
 
         // Metadata import preserves input order. Associate each catalog with
         // its pinned source and original definition; relationships are shared

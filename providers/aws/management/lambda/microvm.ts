@@ -15,6 +15,7 @@ import {
 import { resourceResponse } from "../resourceRequest.js";
 import { makeLambdaResourceName } from "./identifiers.js";
 import { microvmRunRequest } from "./microvmRequests.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 
 const identity = Schema.Struct({
   MicrovmId: AWSMicrovmOutputsSchema.fields.MicrovmId,
@@ -44,14 +45,16 @@ export class LambdaMicrovmPolicy extends Context.Service<LambdaMicrovmPolicy>()(
       const lifecycle = resources.forResource(
         {
           identity,
-          lookup: ({ MicrovmId }) =>
-            lambda.getMicrovm({ microvmIdentifier: MicrovmId }).pipe(
-              Effect.flatMap((reply) => decode(reply, {})),
-              Effect.map(
-                Option.liftPredicate(({ State }) => State !== "TERMINATED"),
+          lookup: (saved) =>
+            lambda
+              .getMicrovm(Struct.renameKeys(saved, lambdaIdentifierKeys))
+              .pipe(
+                Effect.flatMap((reply) => decode(reply, {})),
+                Effect.map(
+                  Option.liftPredicate(({ State }) => State !== "TERMINATED"),
+                ),
+                Effect.catchIf(missing, () => Effect.succeedNone),
               ),
-              Effect.catchIf(missing, () => Effect.succeedNone),
-            ),
           ownership: {
             matches: (expected, observed) =>
               expected.MicrovmId === observed.MicrovmId,
@@ -87,7 +90,9 @@ export class LambdaMicrovmPolicy extends Context.Service<LambdaMicrovmPolicy>()(
           seen.State === "RUNNING" || seen.State === "SUSPENDED",
         destroy: ({ MicrovmId }) =>
           lambda
-            .terminateMicrovm({ microvmIdentifier: MicrovmId })
+            .terminateMicrovm(
+              Struct.renameKeys({ MicrovmId }, lambdaIdentifierKeys),
+            )
             .pipe(Effect.catchIf(missing, () => Effect.void)),
       });
     }),

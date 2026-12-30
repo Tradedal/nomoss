@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -231,6 +232,7 @@ export function createAWSVpcOriginDeclaration<Props>(
 export const AWSVpcOrigin = Effect.fn("AWSVpcOrigin")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVpcOriginProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -245,6 +247,7 @@ export const AWSVpcOrigin = Effect.fn("AWSVpcOrigin")(function* (input: {
       requestSchema: AWSVpcOriginRequestSchema,
       outputsSchema: AWSVpcOriginOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

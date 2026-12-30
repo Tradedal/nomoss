@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -375,6 +376,7 @@ export function createAWSIdNamespaceDeclaration<Props>(
 export const AWSIdNamespace = Effect.fn("AWSIdNamespace")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIdNamespaceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -389,6 +391,7 @@ export const AWSIdNamespace = Effect.fn("AWSIdNamespace")(function* (input: {
       requestSchema: AWSIdNamespaceRequestSchema,
       outputsSchema: AWSIdNamespaceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

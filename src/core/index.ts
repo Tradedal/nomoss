@@ -1,4 +1,5 @@
 export * from "./asset.js";
+export * from "./keychain.js";
 export * from "./resource/lifecycle.js";
 export {
   annotateResourceSchema,
@@ -16,6 +17,7 @@ export {
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceKeySchema,
+  type ResourceLifecycleOptions,
   ResourceModel,
   type ResourceNode,
   ResourceNodeSchema,
@@ -43,14 +45,17 @@ export {
   ResourceTypeSchema,
   readResourceSchemaAnnotation,
   resourceModelLayer,
+  withLifecycle,
 } from "./resource/model.js";
 export * from "./resource/resourceCommandPolicy.js";
+export * from "./resource/resourceDeletionPolicy.js";
 export * from "./resource/resourceGraphBuilder.js";
 export * from "./resource/resourceGraphStore.js";
 export { ResourceOutputStackMismatch } from "./resource/resourceOutputBinding.js";
 export { ResourceOutputPropertyPathInvalid } from "./resource/resourceOutputResolver.js";
 export * from "./runtime/stackRuntimeLayer.js";
 export * from "./runtime/tracing.js";
+export * from "./secrets.js";
 export * from "./stack/planner.js";
 export * from "./stack/resourceStackDefinition.js";
 export * from "./stack/resourceStackLifecycle.js";

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -207,6 +208,7 @@ export const AWSSchedulingPolicy = Effect.fn("AWSSchedulingPolicy")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSchedulingPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -221,6 +223,7 @@ export const AWSSchedulingPolicy = Effect.fn("AWSSchedulingPolicy")(
         requestSchema: AWSSchedulingPolicyRequestSchema,
         outputsSchema: AWSSchedulingPolicyOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

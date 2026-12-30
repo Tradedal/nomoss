@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -822,6 +823,7 @@ export function createAWSWorkGroupDeclaration<Props>(
 export const AWSWorkGroup = Effect.fn("AWSWorkGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWorkGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -836,6 +838,7 @@ export const AWSWorkGroup = Effect.fn("AWSWorkGroup")(function* (input: {
       requestSchema: AWSWorkGroupRequestSchema,
       outputsSchema: AWSWorkGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -7,15 +7,15 @@ The [stack](application.ts) deploys a workflow that waits five seconds and retur
 Complete the [repository setup](../../docs/cli/stack-commands.md#repository-setup) and install the AWS CLI. Set `AWS_PROFILE` to a sandbox profile that can manage the workflow and its IAM role, pass the role to Step Functions and start and inspect executions. Set `AWS_REGION` to a region where `nomoss-example-handoff` is unused.
 
 ```sh
-yarn nomoss state-machine dependencies
-yarn nomoss state-machine diff
+yarn examples state-machine dependencies
+yarn examples state-machine diff
 ```
 
 Look for `HandoffWorkflow depends on ExecutionRole` and a plan to create both resources. Deploy the stack and inspect the state machine's saved properties and outputs:
 
 ```sh
-yarn nomoss state-machine create
-yarn nomoss state-machine state read HandoffWorkflow
+yarn examples state-machine create
+yarn examples state-machine state read HandoffWorkflow
 ```
 
 ## Run the workflow and check its output
@@ -32,6 +32,6 @@ The workflow waits five seconds. Repeat the last command after that wait. A succ
 
 ## Delete the stack
 
-Run `yarn nomoss state-machine delete`. Nomoss removes the workflow before its role. Check `yarn nomoss state-machine state list` for an empty stack.
+Run `yarn examples state-machine delete`. Nomoss removes the workflow before its role. Check `yarn examples state-machine state list` for an empty stack.
 
 The [Items API](../items-api/README.md) uses the same approach to give five Lambda functions access to one DynamoDB table.
