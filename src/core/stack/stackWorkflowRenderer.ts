@@ -76,6 +76,12 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           Option.map(() => "adopt existing resource"),
         );
 
+      const protectionLabel = (node: ResourceNode) =>
+        Bool.match(node.lifecycle?.protected === true, {
+          onTrue: () => "enable deletion protection",
+          onFalse: () => "disable deletion protection",
+        });
+
       const removalPlan = ({ node }: { readonly node: ResourceNode }) =>
         `\u001b[31m[-] ${model.resourceLabel(node)}${Bool.match(node.retainOnDelete === true, { onTrue: () => " (retain resource)", onFalse: () => "" })}\u001b[0m`;
 
@@ -141,7 +147,8 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
             Arr.flatten,
           );
 
-          yield* Arr.match(actions, {
+          const protection = input.plan.protectionChanges ?? [];
+          yield* Arr.match([...actions, ...protection], {
             onEmpty: () =>
               Console.log(`No changes planned for stack "${input.stackName}".`),
             onNonEmpty: () =>
@@ -149,6 +156,15 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
                 Effect.andThen(Console.log("Resources")),
               ),
           });
+
+          yield* Effect.forEach(
+            protection,
+            (node) =>
+              Console.log(
+                `[~] ${model.resourceLabel(node)}  ${protectionLabel(node)}`,
+              ),
+            { discard: true },
+          );
 
           yield* Effect.forEach(
             actions,
@@ -222,6 +238,11 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
             ),
           );
 
+          const protection = Record.fromIterableBy(
+            plan.protectionChanges ?? [],
+            (node) => node.key.logicalId,
+          );
+
           const rows = [
             ...removalRows(plan.delete),
             ...Arr.map(Arr.fromIterable(Graph.topo(desired)), ([, node]) => ({
@@ -256,7 +277,18 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           yield* Effect.forEach(
             rows,
             Effect.fnUntraced(function* ({ node, status, desired }) {
-              const row = `  ${model.resourceLabel(node)}  ${status}`;
+              const change = Record.get(protection, node.key.logicalId);
+              const label = Option.match(change, {
+                onNone: () => status,
+                onSome: (changed) =>
+                  Match.value(status).pipe(
+                    Match.when("unchanged", () => protectionLabel(changed)),
+                    Match.orElse(
+                      () => `${status}, ${protectionLabel(changed)}`,
+                    ),
+                  ),
+              });
+              const row = `  ${model.resourceLabel(node)}  ${label}`;
               const line = Match.value(canColor && status === "create").pipe(
                 Match.when(true, () => `\u001b[32m${row}\u001b[0m`),
                 Match.orElse(() => row),
@@ -597,7 +629,16 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
           const adopted = counts.Adopt?.length ?? 0;
           const released = counts.Release?.length ?? 0;
           const created = counts.Create?.length ?? 0;
-          const updated = counts.Update?.length ?? 0;
+          const changed = Record.fromIterableBy(
+            Arr.filter(completed, (event) => event.operation !== "NoOp"),
+            (event) => event.node.key.logicalId,
+          );
+          const protectionOnly = Arr.filter(
+            result.plan.protectionChanges ?? [],
+            (node) => !Record.has(changed, node.key.logicalId),
+          );
+
+          const updated = (counts.Update?.length ?? 0) + protectionOnly.length;
           const replaced = counts.Replace?.length ?? 0;
           const deleted =
             (counts.Delete?.length ?? 0) + (counts.Destroy?.length ?? 0);

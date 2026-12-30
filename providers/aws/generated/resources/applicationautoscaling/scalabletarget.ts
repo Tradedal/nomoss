@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -373,6 +374,7 @@ export const AWSScalableTarget = Effect.fn("AWSScalableTarget")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSScalableTargetProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -387,6 +389,7 @@ export const AWSScalableTarget = Effect.fn("AWSScalableTarget")(
         requestSchema: AWSScalableTargetRequestSchema,
         outputsSchema: AWSScalableTargetOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

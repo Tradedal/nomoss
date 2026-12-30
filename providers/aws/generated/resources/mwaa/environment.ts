@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -762,6 +763,7 @@ export function createAWSEnvironmentDeclaration<Props>(
 export const AWSEnvironment = Effect.fn("AWSEnvironment")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEnvironmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -776,6 +778,7 @@ export const AWSEnvironment = Effect.fn("AWSEnvironment")(function* (input: {
       requestSchema: AWSEnvironmentRequestSchema,
       outputsSchema: AWSEnvironmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

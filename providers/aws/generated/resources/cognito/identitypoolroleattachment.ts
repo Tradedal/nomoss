@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -215,6 +216,7 @@ export const AWSIdentityPoolRoleAttachment = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIdentityPoolRoleAttachmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -229,6 +231,7 @@ export const AWSIdentityPoolRoleAttachment = Effect.fn(
       requestSchema: AWSIdentityPoolRoleAttachmentRequestSchema,
       outputsSchema: AWSIdentityPoolRoleAttachmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -204,6 +205,7 @@ export function createAWSUserJourneyDeclaration<Props>(
 export const AWSUserJourney = Effect.fn("AWSUserJourney")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSUserJourneyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -218,6 +220,7 @@ export const AWSUserJourney = Effect.fn("AWSUserJourney")(function* (input: {
       requestSchema: AWSUserJourneyRequestSchema,
       outputsSchema: AWSUserJourneyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

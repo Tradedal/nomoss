@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -368,6 +369,7 @@ export function createAWSFormDeclaration<Props>(
 export const AWSForm = Effect.fn("AWSForm")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFormProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -378,6 +380,7 @@ export const AWSForm = Effect.fn("AWSForm")(function* (input: {
     requestSchema: AWSFormRequestSchema,
     outputsSchema: AWSFormOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSFormResource = createAWSFormDeclaration(

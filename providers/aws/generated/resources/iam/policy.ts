@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -155,6 +156,7 @@ export function createAWSPolicyDeclaration<Props>(
 export const AWSPolicy = Effect.fn("AWSPolicy")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -167,6 +169,7 @@ export const AWSPolicy = Effect.fn("AWSPolicy")(function* (input: {
       requestSchema: AWSPolicyRequestSchema,
       outputsSchema: AWSPolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

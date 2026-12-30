@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -162,6 +163,7 @@ export const AWSOriginAccessControl = Effect.fn("AWSOriginAccessControl")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSOriginAccessControlProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -176,6 +178,7 @@ export const AWSOriginAccessControl = Effect.fn("AWSOriginAccessControl")(
         requestSchema: AWSOriginAccessControlRequestSchema,
         outputsSchema: AWSOriginAccessControlOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

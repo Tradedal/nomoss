@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -189,6 +190,7 @@ export function createAWSReceiptRuleDeclaration<Props>(
 export const AWSReceiptRule = Effect.fn("AWSReceiptRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSReceiptRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -203,6 +205,7 @@ export const AWSReceiptRule = Effect.fn("AWSReceiptRule")(function* (input: {
       requestSchema: AWSReceiptRuleRequestSchema,
       outputsSchema: AWSReceiptRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -856,6 +857,7 @@ export function createAWSRuleDeclaration<Props>(
 export const AWSRule = Effect.fn("AWSRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -866,6 +868,7 @@ export const AWSRule = Effect.fn("AWSRule")(function* (input: {
     requestSchema: AWSRuleRequestSchema,
     outputsSchema: AWSRuleOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSRuleResource = createAWSRuleDeclaration(

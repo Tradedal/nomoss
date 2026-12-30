@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -355,6 +356,7 @@ export function createAWSAccessPointDeclaration<Props>(
 export const AWSAccessPoint = Effect.fn("AWSAccessPoint")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAccessPointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -369,6 +371,7 @@ export const AWSAccessPoint = Effect.fn("AWSAccessPoint")(function* (input: {
       requestSchema: AWSAccessPointRequestSchema,
       outputsSchema: AWSAccessPointOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

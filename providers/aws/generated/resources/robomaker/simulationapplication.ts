@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -297,6 +298,7 @@ export const AWSSimulationApplication = Effect.fn("AWSSimulationApplication")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSimulationApplicationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -311,6 +313,7 @@ export const AWSSimulationApplication = Effect.fn("AWSSimulationApplication")(
         requestSchema: AWSSimulationApplicationRequestSchema,
         outputsSchema: AWSSimulationApplicationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

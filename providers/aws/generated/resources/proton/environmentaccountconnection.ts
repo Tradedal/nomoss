@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -263,6 +264,7 @@ export const AWSEnvironmentAccountConnection = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEnvironmentAccountConnectionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -277,6 +279,7 @@ export const AWSEnvironmentAccountConnection = Effect.fn(
       requestSchema: AWSEnvironmentAccountConnectionRequestSchema,
       outputsSchema: AWSEnvironmentAccountConnectionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

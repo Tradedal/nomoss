@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -365,6 +366,7 @@ export const AWSPatchBaseline = Effect.fn("AWSPatchBaseline")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSPatchBaselineProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -379,6 +381,7 @@ export const AWSPatchBaseline = Effect.fn("AWSPatchBaseline")(
         requestSchema: AWSPatchBaselineRequestSchema,
         outputsSchema: AWSPatchBaselineOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

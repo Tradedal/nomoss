@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -541,6 +542,7 @@ export function createAWSBrokerDeclaration<Props>(
 export const AWSBroker = Effect.fn("AWSBroker")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBrokerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -553,6 +555,7 @@ export const AWSBroker = Effect.fn("AWSBroker")(function* (input: {
       requestSchema: AWSBrokerRequestSchema,
       outputsSchema: AWSBrokerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

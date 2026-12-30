@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -1419,6 +1420,7 @@ export function createAWSModelPackageDeclaration<Props>(
 export const AWSModelPackage = Effect.fn("AWSModelPackage")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSModelPackageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1433,6 +1435,7 @@ export const AWSModelPackage = Effect.fn("AWSModelPackage")(function* (input: {
       requestSchema: AWSModelPackageRequestSchema,
       outputsSchema: AWSModelPackageOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

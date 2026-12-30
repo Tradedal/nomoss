@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -174,6 +175,7 @@ export function createAWSApiKeyDeclaration<Props>(
 export const AWSApiKey = Effect.fn("AWSApiKey")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApiKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -186,6 +188,7 @@ export const AWSApiKey = Effect.fn("AWSApiKey")(function* (input: {
       requestSchema: AWSApiKeyRequestSchema,
       outputsSchema: AWSApiKeyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -1,7 +1,9 @@
 import {
   Array as Arr,
   Context,
+  Data,
   Effect,
+  type Filter,
   Layer,
   Match,
   Option,
@@ -19,6 +21,28 @@ import {
   type StripeOperation,
   type StripePayload,
 } from "./stripeClientModel.js";
+
+export class StripeRequestDenied extends Data.TaggedError(
+  "StripeRequestDenied",
+)<{ readonly message: string }> {}
+
+/**
+ * Stripe can retire an object with a POST. The provider needs the encoded
+ * parameters as well as the operation to distinguish retirement from edits.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Filter.ts (FilterEffect)
+ */
+export class StripeRequestFilter extends Context.Service<
+  StripeRequestFilter,
+  Filter.FilterEffect<
+    {
+      readonly operation: StripeOperation;
+      readonly payload: StripePayload;
+    },
+    void,
+    string
+  >
+>()("@nomoss/stripe-sdk/stripeClient/StripeRequestFilter") {}
 
 /**
  * StripeClient validates generated inputs, sends authenticated Stripe requests,
@@ -175,6 +199,19 @@ export class StripeClient extends Context.Service<StripeClient>()(
         const payload: StripePayload = yield* Schema.encodeEffect(
           operation.input,
         )(input);
+
+        const filter = yield* Effect.serviceOption(StripeRequestFilter);
+        yield* filter.pipe(
+          Option.map((check) =>
+            check({ operation, payload }).pipe(
+              Effect.flatMap(Effect.fromResult),
+              Effect.mapError(
+                (message) => new StripeRequestDenied({ message }),
+              ),
+            ),
+          ),
+          Effect.transposeOption,
+        );
 
         const path = Arr.reduce(
           operation.pathParameters,

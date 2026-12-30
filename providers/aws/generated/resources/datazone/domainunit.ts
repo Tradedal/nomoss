@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -243,6 +244,7 @@ export function createAWSDomainUnitDeclaration<Props>(
 export const AWSDomainUnit = Effect.fn("AWSDomainUnit")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDomainUnitProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -257,6 +259,7 @@ export const AWSDomainUnit = Effect.fn("AWSDomainUnit")(function* (input: {
       requestSchema: AWSDomainUnitRequestSchema,
       outputsSchema: AWSDomainUnitOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

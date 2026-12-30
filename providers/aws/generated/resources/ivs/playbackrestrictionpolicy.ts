@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -190,6 +191,7 @@ export const AWSPlaybackRestrictionPolicy = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPlaybackRestrictionPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -204,6 +206,7 @@ export const AWSPlaybackRestrictionPolicy = Effect.fn(
       requestSchema: AWSPlaybackRestrictionPolicyRequestSchema,
       outputsSchema: AWSPlaybackRestrictionPolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

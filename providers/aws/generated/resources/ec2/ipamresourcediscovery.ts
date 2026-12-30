@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -267,6 +268,7 @@ export const AWSIPAMResourceDiscovery = Effect.fn("AWSIPAMResourceDiscovery")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSIPAMResourceDiscoveryProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -281,6 +283,7 @@ export const AWSIPAMResourceDiscovery = Effect.fn("AWSIPAMResourceDiscovery")(
         requestSchema: AWSIPAMResourceDiscoveryRequestSchema,
         outputsSchema: AWSIPAMResourceDiscoveryOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

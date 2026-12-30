@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -166,6 +167,7 @@ export const AWSApplicationEntitlementAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApplicationEntitlementAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -180,6 +182,7 @@ export const AWSApplicationEntitlementAssociation = Effect.fn(
       requestSchema: AWSApplicationEntitlementAssociationRequestSchema,
       outputsSchema: AWSApplicationEntitlementAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

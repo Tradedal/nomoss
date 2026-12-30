@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -171,6 +172,7 @@ export const AWSCodeInterpreter = Effect.fn("AWSCodeInterpreter")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCodeInterpreterProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -185,6 +187,7 @@ export const AWSCodeInterpreter = Effect.fn("AWSCodeInterpreter")(
         requestSchema: AWSCodeInterpreterRequestSchema,
         outputsSchema: AWSCodeInterpreterOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

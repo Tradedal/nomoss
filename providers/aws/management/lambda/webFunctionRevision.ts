@@ -14,6 +14,7 @@ import {
 } from "../../generated/resources/lambda/webfunctionrevision.js";
 import { resourceResponse } from "../resourceRequest.js";
 import { makeLambdaPublication } from "./publication.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 import { webFunctionRequests } from "./webFunctionRequests.js";
 
 const identity = Schema.Struct({ FunctionArn: AwsArn, RevisionArn: AwsArn });
@@ -51,12 +52,11 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
       const lifecycle = resources.forResource(
         {
           identity,
-          lookup: ({ FunctionArn, RevisionArn }) =>
+          lookup: (saved) =>
             lambda
-              .getWebFunctionRevision({
-                functionName: FunctionArn,
-                revisionId: RevisionArn,
-              })
+              .getWebFunctionRevision(
+                Struct.renameKeys(saved, lambdaIdentifierKeys),
+              )
               .pipe(
                 Effect.flatMap((reply) => decode(reply, {})),
                 Effect.asSome,
@@ -116,10 +116,9 @@ export class LambdaWebFunctionRevisionPolicy extends Context.Service<LambdaWebFu
 
       const destroy = lifecycle.remove(({ identity }) =>
         lambda
-          .deleteWebFunctionRevision({
-            functionName: identity.FunctionArn,
-            revisionId: identity.RevisionArn,
-          })
+          .deleteWebFunctionRevision(
+            Struct.renameKeys(identity, lambdaIdentifierKeys),
+          )
           .pipe(
             Effect.asVoid,
             Effect.catchIf(missing, () => Effect.void),

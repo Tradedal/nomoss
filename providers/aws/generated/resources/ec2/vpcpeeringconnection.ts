@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -246,6 +247,7 @@ export const AWSVPCPeeringConnection = Effect.fn("AWSVPCPeeringConnection")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSVPCPeeringConnectionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -260,6 +262,7 @@ export const AWSVPCPeeringConnection = Effect.fn("AWSVPCPeeringConnection")(
         requestSchema: AWSVPCPeeringConnectionRequestSchema,
         outputsSchema: AWSVPCPeeringConnectionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

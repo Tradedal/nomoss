@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -208,6 +209,7 @@ export const AWSContactFlowModuleVersion = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSContactFlowModuleVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -222,6 +224,7 @@ export const AWSContactFlowModuleVersion = Effect.fn(
       requestSchema: AWSContactFlowModuleVersionRequestSchema,
       outputsSchema: AWSContactFlowModuleVersionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

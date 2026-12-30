@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -202,6 +203,7 @@ export const AWSIPAMPrefixListResolverTarget = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIPAMPrefixListResolverTargetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -216,6 +218,7 @@ export const AWSIPAMPrefixListResolverTarget = Effect.fn(
       requestSchema: AWSIPAMPrefixListResolverTargetRequestSchema,
       outputsSchema: AWSIPAMPrefixListResolverTargetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

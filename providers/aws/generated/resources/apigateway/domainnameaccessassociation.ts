@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -164,6 +165,7 @@ export const AWSDomainNameAccessAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDomainNameAccessAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -178,6 +180,7 @@ export const AWSDomainNameAccessAssociation = Effect.fn(
       requestSchema: AWSDomainNameAccessAssociationRequestSchema,
       outputsSchema: AWSDomainNameAccessAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

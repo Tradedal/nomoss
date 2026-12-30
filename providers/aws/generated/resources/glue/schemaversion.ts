@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -234,6 +235,7 @@ export const AWSSchemaVersion = Effect.fn("AWSSchemaVersion")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSchemaVersionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -248,6 +250,7 @@ export const AWSSchemaVersion = Effect.fn("AWSSchemaVersion")(
         requestSchema: AWSSchemaVersionRequestSchema,
         outputsSchema: AWSSchemaVersionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

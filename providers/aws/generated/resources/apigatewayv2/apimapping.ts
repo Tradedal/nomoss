@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -232,6 +233,7 @@ export function createAWSApiMappingDeclaration<Props>(
 export const AWSApiMapping = Effect.fn("AWSApiMapping")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApiMappingProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -246,6 +248,7 @@ export const AWSApiMapping = Effect.fn("AWSApiMapping")(function* (input: {
       requestSchema: AWSApiMappingRequestSchema,
       outputsSchema: AWSApiMappingOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -538,6 +539,7 @@ export function createAWSSpaceDeclaration<Props>(
 export const AWSSpace = Effect.fn("AWSSpace")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSpaceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -548,6 +550,7 @@ export const AWSSpace = Effect.fn("AWSSpace")(function* (input: {
     requestSchema: AWSSpaceRequestSchema,
     outputsSchema: AWSSpaceOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSSpaceResource = createAWSSpaceDeclaration(

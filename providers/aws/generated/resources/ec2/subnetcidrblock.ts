@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -229,6 +230,7 @@ export const AWSSubnetCidrBlock = Effect.fn("AWSSubnetCidrBlock")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSubnetCidrBlockProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -243,6 +245,7 @@ export const AWSSubnetCidrBlock = Effect.fn("AWSSubnetCidrBlock")(
         requestSchema: AWSSubnetCidrBlockRequestSchema,
         outputsSchema: AWSSubnetCidrBlockOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

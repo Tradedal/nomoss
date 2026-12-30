@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -380,6 +381,7 @@ export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSourceApiAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -394,6 +396,7 @@ export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
         requestSchema: AWSSourceApiAssociationRequestSchema,
         outputsSchema: AWSSourceApiAssociationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

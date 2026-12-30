@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -342,6 +343,7 @@ export function createAWSCapabilityDeclaration<Props>(
 export const AWSCapability = Effect.fn("AWSCapability")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCapabilityProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -356,6 +358,7 @@ export const AWSCapability = Effect.fn("AWSCapability")(function* (input: {
       requestSchema: AWSCapabilityRequestSchema,
       outputsSchema: AWSCapabilityOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

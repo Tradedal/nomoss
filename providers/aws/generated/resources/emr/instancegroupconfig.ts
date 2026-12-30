@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -279,6 +280,7 @@ export const AWSInstanceGroupConfig = Effect.fn("AWSInstanceGroupConfig")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSInstanceGroupConfigProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -293,6 +295,7 @@ export const AWSInstanceGroupConfig = Effect.fn("AWSInstanceGroupConfig")(
         requestSchema: AWSInstanceGroupConfigRequestSchema,
         outputsSchema: AWSInstanceGroupConfigOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

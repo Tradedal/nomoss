@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -239,6 +240,7 @@ export const AWSLogicallyAirGappedBackupVault = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLogicallyAirGappedBackupVaultProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -253,6 +255,7 @@ export const AWSLogicallyAirGappedBackupVault = Effect.fn(
       requestSchema: AWSLogicallyAirGappedBackupVaultRequestSchema,
       outputsSchema: AWSLogicallyAirGappedBackupVaultOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

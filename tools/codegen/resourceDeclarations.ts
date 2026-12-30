@@ -69,6 +69,7 @@ export class ResourceDeclarations extends Context.Service<ResourceDeclarations>(
               property("requestSchema", identifier(requestSchema)),
               property("outputsSchema", identifier(`${name}OutputsSchema`)),
               factory.createShorthandPropertyAssignment("props"),
+              property("lifecycle", access("input", "lifecycle")),
             ],
             Option.fromUndefinedOr(options.retainOnDelete).pipe(
               Option.map((value) => property("retainOnDelete", value)),

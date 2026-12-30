@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -908,6 +909,7 @@ export const AWSDaemonTaskDefinition = Effect.fn("AWSDaemonTaskDefinition")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDaemonTaskDefinitionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -922,6 +924,7 @@ export const AWSDaemonTaskDefinition = Effect.fn("AWSDaemonTaskDefinition")(
         requestSchema: AWSDaemonTaskDefinitionRequestSchema,
         outputsSchema: AWSDaemonTaskDefinitionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

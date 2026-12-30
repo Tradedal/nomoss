@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -215,6 +216,7 @@ export function createAWSImageDeclaration<Props>(
 export const AWSImage = Effect.fn("AWSImage")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSImageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -225,6 +227,7 @@ export const AWSImage = Effect.fn("AWSImage")(function* (input: {
     requestSchema: AWSImageRequestSchema,
     outputsSchema: AWSImageOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSImageResource = createAWSImageDeclaration(

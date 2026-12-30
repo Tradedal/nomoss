@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -1104,6 +1105,7 @@ export function createAWSClusterDeclaration<Props>(
 export const AWSCluster = Effect.fn("AWSCluster")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSClusterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1116,6 +1118,7 @@ export const AWSCluster = Effect.fn("AWSCluster")(function* (input: {
       requestSchema: AWSClusterRequestSchema,
       outputsSchema: AWSClusterOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

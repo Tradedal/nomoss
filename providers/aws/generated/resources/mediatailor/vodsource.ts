@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -180,6 +181,7 @@ export function createAWSVodSourceDeclaration<Props>(
 export const AWSVodSource = Effect.fn("AWSVodSource")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVodSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -194,6 +196,7 @@ export const AWSVodSource = Effect.fn("AWSVodSource")(function* (input: {
       requestSchema: AWSVodSourceRequestSchema,
       outputsSchema: AWSVodSourceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

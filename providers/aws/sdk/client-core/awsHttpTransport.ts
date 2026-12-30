@@ -1,6 +1,7 @@
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
+import type * as Filter from "effect/Filter";
 import * as Headers from "effect/http/Headers";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -32,6 +33,26 @@ type AwsTransportOperation = AwsHttpOperation & {
     | Pick<NonNullable<AwsOperation["restXml"]>, "query">
     | undefined;
 };
+
+/**
+ * The AwsRequestFilter service lets a provider reject an operation using its
+ * modeled input before signing. Each retry needs a fresh decision because the
+ * resource may have acquired protection since the previous attempt.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Filter.ts (FilterEffect)
+ */
+export class AwsRequestFilter extends Context.Service<
+  AwsRequestFilter,
+  Filter.FilterEffect<
+    {
+      readonly service: AwsServiceDefinition;
+      readonly operation: AwsHttpOperation;
+      readonly input: Readonly<Record<string, unknown>>;
+    },
+    void,
+    string
+  >
+>()("@nomoss/aws-sdk-core/awsHttpTransport/AwsRequestFilter") {}
 
 /**
  * The AwsSingleAttempt reference lets a caller limit a mutation to one HTTP
@@ -181,6 +202,17 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
   ) {
     const settings = yield* configuration.resolveConfiguration();
     const singleAttempt = yield* AwsSingleAttempt;
+    const filter = yield* Effect.serviceOption(AwsRequestFilter);
+    const permission = Option.match(filter, {
+      onNone: () => Effect.void,
+      onSome: (check) =>
+        check({ service, operation, input }).pipe(
+          Effect.flatMap(Effect.fromResult),
+          Effect.mapError(
+            (message) => new AwsClientConfigurationError({ message }),
+          ),
+        ),
+    });
 
     const limiter = yield* Effect.when(
       clientLimiter ?? transportLimiter,
@@ -231,6 +263,7 @@ const makeAwsHttpTransport = /* @__PURE__ */ Effect.gen(function* () {
         return Match.value(operation.unsigned).pipe(
           Match.when(true, () => Effect.succeed(request)),
           Match.orElse(() => authorize(request)),
+          (sign) => permission.pipe(Effect.andThen(sign)),
           Effect.flatMap((signed) => http.postprocess(Effect.succeed(signed))),
           Effect.filterOrElse(
             // RPC v2 requires both the protocol identifier and HTTP 200

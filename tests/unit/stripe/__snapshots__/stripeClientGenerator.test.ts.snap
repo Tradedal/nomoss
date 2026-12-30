@@ -411,7 +411,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeThingResourcePolicyDefinition
     ]));
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema, Record, Predicate } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema, Record, Predicate } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingDeclarationPropsSchema } from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
 import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
@@ -428,6 +429,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingDeclarationPropsEntity["configuration"];
         } & Omit<ExampleThingDeclarationPropsEntity, "configuration">) {
             const props = yield* (Schema.decodeUnknownEffect)((Schema.toType)(ExampleThingDeclarationPropsEntitySchema))((Record.filter)({
@@ -441,7 +443,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingDeclarationPropsEntitySchema,
                 requestSchema: ExampleThingDeclarationPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
@@ -1159,7 +1162,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeThingResourcePolicyDefinition
     ]), stripeCatalogExportResourceCommandMetadataLayer);
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
@@ -1180,6 +1184,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
@@ -1190,7 +1195,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingPropsEntitySchema,
                 requestSchema: ExampleThingPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
@@ -1200,6 +1206,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const CatalogExport = (Effect.fn)("StripeResources.CatalogExport")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleCatalogExportPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleCatalogExportPropsEntitySchema))(input.props);
@@ -1210,7 +1217,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleCatalogExportPropsEntitySchema,
                 requestSchema: ExampleCatalogExportPropsSchema,
                 outputsSchema: ExampleCatalogExportOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleCatalogExportResource = createExampleCatalogExportDeclaration(entity, props, declaration.outputs);
@@ -1880,7 +1888,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeThingResourcePolicyDefinition
     ]));
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
@@ -1897,6 +1906,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
@@ -1907,7 +1917,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingPropsEntitySchema,
                 requestSchema: ExampleThingPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
@@ -3895,7 +3906,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeDependentResourcePolicyDefinition
     ]));
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleOwnerPropsSchema } from "./resourceInputs/ExampleOwnerPropsSchema.js";
 import { createExampleOwnerDeclaration, ExampleOwnerResourceTypeSchema, type ExampleOwnerResource } from "./resourceBindings/Owner.js";
@@ -3924,6 +3936,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Owner = (Effect.fn)("StripeResources.Owner")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleOwnerPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleOwnerPropsEntitySchema))(input.props);
@@ -3934,7 +3947,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleOwnerPropsEntitySchema,
                 requestSchema: ExampleOwnerPropsSchema,
                 outputsSchema: ExampleOwnerOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleOwnerResource = createExampleOwnerDeclaration(entity, props, declaration.outputs);
@@ -3944,6 +3958,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
@@ -3954,7 +3969,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingPropsEntitySchema,
                 requestSchema: ExampleThingPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
@@ -3964,6 +3980,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const OtherThing = (Effect.fn)("StripeResources.OtherThing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleOtherThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleOtherThingPropsEntitySchema))(input.props);
@@ -3974,7 +3991,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleOtherThingPropsEntitySchema,
                 requestSchema: ExampleOtherThingPropsSchema,
                 outputsSchema: ExampleOtherThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleOtherThingResource = createExampleOtherThingDeclaration(entity, props, declaration.outputs);
@@ -3984,6 +4002,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Dependent = (Effect.fn)("StripeResources.Dependent")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleDependentPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleDependentPropsEntitySchema))(input.props);
@@ -3994,7 +4013,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleDependentPropsEntitySchema,
                 requestSchema: ExampleDependentPropsSchema,
                 outputsSchema: ExampleDependentOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleDependentResource = createExampleDependentDeclaration(entity, props, declaration.outputs);
@@ -4633,7 +4653,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeThingResourcePolicyDefinition
     ]));
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
@@ -4650,6 +4671,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
@@ -4660,7 +4682,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingPropsEntitySchema,
                 requestSchema: ExampleThingPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
@@ -5237,7 +5260,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeThingResourcePolicyDefinition
     ]));
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
@@ -5254,6 +5278,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
@@ -5264,7 +5289,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingPropsEntitySchema,
                 requestSchema: ExampleThingPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);
@@ -5892,7 +5918,8 @@ export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResour
         stripeThingResourcePolicyDefinition
     ]));
 ",
-  "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
+  "/resourceDeclarations.ts": "import { type ResourceLifecycleOptions } from "nomoss/core";
+import { Effect, Schema } from "effect";
 import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, ExampleThingResourceTypeSchema, type ExampleThingResource } from "./resourceBindings/Thing.js";
@@ -5909,6 +5936,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
         const Thing = (Effect.fn)("StripeResources.Thing")(function* (input: {
             readonly logicalId: string;
+            readonly lifecycle?: ResourceLifecycleOptions;
             readonly props: ExampleThingPropsEntity;
         }) {
             const props = yield* (Schema.decodeEffect)((Schema.toType)(ExampleThingPropsEntitySchema))(input.props);
@@ -5919,7 +5947,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
                 propsSchema: ExampleThingPropsEntitySchema,
                 requestSchema: ExampleThingPropsSchema,
                 outputsSchema: ExampleThingOutputsSchema,
-                props
+                props,
+                lifecycle: input.lifecycle
             });
 
             const resource: ExampleThingResource = createExampleThingDeclaration(entity, props, declaration.outputs);

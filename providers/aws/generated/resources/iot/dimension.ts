@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -185,6 +186,7 @@ export function createAWSDimensionDeclaration<Props>(
 export const AWSDimension = Effect.fn("AWSDimension")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDimensionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -199,6 +201,7 @@ export const AWSDimension = Effect.fn("AWSDimension")(function* (input: {
       requestSchema: AWSDimensionRequestSchema,
       outputsSchema: AWSDimensionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

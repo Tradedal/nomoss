@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -1745,6 +1746,7 @@ export function createAWSHarnessDeclaration<Props>(
 export const AWSHarness = Effect.fn("AWSHarness")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSHarnessProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1757,6 +1759,7 @@ export const AWSHarness = Effect.fn("AWSHarness")(function* (input: {
       requestSchema: AWSHarnessRequestSchema,
       outputsSchema: AWSHarnessOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

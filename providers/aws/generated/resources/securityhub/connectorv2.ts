@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -456,6 +457,7 @@ export function createAWSConnectorV2Declaration<Props>(
 export const AWSConnectorV2 = Effect.fn("AWSConnectorV2")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSConnectorV2Props;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -470,6 +472,7 @@ export const AWSConnectorV2 = Effect.fn("AWSConnectorV2")(function* (input: {
       requestSchema: AWSConnectorV2RequestSchema,
       outputsSchema: AWSConnectorV2OutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

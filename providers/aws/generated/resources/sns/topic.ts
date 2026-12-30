@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -405,6 +406,7 @@ export function createAWSTopicDeclaration<Props>(
 export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTopicProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -415,6 +417,7 @@ export const AWSTopic = Effect.fn("AWSTopic")(function* (input: {
     requestSchema: AWSTopicRequestSchema,
     outputsSchema: AWSTopicOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSTopicResource = createAWSTopicDeclaration(

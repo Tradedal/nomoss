@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -465,6 +466,7 @@ export function createAWSStageDeclaration<Props>(
 export const AWSStage = Effect.fn("AWSStage")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStageProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -475,6 +477,7 @@ export const AWSStage = Effect.fn("AWSStage")(function* (input: {
     requestSchema: AWSStageRequestSchema,
     outputsSchema: AWSStageOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSStageResource = createAWSStageDeclaration(

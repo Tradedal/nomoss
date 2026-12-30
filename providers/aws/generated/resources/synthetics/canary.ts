@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -736,6 +737,7 @@ export function createAWSCanaryDeclaration<Props>(
 export const AWSCanary = Effect.fn("AWSCanary")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCanaryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -748,6 +750,7 @@ export const AWSCanary = Effect.fn("AWSCanary")(function* (input: {
       requestSchema: AWSCanaryRequestSchema,
       outputsSchema: AWSCanaryOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

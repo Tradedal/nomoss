@@ -221,12 +221,24 @@ export interface AwsHttpRequestFields {
 }
 
 /**
+ * A resource can bind a delete operation under any name. Smithy's
+ * identifier bindings select the request members that address the instance.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/service-types.rst (delete lifecycle)
+ */
+export const AwsResourceDelete = Schema.Struct({
+  resource: Schema.NonEmptyString,
+  members: Schema.Array(Schema.NonEmptyString),
+});
+
+/**
  * The AwsHttpOperation interface lets the transport apply the same signing
  * and retry rules across body formats. In particular, a Smithy operation
  * can opt an input member into automatic token generation through its
  * `idempotencyToken` trait.
  */
 export interface AwsHttpOperation {
+  readonly resourceDelete?: typeof AwsResourceDelete.Type;
   readonly hostPrefix?: string;
   readonly greedyLabelIndex?: number;
   readonly httpVersion?: "h2";

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -401,6 +402,7 @@ export function createAWSRepositoryDeclaration<Props>(
 export const AWSRepository = Effect.fn("AWSRepository")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRepositoryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -415,6 +417,7 @@ export const AWSRepository = Effect.fn("AWSRepository")(function* (input: {
       requestSchema: AWSRepositoryRequestSchema,
       outputsSchema: AWSRepositoryOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

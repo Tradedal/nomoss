@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -135,6 +136,7 @@ export function createAWSGroupVersionDeclaration<Props>(
 export const AWSGroupVersion = Effect.fn("AWSGroupVersion")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGroupVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -149,6 +151,7 @@ export const AWSGroupVersion = Effect.fn("AWSGroupVersion")(function* (input: {
       requestSchema: AWSGroupVersionRequestSchema,
       outputsSchema: AWSGroupVersionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

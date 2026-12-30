@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -136,6 +137,7 @@ export const AWSLoggerDefinitionVersion = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLoggerDefinitionVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -150,6 +152,7 @@ export const AWSLoggerDefinitionVersion = Effect.fn(
       requestSchema: AWSLoggerDefinitionVersionRequestSchema,
       outputsSchema: AWSLoggerDefinitionVersionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

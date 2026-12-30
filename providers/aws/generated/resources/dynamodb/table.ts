@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -783,6 +784,7 @@ export function createAWSTableDeclaration<Props>(
 export const AWSTable = Effect.fn("AWSTable")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -793,6 +795,7 @@ export const AWSTable = Effect.fn("AWSTable")(function* (input: {
     requestSchema: AWSTableRequestSchema,
     outputsSchema: AWSTableOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSTableResource = createAWSTableDeclaration(

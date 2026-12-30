@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -207,6 +208,7 @@ export function createAWSAliasDeclaration<Props>(
 export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAliasProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -217,6 +219,7 @@ export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
     requestSchema: AWSAliasRequestSchema,
     outputsSchema: AWSAliasOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSAliasResource = createAWSAliasDeclaration(

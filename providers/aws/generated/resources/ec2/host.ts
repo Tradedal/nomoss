@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -174,6 +175,7 @@ export function createAWSHostDeclaration<Props>(
 export const AWSHost = Effect.fn("AWSHost")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSHostProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -184,6 +186,7 @@ export const AWSHost = Effect.fn("AWSHost")(function* (input: {
     requestSchema: AWSHostRequestSchema,
     outputsSchema: AWSHostOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSHostResource = createAWSHostDeclaration(

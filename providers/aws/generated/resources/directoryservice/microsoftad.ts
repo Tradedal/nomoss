@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -160,6 +161,7 @@ export function createAWSMicrosoftADDeclaration<Props>(
 export const AWSMicrosoftAD = Effect.fn("AWSMicrosoftAD")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMicrosoftADProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -174,6 +176,7 @@ export const AWSMicrosoftAD = Effect.fn("AWSMicrosoftAD")(function* (input: {
       requestSchema: AWSMicrosoftADRequestSchema,
       outputsSchema: AWSMicrosoftADOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -187,6 +188,7 @@ export const AWSMultiRegionAccessPointPolicy = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMultiRegionAccessPointPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -201,6 +203,7 @@ export const AWSMultiRegionAccessPointPolicy = Effect.fn(
       requestSchema: AWSMultiRegionAccessPointPolicyRequestSchema,
       outputsSchema: AWSMultiRegionAccessPointPolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

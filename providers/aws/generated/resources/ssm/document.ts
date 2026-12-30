@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -329,6 +330,7 @@ export function createAWSDocumentDeclaration<Props>(
 export const AWSDocument = Effect.fn("AWSDocument")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDocumentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -341,6 +343,7 @@ export const AWSDocument = Effect.fn("AWSDocument")(function* (input: {
       requestSchema: AWSDocumentRequestSchema,
       outputsSchema: AWSDocumentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

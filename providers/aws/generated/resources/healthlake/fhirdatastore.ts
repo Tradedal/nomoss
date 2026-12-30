@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -361,6 +362,7 @@ export const AWSFHIRDatastore = Effect.fn("AWSFHIRDatastore")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSFHIRDatastoreProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -375,6 +377,7 @@ export const AWSFHIRDatastore = Effect.fn("AWSFHIRDatastore")(
         requestSchema: AWSFHIRDatastoreRequestSchema,
         outputsSchema: AWSFHIRDatastoreOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

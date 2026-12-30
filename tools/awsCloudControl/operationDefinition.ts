@@ -58,6 +58,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       const transportProperties = (operation: AwsOpenApiInvocation) => {
         const metadata = {
           hostPrefix: operation.hostPrefix,
+          resourceDelete: operation.resourceDelete,
           name: operation.name,
           greedyLabelIndex: operation.restXml?.greedyLabelIndex,
           httpVersion: operation.eventStream?.httpVersion,

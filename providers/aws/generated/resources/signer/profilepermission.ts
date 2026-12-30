@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -178,6 +179,7 @@ export const AWSProfilePermission = Effect.fn("AWSProfilePermission")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSProfilePermissionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -192,6 +194,7 @@ export const AWSProfilePermission = Effect.fn("AWSProfilePermission")(
         requestSchema: AWSProfilePermissionRequestSchema,
         outputsSchema: AWSProfilePermissionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

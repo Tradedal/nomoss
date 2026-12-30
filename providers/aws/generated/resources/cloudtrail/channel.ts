@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -199,6 +200,7 @@ export function createAWSChannelDeclaration<Props>(
 export const AWSChannel = Effect.fn("AWSChannel")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSChannelProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -211,6 +213,7 @@ export const AWSChannel = Effect.fn("AWSChannel")(function* (input: {
       requestSchema: AWSChannelRequestSchema,
       outputsSchema: AWSChannelOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

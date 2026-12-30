@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -255,6 +256,7 @@ export const AWSFieldLevelEncryptionConfig = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFieldLevelEncryptionConfigProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -269,6 +271,7 @@ export const AWSFieldLevelEncryptionConfig = Effect.fn(
       requestSchema: AWSFieldLevelEncryptionConfigRequestSchema,
       outputsSchema: AWSFieldLevelEncryptionConfigOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

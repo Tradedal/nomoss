@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -155,6 +156,7 @@ export function createAWSApiCacheDeclaration<Props>(
 export const AWSApiCache = Effect.fn("AWSApiCache")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApiCacheProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -167,6 +169,7 @@ export const AWSApiCache = Effect.fn("AWSApiCache")(function* (input: {
       requestSchema: AWSApiCacheRequestSchema,
       outputsSchema: AWSApiCacheOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

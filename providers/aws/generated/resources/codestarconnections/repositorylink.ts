@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -218,6 +219,7 @@ export const AWSRepositoryLink = Effect.fn("AWSRepositoryLink")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRepositoryLinkProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -232,6 +234,7 @@ export const AWSRepositoryLink = Effect.fn("AWSRepositoryLink")(
         requestSchema: AWSRepositoryLinkRequestSchema,
         outputsSchema: AWSRepositoryLinkOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

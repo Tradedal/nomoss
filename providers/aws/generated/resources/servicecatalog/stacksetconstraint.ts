@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -153,6 +154,7 @@ export const AWSStackSetConstraint = Effect.fn("AWSStackSetConstraint")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSStackSetConstraintProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -167,6 +169,7 @@ export const AWSStackSetConstraint = Effect.fn("AWSStackSetConstraint")(
         requestSchema: AWSStackSetConstraintRequestSchema,
         outputsSchema: AWSStackSetConstraintOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -776,6 +777,7 @@ export function createAWSPromptDeclaration<Props>(
 export const AWSPrompt = Effect.fn("AWSPrompt")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPromptProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -788,6 +790,7 @@ export const AWSPrompt = Effect.fn("AWSPrompt")(function* (input: {
       requestSchema: AWSPromptRequestSchema,
       outputsSchema: AWSPromptOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

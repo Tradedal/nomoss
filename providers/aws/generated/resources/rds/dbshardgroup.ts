@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -209,6 +210,7 @@ export function createAWSDBShardGroupDeclaration<Props>(
 export const AWSDBShardGroup = Effect.fn("AWSDBShardGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDBShardGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -223,6 +225,7 @@ export const AWSDBShardGroup = Effect.fn("AWSDBShardGroup")(function* (input: {
       requestSchema: AWSDBShardGroupRequestSchema,
       outputsSchema: AWSDBShardGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

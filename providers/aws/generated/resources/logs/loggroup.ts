@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -344,6 +345,7 @@ export function createAWSLogGroupDeclaration<Props>(
 export const AWSLogGroup = Effect.fn("AWSLogGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLogGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -356,6 +358,7 @@ export const AWSLogGroup = Effect.fn("AWSLogGroup")(function* (input: {
       requestSchema: AWSLogGroupRequestSchema,
       outputsSchema: AWSLogGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

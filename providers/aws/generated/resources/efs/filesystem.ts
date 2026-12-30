@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -409,6 +410,7 @@ export function createAWSFileSystemDeclaration<Props>(
 export const AWSFileSystem = Effect.fn("AWSFileSystem")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFileSystemProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -423,6 +425,7 @@ export const AWSFileSystem = Effect.fn("AWSFileSystem")(function* (input: {
       requestSchema: AWSFileSystemRequestSchema,
       outputsSchema: AWSFileSystemOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

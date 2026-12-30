@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -227,6 +228,7 @@ export function createAWSEIPDeclaration<Props>(
 export const AWSEIP = Effect.fn("AWSEIP")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEIPProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -237,6 +239,7 @@ export const AWSEIP = Effect.fn("AWSEIP")(function* (input: {
     requestSchema: AWSEIPRequestSchema,
     outputsSchema: AWSEIPOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSEIPResource = createAWSEIPDeclaration(

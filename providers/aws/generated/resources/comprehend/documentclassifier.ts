@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -312,6 +313,7 @@ export const AWSDocumentClassifier = Effect.fn("AWSDocumentClassifier")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDocumentClassifierProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -326,6 +328,7 @@ export const AWSDocumentClassifier = Effect.fn("AWSDocumentClassifier")(
         requestSchema: AWSDocumentClassifierRequestSchema,
         outputsSchema: AWSDocumentClassifierOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

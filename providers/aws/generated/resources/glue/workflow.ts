@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -141,6 +142,7 @@ export function createAWSWorkflowDeclaration<Props>(
 export const AWSWorkflow = Effect.fn("AWSWorkflow")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWorkflowProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -153,6 +155,7 @@ export const AWSWorkflow = Effect.fn("AWSWorkflow")(function* (input: {
       requestSchema: AWSWorkflowRequestSchema,
       outputsSchema: AWSWorkflowOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

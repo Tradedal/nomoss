@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -234,6 +235,7 @@ export const AWSServerlessCluster = Effect.fn("AWSServerlessCluster")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSServerlessClusterProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -248,6 +250,7 @@ export const AWSServerlessCluster = Effect.fn("AWSServerlessCluster")(
         requestSchema: AWSServerlessClusterRequestSchema,
         outputsSchema: AWSServerlessClusterOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

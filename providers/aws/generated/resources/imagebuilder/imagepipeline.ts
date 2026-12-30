@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -513,6 +514,7 @@ export const AWSImagePipeline = Effect.fn("AWSImagePipeline")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSImagePipelineProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -527,6 +529,7 @@ export const AWSImagePipeline = Effect.fn("AWSImagePipeline")(
         requestSchema: AWSImagePipelineRequestSchema,
         outputsSchema: AWSImagePipelineOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

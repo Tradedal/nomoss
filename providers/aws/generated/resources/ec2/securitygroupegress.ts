@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -274,6 +275,7 @@ export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSecurityGroupEgressProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -288,6 +290,7 @@ export const AWSSecurityGroupEgress = Effect.fn("AWSSecurityGroupEgress")(
         requestSchema: AWSSecurityGroupEgressRequestSchema,
         outputsSchema: AWSSecurityGroupEgressOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -227,6 +228,7 @@ export function createAWSSAMLProviderDeclaration<Props>(
 export const AWSSAMLProvider = Effect.fn("AWSSAMLProvider")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSAMLProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -241,6 +243,7 @@ export const AWSSAMLProvider = Effect.fn("AWSSAMLProvider")(function* (input: {
       requestSchema: AWSSAMLProviderRequestSchema,
       outputsSchema: AWSSAMLProviderOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

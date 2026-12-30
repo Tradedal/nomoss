@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -522,6 +523,7 @@ export function createAWSStackSetDeclaration<Props>(
 export const AWSStackSet = Effect.fn("AWSStackSet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStackSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -534,6 +536,7 @@ export const AWSStackSet = Effect.fn("AWSStackSet")(function* (input: {
       requestSchema: AWSStackSetRequestSchema,
       outputsSchema: AWSStackSetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

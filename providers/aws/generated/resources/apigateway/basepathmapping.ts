@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -204,6 +205,7 @@ export const AWSBasePathMapping = Effect.fn("AWSBasePathMapping")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSBasePathMappingProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -218,6 +220,7 @@ export const AWSBasePathMapping = Effect.fn("AWSBasePathMapping")(
         requestSchema: AWSBasePathMappingRequestSchema,
         outputsSchema: AWSBasePathMappingOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

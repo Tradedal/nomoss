@@ -368,6 +368,10 @@ const createMicrovmShellAuthTokenOperation = () =>
 
 const deleteMicrovmImageOperation = () =>
   ({
+    resourceDelete: {
+      resource: "MicrovmImage",
+      members: ["imageIdentifier"],
+    },
     name: "DeleteMicrovmImage",
     method: "DELETE",
     path: "/2025-09-09/microvm-images/:imageIdentifier",
@@ -827,6 +831,10 @@ const tagResourceOperation = () =>
 
 const terminateMicrovmOperation = () =>
   ({
+    resourceDelete: {
+      resource: "Microvm",
+      members: ["microvmIdentifier"],
+    },
     name: "TerminateMicrovm",
     method: "DELETE",
     path: "/2025-09-09/microvms/:microvmIdentifier",

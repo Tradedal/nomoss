@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -174,6 +175,7 @@ export function createAWSResourceDeclaration<Props>(
 export const AWSResource = Effect.fn("AWSResource")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSResourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -186,6 +188,7 @@ export const AWSResource = Effect.fn("AWSResource")(function* (input: {
       requestSchema: AWSResourceRequestSchema,
       outputsSchema: AWSResourceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

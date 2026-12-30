@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -276,6 +277,7 @@ export function createAWSAddonDeclaration<Props>(
 export const AWSAddon = Effect.fn("AWSAddon")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAddonProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -286,6 +288,7 @@ export const AWSAddon = Effect.fn("AWSAddon")(function* (input: {
     requestSchema: AWSAddonRequestSchema,
     outputsSchema: AWSAddonOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSAddonResource = createAWSAddonDeclaration(

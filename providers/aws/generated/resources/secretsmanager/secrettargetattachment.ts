@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -128,6 +129,7 @@ export const AWSSecretTargetAttachment = Effect.fn("AWSSecretTargetAttachment")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSecretTargetAttachmentProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -142,6 +144,7 @@ export const AWSSecretTargetAttachment = Effect.fn("AWSSecretTargetAttachment")(
         requestSchema: AWSSecretTargetAttachmentRequestSchema,
         outputsSchema: AWSSecretTargetAttachmentOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

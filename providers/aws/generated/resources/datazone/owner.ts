@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -236,6 +237,7 @@ export function createAWSOwnerDeclaration<Props>(
 export const AWSOwner = Effect.fn("AWSOwner")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSOwnerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -246,6 +248,7 @@ export const AWSOwner = Effect.fn("AWSOwner")(function* (input: {
     requestSchema: AWSOwnerRequestSchema,
     outputsSchema: AWSOwnerOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSOwnerResource = createAWSOwnerDeclaration(

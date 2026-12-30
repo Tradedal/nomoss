@@ -17,6 +17,7 @@ export {
   ResourceInputJsonSchema,
   type ResourceKey,
   ResourceKeySchema,
+  type ResourceLifecycleOptions,
   ResourceModel,
   type ResourceNode,
   ResourceNodeSchema,
@@ -44,8 +45,10 @@ export {
   ResourceTypeSchema,
   readResourceSchemaAnnotation,
   resourceModelLayer,
+  withLifecycle,
 } from "./resource/model.js";
 export * from "./resource/resourceCommandPolicy.js";
+export * from "./resource/resourceDeletionPolicy.js";
 export * from "./resource/resourceGraphBuilder.js";
 export * from "./resource/resourceGraphStore.js";
 export { ResourceOutputStackMismatch } from "./resource/resourceOutputBinding.js";

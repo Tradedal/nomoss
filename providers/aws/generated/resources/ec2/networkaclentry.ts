@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -219,6 +220,7 @@ export const AWSNetworkAclEntry = Effect.fn("AWSNetworkAclEntry")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSNetworkAclEntryProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -233,6 +235,7 @@ export const AWSNetworkAclEntry = Effect.fn("AWSNetworkAclEntry")(
         requestSchema: AWSNetworkAclEntryRequestSchema,
         outputsSchema: AWSNetworkAclEntryOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

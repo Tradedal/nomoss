@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -213,6 +214,7 @@ export function createAWSLandingZoneDeclaration<Props>(
 export const AWSLandingZone = Effect.fn("AWSLandingZone")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLandingZoneProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -227,6 +229,7 @@ export const AWSLandingZone = Effect.fn("AWSLandingZone")(function* (input: {
       requestSchema: AWSLandingZoneRequestSchema,
       outputsSchema: AWSLandingZoneOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

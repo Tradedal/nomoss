@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -464,6 +465,7 @@ export function createAWSNamespaceDeclaration<Props>(
 export const AWSNamespace = Effect.fn("AWSNamespace")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSNamespaceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -478,6 +480,7 @@ export const AWSNamespace = Effect.fn("AWSNamespace")(function* (input: {
       requestSchema: AWSNamespaceRequestSchema,
       outputsSchema: AWSNamespaceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

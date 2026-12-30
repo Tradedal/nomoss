@@ -10,6 +10,7 @@ import { AwsRegionName } from "@nomoss/aws-sdk-core/model";
 import {
   Boolean as Bool,
   Context,
+  Deferred,
   Effect,
   HashMap,
   HashSet,
@@ -135,6 +136,29 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
             ),
         });
       });
+
+      const queueDeletes = yield* Ref.make(0);
+      const failDelete = yield* Ref.make(false);
+      const rejectedDelete = yield* Deferred.make<void>();
+
+      const deleteQueue = (request: Parameters<typeof sqs.respond>[0]) =>
+        Ref.update(queueDeletes, (count) => count + 1).pipe(
+          Effect.andThen(Ref.getAndSet(failDelete, false)),
+          Effect.flatMap((failed) =>
+            Bool.match(failed, {
+              onTrue: () =>
+                Deferred.succeed(rejectedDelete, undefined).pipe(
+                  Effect.map(() =>
+                    Response.json(
+                      { __type: "ServiceUnavailable" },
+                      { status: 503, headers: { "retry-after": "1" } },
+                    ),
+                  ),
+                ),
+              onFalse: () => sqs.respond(request),
+            }),
+          ),
+        );
 
       // The STS and SNS query operations share the signed form format.
       // GetCallerIdentity identifies the fixture account. GetTopicAttributes
@@ -394,8 +418,11 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
                 new URLSearchParams(new TextDecoder().decode(body.body)),
               ),
           ),
-          Match.when({ origin: sqsOrigin, method: "POST" }, () =>
-            sqs.respond(request),
+          Match.when({ origin: sqsOrigin, method: "POST" }, ({ target }) =>
+            Bool.match(target === "AmazonSQS.DeleteQueue", {
+              onTrue: () => deleteQueue(request),
+              onFalse: () => sqs.respond(request),
+            }),
           ),
           Match.when(
             {
@@ -458,6 +485,9 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         failNextVpcLink: gateway.failNextVpcLink,
         rejectNextJobRead: amplify.rejectNextJobRead,
         seedQueue: sqs.seed,
+        queueDeletes,
+        failNextDelete: Ref.set(failDelete, true),
+        rejectedDelete: Deferred.await(rejectedDelete),
         seedRepository: ecr.seed,
         seedTopic: (arn: string) => Ref.update(topics, HashSet.add(arn)),
         associateCertificate: acm.associate,

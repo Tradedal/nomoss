@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -147,6 +148,7 @@ export const AWSOrganizationAdmin = Effect.fn("AWSOrganizationAdmin")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSOrganizationAdminProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -161,6 +163,7 @@ export const AWSOrganizationAdmin = Effect.fn("AWSOrganizationAdmin")(
         requestSchema: AWSOrganizationAdminRequestSchema,
         outputsSchema: AWSOrganizationAdminOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

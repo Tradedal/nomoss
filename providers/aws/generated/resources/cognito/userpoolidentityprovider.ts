@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -179,6 +180,7 @@ export const AWSUserPoolIdentityProvider = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSUserPoolIdentityProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -193,6 +195,7 @@ export const AWSUserPoolIdentityProvider = Effect.fn(
       requestSchema: AWSUserPoolIdentityProviderRequestSchema,
       outputsSchema: AWSUserPoolIdentityProviderOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

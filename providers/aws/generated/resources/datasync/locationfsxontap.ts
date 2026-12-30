@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -396,6 +397,7 @@ export const AWSLocationFSxONTAP = Effect.fn("AWSLocationFSxONTAP")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSLocationFSxONTAPProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -410,6 +412,7 @@ export const AWSLocationFSxONTAP = Effect.fn("AWSLocationFSxONTAP")(
         requestSchema: AWSLocationFSxONTAPRequestSchema,
         outputsSchema: AWSLocationFSxONTAPOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -1623,6 +1624,7 @@ export const AWSAutoScalingGroup = Effect.fn("AWSAutoScalingGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAutoScalingGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -1637,6 +1639,7 @@ export const AWSAutoScalingGroup = Effect.fn("AWSAutoScalingGroup")(
         requestSchema: AWSAutoScalingGroupRequestSchema,
         outputsSchema: AWSAutoScalingGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

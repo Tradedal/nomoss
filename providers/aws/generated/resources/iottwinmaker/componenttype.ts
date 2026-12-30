@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -701,6 +702,7 @@ export const AWSComponentType = Effect.fn("AWSComponentType")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSComponentTypeProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -715,6 +717,7 @@ export const AWSComponentType = Effect.fn("AWSComponentType")(
         requestSchema: AWSComponentTypeRequestSchema,
         outputsSchema: AWSComponentTypeOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

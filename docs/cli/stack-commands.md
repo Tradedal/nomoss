@@ -16,11 +16,11 @@ yarn nomoss --help
 Run `yarn nomoss diff` in the directory that contains your [stack definition](stack-command-configuration.md). Nomoss reads the default export of `nomoss.run.ts`. To work from the repository root, pass a file path after the operation or use `--config`. These commands show the same plan:
 
 ```sh
-yarn nomoss diff path/to/nomoss.run.ts
-yarn nomoss diff --config path/to/nomoss.run.ts
+yarn nomoss diff examples/resource-policies/nomoss.run.ts
+yarn nomoss diff --config examples/resource-policies/nomoss.run.ts
 ```
 
-Run `yarn examples --help` to list the repository examples.
+The [resource policies example](../../examples/resource-policies/README.md) shows how to create the stack, try a deletion and verify the result. Its local state stays in the repository’s `.nomoss/state` directory whichever command you use. For the other repository examples, run `yarn examples --help`.
 
 ## Review and apply infrastructure changes
 

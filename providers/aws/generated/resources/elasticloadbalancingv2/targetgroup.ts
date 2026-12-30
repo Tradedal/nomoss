@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -550,6 +551,7 @@ export function createAWSTargetGroupDeclaration<Props>(
 export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTargetGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -564,6 +566,7 @@ export const AWSTargetGroup = Effect.fn("AWSTargetGroup")(function* (input: {
       requestSchema: AWSTargetGroupRequestSchema,
       outputsSchema: AWSTargetGroupOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

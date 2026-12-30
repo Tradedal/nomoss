@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -203,6 +204,7 @@ export function createAWSNetworkDeclaration<Props>(
 export const AWSNetwork = Effect.fn("AWSNetwork")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSNetworkProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -215,6 +217,7 @@ export const AWSNetwork = Effect.fn("AWSNetwork")(function* (input: {
       requestSchema: AWSNetworkRequestSchema,
       outputsSchema: AWSNetworkOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

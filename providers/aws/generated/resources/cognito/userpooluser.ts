@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -203,6 +204,7 @@ export function createAWSUserPoolUserDeclaration<Props>(
 export const AWSUserPoolUser = Effect.fn("AWSUserPoolUser")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSUserPoolUserProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -217,6 +219,7 @@ export const AWSUserPoolUser = Effect.fn("AWSUserPoolUser")(function* (input: {
       requestSchema: AWSUserPoolUserRequestSchema,
       outputsSchema: AWSUserPoolUserOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -208,6 +209,7 @@ export function createAWSEmailAddressDeclaration<Props>(
 export const AWSEmailAddress = Effect.fn("AWSEmailAddress")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEmailAddressProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -222,6 +224,7 @@ export const AWSEmailAddress = Effect.fn("AWSEmailAddress")(function* (input: {
       requestSchema: AWSEmailAddressRequestSchema,
       outputsSchema: AWSEmailAddressOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

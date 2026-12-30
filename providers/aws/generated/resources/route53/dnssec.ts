@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -120,6 +121,7 @@ export function createAWSDNSSECDeclaration<Props>(
 export const AWSDNSSEC = Effect.fn("AWSDNSSEC")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDNSSECProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -132,6 +134,7 @@ export const AWSDNSSEC = Effect.fn("AWSDNSSEC")(function* (input: {
       requestSchema: AWSDNSSECRequestSchema,
       outputsSchema: AWSDNSSECOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

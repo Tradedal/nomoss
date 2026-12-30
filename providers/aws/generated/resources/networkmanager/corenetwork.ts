@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -342,6 +343,7 @@ export function createAWSCoreNetworkDeclaration<Props>(
 export const AWSCoreNetwork = Effect.fn("AWSCoreNetwork")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCoreNetworkProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -356,6 +358,7 @@ export const AWSCoreNetwork = Effect.fn("AWSCoreNetwork")(function* (input: {
       requestSchema: AWSCoreNetworkRequestSchema,
       outputsSchema: AWSCoreNetworkOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

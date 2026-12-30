@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -435,6 +436,7 @@ export function createAWSApiDeclaration<Props>(
 export const AWSApi = Effect.fn("AWSApi")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -445,6 +447,7 @@ export const AWSApi = Effect.fn("AWSApi")(function* (input: {
     requestSchema: AWSApiRequestSchema,
     outputsSchema: AWSApiOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSApiResource = createAWSApiDeclaration(

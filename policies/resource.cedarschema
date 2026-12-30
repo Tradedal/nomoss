@@ -1,0 +1,29 @@
+// The Deployment entity identifies the deployment that requested deletion.
+// Nomoss uses the target passed to resourcePolicyLayer as the entity ID.
+entity Deployment;
+
+// The Resource entity represents the saved instance that Nomoss plans to delete.
+// The schema requires all five attributes. Nomoss supplies them automatically.
+// Your policy can use just the attributes it needs to decide whether to allow deletion.
+//
+// Nomoss takes logicalId from the stack declaration and reads provider,
+// service and resourceType from the resource schema. During replacement,
+// both instances share the same logicalId. Nomoss checks the protected flag
+// saved for the instance it plans to delete.
+entity Resource {
+  logicalId: String,
+  provider: String,
+  service: String,
+  resourceType: String,
+  protected: Bool
+};
+
+// The Delete action lets one policy cover stack teardown, resource removal,
+// replacement and SDK requests that Nomoss recognizes as deletions.
+// Nomoss supplies the deployment target as context.environment so a policy
+// can restrict deletion in production and allow it in development.
+action "Delete" appliesTo {
+  principal: Deployment,
+  resource: Resource,
+  context: { environment: String }
+};

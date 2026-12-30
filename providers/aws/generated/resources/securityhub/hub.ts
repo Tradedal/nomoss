@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -208,6 +209,7 @@ export function createAWSHubDeclaration<Props>(
 export const AWSHub = Effect.fn("AWSHub")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSHubProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -218,6 +220,7 @@ export const AWSHub = Effect.fn("AWSHub")(function* (input: {
     requestSchema: AWSHubRequestSchema,
     outputsSchema: AWSHubOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSHubResource = createAWSHubDeclaration(

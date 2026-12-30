@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -304,6 +305,7 @@ export const AWSEventBusPolicy = Effect.fn("AWSEventBusPolicy")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSEventBusPolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -318,6 +320,7 @@ export const AWSEventBusPolicy = Effect.fn("AWSEventBusPolicy")(
         requestSchema: AWSEventBusPolicyRequestSchema,
         outputsSchema: AWSEventBusPolicyOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

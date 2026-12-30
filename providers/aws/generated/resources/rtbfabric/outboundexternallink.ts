@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -346,6 +347,7 @@ export const AWSOutboundExternalLink = Effect.fn("AWSOutboundExternalLink")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSOutboundExternalLinkProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -360,6 +362,7 @@ export const AWSOutboundExternalLink = Effect.fn("AWSOutboundExternalLink")(
         requestSchema: AWSOutboundExternalLinkRequestSchema,
         outputsSchema: AWSOutboundExternalLinkOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

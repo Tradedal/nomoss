@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -224,6 +225,7 @@ export const AWSMaintenanceWindowTarget = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMaintenanceWindowTargetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -238,6 +240,7 @@ export const AWSMaintenanceWindowTarget = Effect.fn(
       requestSchema: AWSMaintenanceWindowTargetRequestSchema,
       outputsSchema: AWSMaintenanceWindowTargetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

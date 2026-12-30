@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -964,6 +965,7 @@ export function createAWSScheduleDeclaration<Props>(
 export const AWSSchedule = Effect.fn("AWSSchedule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSScheduleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -976,6 +978,7 @@ export const AWSSchedule = Effect.fn("AWSSchedule")(function* (input: {
       requestSchema: AWSScheduleRequestSchema,
       outputsSchema: AWSScheduleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

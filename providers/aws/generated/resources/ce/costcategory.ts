@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -202,6 +203,7 @@ export function createAWSCostCategoryDeclaration<Props>(
 export const AWSCostCategory = Effect.fn("AWSCostCategory")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCostCategoryProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -216,6 +218,7 @@ export const AWSCostCategory = Effect.fn("AWSCostCategory")(function* (input: {
       requestSchema: AWSCostCategoryRequestSchema,
       outputsSchema: AWSCostCategoryOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

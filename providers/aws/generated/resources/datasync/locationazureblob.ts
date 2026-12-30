@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -344,6 +345,7 @@ export const AWSLocationAzureBlob = Effect.fn("AWSLocationAzureBlob")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSLocationAzureBlobProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -358,6 +360,7 @@ export const AWSLocationAzureBlob = Effect.fn("AWSLocationAzureBlob")(
         requestSchema: AWSLocationAzureBlobRequestSchema,
         outputsSchema: AWSLocationAzureBlobOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

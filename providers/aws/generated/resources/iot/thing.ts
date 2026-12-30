@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -183,6 +184,7 @@ export function createAWSThingDeclaration<Props>(
 export const AWSThing = Effect.fn("AWSThing")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSThingProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -193,6 +195,7 @@ export const AWSThing = Effect.fn("AWSThing")(function* (input: {
     requestSchema: AWSThingRequestSchema,
     outputsSchema: AWSThingOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSThingResource = createAWSThingDeclaration(

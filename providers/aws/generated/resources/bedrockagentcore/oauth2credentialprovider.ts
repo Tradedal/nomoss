@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -664,6 +665,7 @@ export const AWSOAuth2CredentialProvider = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSOAuth2CredentialProviderProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -678,6 +680,7 @@ export const AWSOAuth2CredentialProvider = Effect.fn(
       requestSchema: AWSOAuth2CredentialProviderRequestSchema,
       outputsSchema: AWSOAuth2CredentialProviderOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

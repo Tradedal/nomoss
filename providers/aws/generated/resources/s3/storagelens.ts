@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -614,6 +615,7 @@ export function createAWSStorageLensDeclaration<Props>(
 export const AWSStorageLens = Effect.fn("AWSStorageLens")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStorageLensProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -628,6 +630,7 @@ export const AWSStorageLens = Effect.fn("AWSStorageLens")(function* (input: {
       requestSchema: AWSStorageLensRequestSchema,
       outputsSchema: AWSStorageLensOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -178,6 +179,7 @@ export const AWSRecoveryGroup = Effect.fn("AWSRecoveryGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRecoveryGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -192,6 +194,7 @@ export const AWSRecoveryGroup = Effect.fn("AWSRecoveryGroup")(
         requestSchema: AWSRecoveryGroupRequestSchema,
         outputsSchema: AWSRecoveryGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -272,6 +273,7 @@ export function createAWSMapDeclaration<Props>(
 export const AWSMap = Effect.fn("AWSMap")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMapProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -282,6 +284,7 @@ export const AWSMap = Effect.fn("AWSMap")(function* (input: {
     requestSchema: AWSMapRequestSchema,
     outputsSchema: AWSMapOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSMapResource = createAWSMapDeclaration(

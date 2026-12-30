@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -191,6 +192,7 @@ export const AWSTrafficMirrorFilterRule = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTrafficMirrorFilterRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -205,6 +207,7 @@ export const AWSTrafficMirrorFilterRule = Effect.fn(
       requestSchema: AWSTrafficMirrorFilterRuleRequestSchema,
       outputsSchema: AWSTrafficMirrorFilterRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

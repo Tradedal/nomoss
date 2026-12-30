@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -266,6 +267,7 @@ export function createAWSSegmentDeclaration<Props>(
 export const AWSSegment = Effect.fn("AWSSegment")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSegmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -278,6 +280,7 @@ export const AWSSegment = Effect.fn("AWSSegment")(function* (input: {
       requestSchema: AWSSegmentRequestSchema,
       outputsSchema: AWSSegmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

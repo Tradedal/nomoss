@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -1459,6 +1460,7 @@ export const AWSKnowledgeBase = Effect.fn("AWSKnowledgeBase")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSKnowledgeBaseProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -1473,6 +1475,7 @@ export const AWSKnowledgeBase = Effect.fn("AWSKnowledgeBase")(
         requestSchema: AWSKnowledgeBaseRequestSchema,
         outputsSchema: AWSKnowledgeBaseOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

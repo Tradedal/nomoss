@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -247,6 +248,7 @@ export const AWSEnclaveCertificateIamRoleAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEnclaveCertificateIamRoleAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -261,6 +263,7 @@ export const AWSEnclaveCertificateIamRoleAssociation = Effect.fn(
       requestSchema: AWSEnclaveCertificateIamRoleAssociationRequestSchema,
       outputsSchema: AWSEnclaveCertificateIamRoleAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

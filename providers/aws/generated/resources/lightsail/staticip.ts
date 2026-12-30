@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -167,6 +168,7 @@ export function createAWSStaticIpDeclaration<Props>(
 export const AWSStaticIp = Effect.fn("AWSStaticIp")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStaticIpProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -179,6 +181,7 @@ export const AWSStaticIp = Effect.fn("AWSStaticIp")(function* (input: {
       requestSchema: AWSStaticIpRequestSchema,
       outputsSchema: AWSStaticIpOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

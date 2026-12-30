@@ -1125,6 +1125,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@cedar-policy/cedar-wasm@npm:4.11.1":
+  version: 4.11.1
+  resolution: "@cedar-policy/cedar-wasm@npm:4.11.1"
+  checksum: 10c0/1e079c64d63249459d3c7c786481976b8074401307caa52b5b4242e526ff94fbb56f1c38055e7a6814b24b005c12c28143163a091cdeb999aeb8fe86acb08712
+  languageName: node
+  linkType: hard
+
 "@effect/graphql-generator@npm:4.2.1":
   version: 4.2.1
   resolution: "@effect/graphql-generator@npm:4.2.1"
@@ -6134,6 +6141,7 @@ __metadata:
     "@aws-sdk/client-sts": "npm:^3"
     "@aws-sdk/cloudfront-signer": "npm:^3"
     "@biomejs/biome": "npm:2.6.9"
+    "@cedar-policy/cedar-wasm": "npm:4.11.1"
     "@effect/graphql-generator": "npm:4.2.1"
     "@effect/openapi-generator": "npm:4.2.1"
     "@effect/platform-node": "npm:4.2.1"

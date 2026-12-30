@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -376,6 +377,7 @@ export const AWSCompositeAlarm = Effect.fn("AWSCompositeAlarm")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCompositeAlarmProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -390,6 +392,7 @@ export const AWSCompositeAlarm = Effect.fn("AWSCompositeAlarm")(
         requestSchema: AWSCompositeAlarmRequestSchema,
         outputsSchema: AWSCompositeAlarmOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

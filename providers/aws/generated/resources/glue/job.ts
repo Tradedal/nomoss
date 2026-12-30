@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -409,6 +410,7 @@ export function createAWSJobDeclaration<Props>(
 export const AWSJob = Effect.fn("AWSJob")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSJobProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -419,6 +421,7 @@ export const AWSJob = Effect.fn("AWSJob")(function* (input: {
     requestSchema: AWSJobRequestSchema,
     outputsSchema: AWSJobOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSJobResource = createAWSJobDeclaration(

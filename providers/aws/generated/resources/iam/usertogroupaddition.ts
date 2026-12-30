@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -167,6 +168,7 @@ export const AWSUserToGroupAddition = Effect.fn("AWSUserToGroupAddition")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSUserToGroupAdditionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -181,6 +183,7 @@ export const AWSUserToGroupAddition = Effect.fn("AWSUserToGroupAddition")(
         requestSchema: AWSUserToGroupAdditionRequestSchema,
         outputsSchema: AWSUserToGroupAdditionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

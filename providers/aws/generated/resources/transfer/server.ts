@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -415,6 +416,7 @@ export function createAWSServerDeclaration<Props>(
 export const AWSServer = Effect.fn("AWSServer")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSServerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -427,6 +429,7 @@ export const AWSServer = Effect.fn("AWSServer")(function* (input: {
       requestSchema: AWSServerRequestSchema,
       outputsSchema: AWSServerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

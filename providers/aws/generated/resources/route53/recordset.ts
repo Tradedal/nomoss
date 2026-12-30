@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -256,6 +257,7 @@ export function createAWSRecordSetDeclaration<Props>(
 export const AWSRecordSet = Effect.fn("AWSRecordSet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRecordSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -270,6 +272,7 @@ export const AWSRecordSet = Effect.fn("AWSRecordSet")(function* (input: {
       requestSchema: AWSRecordSetRequestSchema,
       outputsSchema: AWSRecordSetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

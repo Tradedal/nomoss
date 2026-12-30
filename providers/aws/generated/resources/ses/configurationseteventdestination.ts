@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -399,6 +400,7 @@ export const AWSConfigurationSetEventDestination = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSConfigurationSetEventDestinationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -413,6 +415,7 @@ export const AWSConfigurationSetEventDestination = Effect.fn(
       requestSchema: AWSConfigurationSetEventDestinationRequestSchema,
       outputsSchema: AWSConfigurationSetEventDestinationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

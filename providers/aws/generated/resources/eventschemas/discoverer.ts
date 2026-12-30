@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -204,6 +205,7 @@ export function createAWSDiscovererDeclaration<Props>(
 export const AWSDiscoverer = Effect.fn("AWSDiscoverer")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDiscovererProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -218,6 +220,7 @@ export const AWSDiscoverer = Effect.fn("AWSDiscoverer")(function* (input: {
       requestSchema: AWSDiscovererRequestSchema,
       outputsSchema: AWSDiscovererOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

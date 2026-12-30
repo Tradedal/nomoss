@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -458,6 +459,7 @@ export const AWSWebFunctionRevision = Effect.fn("AWSWebFunctionRevision")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSWebFunctionRevisionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -472,6 +474,7 @@ export const AWSWebFunctionRevision = Effect.fn("AWSWebFunctionRevision")(
         requestSchema: AWSWebFunctionRevisionRequestSchema,
         outputsSchema: AWSWebFunctionRevisionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

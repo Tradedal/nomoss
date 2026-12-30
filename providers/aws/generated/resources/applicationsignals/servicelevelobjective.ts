@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -939,6 +940,7 @@ export const AWSServiceLevelObjective = Effect.fn("AWSServiceLevelObjective")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSServiceLevelObjectiveProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -953,6 +955,7 @@ export const AWSServiceLevelObjective = Effect.fn("AWSServiceLevelObjective")(
         requestSchema: AWSServiceLevelObjectiveRequestSchema,
         outputsSchema: AWSServiceLevelObjectiveOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

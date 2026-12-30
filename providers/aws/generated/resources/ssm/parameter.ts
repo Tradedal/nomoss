@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -250,6 +251,7 @@ export function createAWSParameterDeclaration<Props>(
 export const AWSParameter = Effect.fn("AWSParameter")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSParameterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -264,6 +266,7 @@ export const AWSParameter = Effect.fn("AWSParameter")(function* (input: {
       requestSchema: AWSParameterRequestSchema,
       outputsSchema: AWSParameterOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

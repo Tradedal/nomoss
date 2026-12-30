@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -129,6 +130,7 @@ export function createAWSInsightRuleDeclaration<Props>(
 export const AWSInsightRule = Effect.fn("AWSInsightRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSInsightRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -143,6 +145,7 @@ export const AWSInsightRule = Effect.fn("AWSInsightRule")(function* (input: {
       requestSchema: AWSInsightRuleRequestSchema,
       outputsSchema: AWSInsightRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

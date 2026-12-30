@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -182,6 +183,7 @@ export function createAWSKeyPairDeclaration<Props>(
 export const AWSKeyPair = Effect.fn("AWSKeyPair")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSKeyPairProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -194,6 +196,7 @@ export const AWSKeyPair = Effect.fn("AWSKeyPair")(function* (input: {
       requestSchema: AWSKeyPairRequestSchema,
       outputsSchema: AWSKeyPairOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

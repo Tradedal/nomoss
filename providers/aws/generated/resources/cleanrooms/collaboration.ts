@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -380,6 +381,7 @@ export const AWSCollaboration = Effect.fn("AWSCollaboration")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCollaborationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -394,6 +396,7 @@ export const AWSCollaboration = Effect.fn("AWSCollaboration")(
         requestSchema: AWSCollaborationRequestSchema,
         outputsSchema: AWSCollaborationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

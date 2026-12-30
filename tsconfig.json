@@ -4,6 +4,9 @@
     "noEmit": true,
     "rootDir": ".",
     "paths": {
+      "nomoss/cedar": [
+        "./src/core/cedar.ts"
+      ],
       "nomoss/core/resource/lifecycle": [
         "./src/core/resource/lifecycle.ts"
       ],

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -201,6 +202,7 @@ export function createAWSVpcLinkDeclaration<Props>(
 export const AWSVpcLink = Effect.fn("AWSVpcLink")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSVpcLinkProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -213,6 +215,7 @@ export const AWSVpcLink = Effect.fn("AWSVpcLink")(function* (input: {
       requestSchema: AWSVpcLinkRequestSchema,
       outputsSchema: AWSVpcLinkOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

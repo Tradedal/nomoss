@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -224,6 +225,7 @@ export function createAWSBotVersionDeclaration<Props>(
 export const AWSBotVersion = Effect.fn("AWSBotVersion")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBotVersionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -238,6 +240,7 @@ export const AWSBotVersion = Effect.fn("AWSBotVersion")(function* (input: {
       requestSchema: AWSBotVersionRequestSchema,
       outputsSchema: AWSBotVersionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

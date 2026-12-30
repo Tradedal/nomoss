@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -227,6 +228,7 @@ export const AWSObservabilityConfiguration = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSObservabilityConfigurationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -241,6 +243,7 @@ export const AWSObservabilityConfiguration = Effect.fn(
       requestSchema: AWSObservabilityConfigurationRequestSchema,
       outputsSchema: AWSObservabilityConfigurationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

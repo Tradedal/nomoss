@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -393,6 +394,7 @@ export function createAWSMetricStreamDeclaration<Props>(
 export const AWSMetricStream = Effect.fn("AWSMetricStream")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMetricStreamProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -407,6 +409,7 @@ export const AWSMetricStream = Effect.fn("AWSMetricStream")(function* (input: {
       requestSchema: AWSMetricStreamRequestSchema,
       outputsSchema: AWSMetricStreamOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

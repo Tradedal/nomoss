@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -401,6 +402,7 @@ export const AWSS3AccessPointAttachment = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSS3AccessPointAttachmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -415,6 +417,7 @@ export const AWSS3AccessPointAttachment = Effect.fn(
       requestSchema: AWSS3AccessPointAttachmentRequestSchema,
       outputsSchema: AWSS3AccessPointAttachmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

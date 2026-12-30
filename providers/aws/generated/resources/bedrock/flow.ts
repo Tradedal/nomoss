@@ -10,6 +10,7 @@ import {
   type ResourceInputJson,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   type ResourceOutput,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
@@ -1392,6 +1393,7 @@ export function createAWSFlowDeclaration<Props>(
 export const AWSFlow = Effect.fn("AWSFlow")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFlowProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1402,6 +1404,7 @@ export const AWSFlow = Effect.fn("AWSFlow")(function* (input: {
     requestSchema: AWSFlowRequestSchema,
     outputsSchema: AWSFlowOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSFlowResource = createAWSFlowDeclaration(

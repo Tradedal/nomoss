@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -230,6 +231,7 @@ export const AWSQueryDefinition = Effect.fn("AWSQueryDefinition")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSQueryDefinitionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -244,6 +246,7 @@ export const AWSQueryDefinition = Effect.fn("AWSQueryDefinition")(
         requestSchema: AWSQueryDefinitionRequestSchema,
         outputsSchema: AWSQueryDefinitionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

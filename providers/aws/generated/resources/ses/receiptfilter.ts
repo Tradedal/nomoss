@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -128,6 +129,7 @@ export const AWSReceiptFilter = Effect.fn("AWSReceiptFilter")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSReceiptFilterProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -142,6 +144,7 @@ export const AWSReceiptFilter = Effect.fn("AWSReceiptFilter")(
         requestSchema: AWSReceiptFilterRequestSchema,
         outputsSchema: AWSReceiptFilterOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

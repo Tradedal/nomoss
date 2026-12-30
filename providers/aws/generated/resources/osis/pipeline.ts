@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -434,6 +435,7 @@ export function createAWSPipelineDeclaration<Props>(
 export const AWSPipeline = Effect.fn("AWSPipeline")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPipelineProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -446,6 +448,7 @@ export const AWSPipeline = Effect.fn("AWSPipeline")(function* (input: {
       requestSchema: AWSPipelineRequestSchema,
       outputsSchema: AWSPipelineOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

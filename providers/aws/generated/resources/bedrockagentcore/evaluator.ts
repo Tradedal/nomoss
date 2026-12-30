@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -513,6 +514,7 @@ export function createAWSEvaluatorDeclaration<Props>(
 export const AWSEvaluator = Effect.fn("AWSEvaluator")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEvaluatorProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -527,6 +529,7 @@ export const AWSEvaluator = Effect.fn("AWSEvaluator")(function* (input: {
       requestSchema: AWSEvaluatorRequestSchema,
       outputsSchema: AWSEvaluatorOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -680,6 +681,7 @@ export function createAWSAIAgentDeclaration<Props>(
 export const AWSAIAgent = Effect.fn("AWSAIAgent")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAIAgentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -692,6 +694,7 @@ export const AWSAIAgent = Effect.fn("AWSAIAgent")(function* (input: {
       requestSchema: AWSAIAgentRequestSchema,
       outputsSchema: AWSAIAgentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

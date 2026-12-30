@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -223,6 +224,7 @@ export function createAWSDataCatalogDeclaration<Props>(
 export const AWSDataCatalog = Effect.fn("AWSDataCatalog")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDataCatalogProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -237,6 +239,7 @@ export const AWSDataCatalog = Effect.fn("AWSDataCatalog")(function* (input: {
       requestSchema: AWSDataCatalogRequestSchema,
       outputsSchema: AWSDataCatalogOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

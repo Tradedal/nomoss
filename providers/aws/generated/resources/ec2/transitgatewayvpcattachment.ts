@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -205,6 +206,7 @@ export const AWSTransitGatewayVpcAttachment = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTransitGatewayVpcAttachmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -219,6 +221,7 @@ export const AWSTransitGatewayVpcAttachment = Effect.fn(
       requestSchema: AWSTransitGatewayVpcAttachmentRequestSchema,
       outputsSchema: AWSTransitGatewayVpcAttachmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

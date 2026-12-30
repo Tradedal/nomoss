@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -208,6 +209,7 @@ export function createAWSAggregatorV2Declaration<Props>(
 export const AWSAggregatorV2 = Effect.fn("AWSAggregatorV2")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAggregatorV2Props;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -222,6 +224,7 @@ export const AWSAggregatorV2 = Effect.fn("AWSAggregatorV2")(function* (input: {
       requestSchema: AWSAggregatorV2RequestSchema,
       outputsSchema: AWSAggregatorV2OutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

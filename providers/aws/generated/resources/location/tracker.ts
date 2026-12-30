@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -258,6 +259,7 @@ export function createAWSTrackerDeclaration<Props>(
 export const AWSTracker = Effect.fn("AWSTracker")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTrackerProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -270,6 +272,7 @@ export const AWSTracker = Effect.fn("AWSTracker")(function* (input: {
       requestSchema: AWSTrackerRequestSchema,
       outputsSchema: AWSTrackerOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

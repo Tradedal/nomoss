@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -156,6 +157,7 @@ export function createAWSIPAMPoolCidrDeclaration<Props>(
 export const AWSIPAMPoolCidr = Effect.fn("AWSIPAMPoolCidr")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIPAMPoolCidrProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -170,6 +172,7 @@ export const AWSIPAMPoolCidr = Effect.fn("AWSIPAMPoolCidr")(function* (input: {
       requestSchema: AWSIPAMPoolCidrRequestSchema,
       outputsSchema: AWSIPAMPoolCidrOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

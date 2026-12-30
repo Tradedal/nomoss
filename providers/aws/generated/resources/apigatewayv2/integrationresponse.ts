@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -260,6 +261,7 @@ export const AWSIntegrationResponse = Effect.fn("AWSIntegrationResponse")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSIntegrationResponseProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -274,6 +276,7 @@ export const AWSIntegrationResponse = Effect.fn("AWSIntegrationResponse")(
         requestSchema: AWSIntegrationResponseRequestSchema,
         outputsSchema: AWSIntegrationResponseOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

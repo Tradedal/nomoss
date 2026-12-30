@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -1055,6 +1056,7 @@ export function createAWSListenerRuleDeclaration<Props>(
 export const AWSListenerRule = Effect.fn("AWSListenerRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSListenerRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -1069,6 +1071,7 @@ export const AWSListenerRule = Effect.fn("AWSListenerRule")(function* (input: {
       requestSchema: AWSListenerRuleRequestSchema,
       outputsSchema: AWSListenerRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

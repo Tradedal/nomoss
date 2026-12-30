@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -241,6 +242,7 @@ export const AWSSpendingLimit = Effect.fn("AWSSpendingLimit")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSpendingLimitProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -255,6 +257,7 @@ export const AWSSpendingLimit = Effect.fn("AWSSpendingLimit")(
         requestSchema: AWSSpendingLimitRequestSchema,
         outputsSchema: AWSSpendingLimitOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

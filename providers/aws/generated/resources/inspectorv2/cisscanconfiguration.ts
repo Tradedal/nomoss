@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -310,6 +311,7 @@ export const AWSCisScanConfiguration = Effect.fn("AWSCisScanConfiguration")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCisScanConfigurationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -324,6 +326,7 @@ export const AWSCisScanConfiguration = Effect.fn("AWSCisScanConfiguration")(
         requestSchema: AWSCisScanConfigurationRequestSchema,
         outputsSchema: AWSCisScanConfigurationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -290,6 +291,7 @@ export const AWSDataflowEndpointGroup = Effect.fn("AWSDataflowEndpointGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSDataflowEndpointGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -304,6 +306,7 @@ export const AWSDataflowEndpointGroup = Effect.fn("AWSDataflowEndpointGroup")(
         requestSchema: AWSDataflowEndpointGroupRequestSchema,
         outputsSchema: AWSDataflowEndpointGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

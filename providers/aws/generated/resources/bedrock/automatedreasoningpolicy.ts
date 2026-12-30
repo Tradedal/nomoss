@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -495,6 +496,7 @@ export const AWSAutomatedReasoningPolicy = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAutomatedReasoningPolicyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -509,6 +511,7 @@ export const AWSAutomatedReasoningPolicy = Effect.fn(
       requestSchema: AWSAutomatedReasoningPolicyRequestSchema,
       outputsSchema: AWSAutomatedReasoningPolicyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -310,6 +311,7 @@ export function createAWSTaskSetDeclaration<Props>(
 export const AWSTaskSet = Effect.fn("AWSTaskSet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTaskSetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -322,6 +324,7 @@ export const AWSTaskSet = Effect.fn("AWSTaskSet")(function* (input: {
       requestSchema: AWSTaskSetRequestSchema,
       outputsSchema: AWSTaskSetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

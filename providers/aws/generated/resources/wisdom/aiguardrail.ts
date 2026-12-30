@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -514,6 +515,7 @@ export function createAWSAIGuardrailDeclaration<Props>(
 export const AWSAIGuardrail = Effect.fn("AWSAIGuardrail")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAIGuardrailProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -528,6 +530,7 @@ export const AWSAIGuardrail = Effect.fn("AWSAIGuardrail")(function* (input: {
       requestSchema: AWSAIGuardrailRequestSchema,
       outputsSchema: AWSAIGuardrailOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

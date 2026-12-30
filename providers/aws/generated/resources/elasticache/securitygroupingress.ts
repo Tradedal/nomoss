@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -124,6 +125,7 @@ export const AWSSecurityGroupIngress = Effect.fn("AWSSecurityGroupIngress")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSSecurityGroupIngressProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -138,6 +140,7 @@ export const AWSSecurityGroupIngress = Effect.fn("AWSSecurityGroupIngress")(
         requestSchema: AWSSecurityGroupIngressRequestSchema,
         outputsSchema: AWSSecurityGroupIngressOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -439,6 +440,7 @@ export function createAWSDetectorDeclaration<Props>(
 export const AWSDetector = Effect.fn("AWSDetector")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDetectorProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -451,6 +453,7 @@ export const AWSDetector = Effect.fn("AWSDetector")(function* (input: {
       requestSchema: AWSDetectorRequestSchema,
       outputsSchema: AWSDetectorOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

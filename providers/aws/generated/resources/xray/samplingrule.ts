@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -465,6 +466,7 @@ export function createAWSSamplingRuleDeclaration<Props>(
 export const AWSSamplingRule = Effect.fn("AWSSamplingRule")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSamplingRuleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -479,6 +481,7 @@ export const AWSSamplingRule = Effect.fn("AWSSamplingRule")(function* (input: {
       requestSchema: AWSSamplingRuleRequestSchema,
       outputsSchema: AWSSamplingRuleOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

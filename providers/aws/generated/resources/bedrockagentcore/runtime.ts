@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -877,6 +878,7 @@ export function createAWSRuntimeDeclaration<Props>(
 export const AWSRuntime = Effect.fn("AWSRuntime")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSRuntimeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -889,6 +891,7 @@ export const AWSRuntime = Effect.fn("AWSRuntime")(function* (input: {
       requestSchema: AWSRuntimeRequestSchema,
       outputsSchema: AWSRuntimeOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

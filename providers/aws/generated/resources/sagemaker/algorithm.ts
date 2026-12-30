@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -428,6 +429,7 @@ export function createAWSAlgorithmDeclaration<Props>(
 export const AWSAlgorithm = Effect.fn("AWSAlgorithm")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAlgorithmProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -442,6 +444,7 @@ export const AWSAlgorithm = Effect.fn("AWSAlgorithm")(function* (input: {
       requestSchema: AWSAlgorithmRequestSchema,
       outputsSchema: AWSAlgorithmOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

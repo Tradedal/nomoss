@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -174,6 +175,7 @@ export const AWSMessageTemplateVersion = Effect.fn("AWSMessageTemplateVersion")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSMessageTemplateVersionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -188,6 +190,7 @@ export const AWSMessageTemplateVersion = Effect.fn("AWSMessageTemplateVersion")(
         requestSchema: AWSMessageTemplateVersionRequestSchema,
         outputsSchema: AWSMessageTemplateVersionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

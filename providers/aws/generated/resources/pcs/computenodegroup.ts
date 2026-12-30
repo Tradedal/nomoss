@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -413,6 +414,7 @@ export const AWSComputeNodeGroup = Effect.fn("AWSComputeNodeGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSComputeNodeGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -427,6 +429,7 @@ export const AWSComputeNodeGroup = Effect.fn("AWSComputeNodeGroup")(
         requestSchema: AWSComputeNodeGroupRequestSchema,
         outputsSchema: AWSComputeNodeGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

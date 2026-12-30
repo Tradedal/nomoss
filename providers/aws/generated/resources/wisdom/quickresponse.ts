@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -317,6 +318,7 @@ export const AWSQuickResponse = Effect.fn("AWSQuickResponse")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSQuickResponseProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -331,6 +333,7 @@ export const AWSQuickResponse = Effect.fn("AWSQuickResponse")(
         requestSchema: AWSQuickResponseRequestSchema,
         outputsSchema: AWSQuickResponseOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

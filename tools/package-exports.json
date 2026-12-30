@@ -1,6 +1,7 @@
 {
   ".": "./src/index.ts",
   "./core": "./src/core/index.ts",
+  "./cedar": "./src/core/cedar.ts",
   "./core/resource/lifecycle": "./src/core/resource/lifecycle.ts",
   "./core/resource/model": "./src/core/resource/model.ts",
   "./core/resource/resourceCommandPolicy": "./src/core/resource/resourceCommandPolicy.ts",

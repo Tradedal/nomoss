@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -331,6 +332,7 @@ export function createAWSQuickConnectDeclaration<Props>(
 export const AWSQuickConnect = Effect.fn("AWSQuickConnect")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSQuickConnectProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -345,6 +347,7 @@ export const AWSQuickConnect = Effect.fn("AWSQuickConnect")(function* (input: {
       requestSchema: AWSQuickConnectRequestSchema,
       outputsSchema: AWSQuickConnectOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

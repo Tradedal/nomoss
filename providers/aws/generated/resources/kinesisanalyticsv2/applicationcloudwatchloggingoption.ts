@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -140,6 +141,7 @@ export const AWSApplicationCloudWatchLoggingOption = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApplicationCloudWatchLoggingOptionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -154,6 +156,7 @@ export const AWSApplicationCloudWatchLoggingOption = Effect.fn(
       requestSchema: AWSApplicationCloudWatchLoggingOptionRequestSchema,
       outputsSchema: AWSApplicationCloudWatchLoggingOptionOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

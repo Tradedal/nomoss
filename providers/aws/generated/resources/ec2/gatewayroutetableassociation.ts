@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -207,6 +208,7 @@ export const AWSGatewayRouteTableAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSGatewayRouteTableAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -221,6 +223,7 @@ export const AWSGatewayRouteTableAssociation = Effect.fn(
       requestSchema: AWSGatewayRouteTableAssociationRequestSchema,
       outputsSchema: AWSGatewayRouteTableAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

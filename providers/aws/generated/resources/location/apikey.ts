@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -316,6 +317,7 @@ export function createAWSAPIKeyDeclaration<Props>(
 export const AWSAPIKey = Effect.fn("AWSAPIKey")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAPIKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -328,6 +330,7 @@ export const AWSAPIKey = Effect.fn("AWSAPIKey")(function* (input: {
       requestSchema: AWSAPIKeyRequestSchema,
       outputsSchema: AWSAPIKeyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

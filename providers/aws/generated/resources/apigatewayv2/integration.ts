@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -450,6 +451,7 @@ export function createAWSIntegrationDeclaration<Props>(
 export const AWSIntegration = Effect.fn("AWSIntegration")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSIntegrationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -464,6 +466,7 @@ export const AWSIntegration = Effect.fn("AWSIntegration")(function* (input: {
       requestSchema: AWSIntegrationRequestSchema,
       outputsSchema: AWSIntegrationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

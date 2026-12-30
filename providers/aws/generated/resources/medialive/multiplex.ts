@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -273,6 +274,7 @@ export function createAWSMultiplexDeclaration<Props>(
 export const AWSMultiplex = Effect.fn("AWSMultiplex")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMultiplexProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -287,6 +289,7 @@ export const AWSMultiplex = Effect.fn("AWSMultiplex")(function* (input: {
       requestSchema: AWSMultiplexRequestSchema,
       outputsSchema: AWSMultiplexOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

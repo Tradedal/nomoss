@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
@@ -234,6 +235,7 @@ export const AWSNotificationRule = Effect.fn("AWSNotificationRule")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSNotificationRuleProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -248,6 +250,7 @@ export const AWSNotificationRule = Effect.fn("AWSNotificationRule")(
         requestSchema: AWSNotificationRuleRequestSchema,
         outputsSchema: AWSNotificationRuleOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -223,6 +224,7 @@ export const AWSScheduledAudit = Effect.fn("AWSScheduledAudit")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSScheduledAuditProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -237,6 +239,7 @@ export const AWSScheduledAudit = Effect.fn("AWSScheduledAudit")(
         requestSchema: AWSScheduledAuditRequestSchema,
         outputsSchema: AWSScheduledAuditOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

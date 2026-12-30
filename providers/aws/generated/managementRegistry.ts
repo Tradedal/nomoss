@@ -7,6 +7,7 @@ export const awsManagementCatalog = {
       resource: "app",
       operation: "create",
     },
+    deletePermissions: ["amplify:DeleteApp"],
     load: async () => {
       const policyModule = await import(
         "../management/amplify/applications.js"
@@ -27,6 +28,7 @@ export const awsManagementCatalog = {
         resource: "backendenvironment",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/amplify/backendEnvironment.js"
@@ -48,6 +50,7 @@ export const awsManagementCatalog = {
       resource: "branch",
       operation: "create",
     },
+    deletePermissions: ["amplify:DeleteBranch"],
     load: async () => {
       const policyModule = await import(
         "../management/amplify/applications.js"
@@ -67,6 +70,7 @@ export const awsManagementCatalog = {
       resource: "deployment",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/amplify/jobs.js");
       const declaration = await import("./resources/amplify/deployment.js");
@@ -84,6 +88,7 @@ export const awsManagementCatalog = {
       resource: "domain",
       operation: "create",
     },
+    deletePermissions: ["amplify:DeleteDomainAssociation"],
     load: async () => {
       const policyModule = await import("../management/amplify/domain.js");
       const declaration = await import("./resources/amplify/domain.js");
@@ -101,6 +106,7 @@ export const awsManagementCatalog = {
       resource: "job",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/amplify/jobs.js");
       const declaration = await import("./resources/amplify/job.js");
@@ -118,6 +124,7 @@ export const awsManagementCatalog = {
       resource: "webhook",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/amplify/webhook.js");
       const declaration = await import("./resources/amplify/webhook.js");
@@ -135,6 +142,7 @@ export const awsManagementCatalog = {
       resource: "api",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/apigatewayv2/api.js");
       const declaration = await import("./resources/apigatewayv2/api.js");
@@ -153,6 +161,7 @@ export const awsManagementCatalog = {
         resource: "apimapping",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DELETE"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/apiMapping.js"
@@ -175,6 +184,7 @@ export const awsManagementCatalog = {
         resource: "authorizer",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DELETE"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/routing.js"
@@ -197,6 +207,7 @@ export const awsManagementCatalog = {
         resource: "deployment",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DELETE"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/deployment.js"
@@ -219,6 +230,7 @@ export const awsManagementCatalog = {
         resource: "domainname",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/domainName.js"
@@ -241,6 +253,7 @@ export const awsManagementCatalog = {
         resource: "integration",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DELETE"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/routing.js"
@@ -263,6 +276,7 @@ export const awsManagementCatalog = {
         resource: "integrationresponse",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DELETE"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/routing.js"
@@ -284,6 +298,7 @@ export const awsManagementCatalog = {
       resource: "model",
       operation: "create",
     },
+    deletePermissions: ["apigateway:DELETE"],
     load: async () => {
       const policyModule = await import("../management/apigatewayv2/model.js");
       const declaration = await import("./resources/apigatewayv2/model.js");
@@ -302,6 +317,7 @@ export const awsManagementCatalog = {
         resource: "portal",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/portal.js"
@@ -322,6 +338,7 @@ export const awsManagementCatalog = {
         resource: "portalproduct",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/portal.js"
@@ -344,6 +361,7 @@ export const awsManagementCatalog = {
         resource: "productpage",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/portal.js"
@@ -366,6 +384,7 @@ export const awsManagementCatalog = {
         resource: "productrestendpointpage",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/productRestEndpointPage.js"
@@ -387,6 +406,7 @@ export const awsManagementCatalog = {
       resource: "route",
       operation: "create",
     },
+    deletePermissions: ["apigateway:DELETE"],
     load: async () => {
       const policyModule = await import(
         "../management/apigatewayv2/routing.js"
@@ -407,6 +427,7 @@ export const awsManagementCatalog = {
         resource: "routeresponse",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DELETE"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/routing.js"
@@ -429,6 +450,7 @@ export const awsManagementCatalog = {
         resource: "routingrule",
         operation: "create",
       },
+      deletePermissions: ["apigateway:DeleteRoutingRule"],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/routingRule.js"
@@ -450,6 +472,7 @@ export const awsManagementCatalog = {
       resource: "stage",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/apigatewayv2/stage.js");
       const declaration = await import("./resources/apigatewayv2/stage.js");
@@ -468,6 +491,7 @@ export const awsManagementCatalog = {
         resource: "vpclink",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/apigatewayv2/vpcLink.js"
@@ -488,6 +512,7 @@ export const awsManagementCatalog = {
         resource: "scalabletarget",
         operation: "create",
       },
+      deletePermissions: ["application-autoscaling:DeregisterScalableTarget"],
       load: async () => {
         const policyModule = await import(
           "../management/applicationautoscaling/scalableTarget.js"
@@ -510,6 +535,7 @@ export const awsManagementCatalog = {
         resource: "scalingpolicy",
         operation: "create",
       },
+      deletePermissions: ["application-autoscaling:DeleteScalingPolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/applicationautoscaling/scalingPolicy.js"
@@ -531,6 +557,7 @@ export const awsManagementCatalog = {
       resource: "api",
       operation: "create",
     },
+    deletePermissions: ["appsync:DeleteApi"],
     load: async () => {
       const policyModule = await import("../management/appsync/api.js");
       const declaration = await import("./resources/appsync/api.js");
@@ -548,6 +575,7 @@ export const awsManagementCatalog = {
       resource: "apicache",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/appsync/apiCache.js");
       const declaration = await import("./resources/appsync/apicache.js");
@@ -565,6 +593,7 @@ export const awsManagementCatalog = {
       resource: "apikey",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/appsync/apiKey.js");
       const declaration = await import("./resources/appsync/apikey.js");
@@ -583,6 +612,7 @@ export const awsManagementCatalog = {
         resource: "channelnamespace",
         operation: "create",
       },
+      deletePermissions: ["appsync:DeleteChannelNamespace"],
       load: async () => {
         const policyModule = await import(
           "../management/appsync/channelNamespace.js"
@@ -604,6 +634,7 @@ export const awsManagementCatalog = {
       resource: "datasource",
       operation: "create",
     },
+    deletePermissions: ["appsync:DeleteDataSource"],
     load: async () => {
       const policyModule = await import("../management/appsync/dataSource.js");
       const declaration = await import("./resources/appsync/datasource.js");
@@ -621,6 +652,7 @@ export const awsManagementCatalog = {
       resource: "domainname",
       operation: "create",
     },
+    deletePermissions: ["appsync:DeleteDomainName"],
     load: async () => {
       const policyModule = await import("../management/appsync/domainName.js");
       const declaration = await import("./resources/appsync/domainname.js");
@@ -639,6 +671,7 @@ export const awsManagementCatalog = {
         resource: "domainnameapiassociation",
         operation: "create",
       },
+      deletePermissions: ["appsync:DisassociateApi"],
       load: async () => {
         const policyModule = await import(
           "../management/appsync/domainNameApiAssociation.js"
@@ -661,6 +694,7 @@ export const awsManagementCatalog = {
         resource: "functionconfiguration",
         operation: "create",
       },
+      deletePermissions: ["appsync:DeleteFunction"],
       load: async () => {
         const policyModule = await import(
           "../management/appsync/functionConfiguration.js"
@@ -682,6 +716,7 @@ export const awsManagementCatalog = {
       resource: "graphqlapi",
       operation: "create",
     },
+    deletePermissions: ["appsync:DeleteGraphqlApi"],
     load: async () => {
       const policyModule = await import("../management/appsync/graphQLApi.js");
       const declaration = await import("./resources/appsync/graphqlapi.js");
@@ -700,6 +735,7 @@ export const awsManagementCatalog = {
         resource: "graphqlschema",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/appsync/graphQLSchema.js"
@@ -721,6 +757,7 @@ export const awsManagementCatalog = {
       resource: "resolver",
       operation: "create",
     },
+    deletePermissions: ["appsync:DeleteResolver"],
     load: async () => {
       const policyModule = await import("../management/appsync/resolver.js");
       const declaration = await import("./resources/appsync/resolver.js");
@@ -739,6 +776,10 @@ export const awsManagementCatalog = {
         resource: "sourceapiassociation",
         operation: "create",
       },
+      deletePermissions: [
+        "appsync:DisassociateSourceGraphqlApi",
+        "appsync:DisassociateMergedGraphqlApi",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/appsync/sourceApiAssociation.js"
@@ -760,6 +801,7 @@ export const awsManagementCatalog = {
       resource: "namedquery",
       operation: "create",
     },
+    deletePermissions: ["athena:DeleteNamedQuery"],
     load: async () => {
       const policyModule = await import("../management/athena/namedQuery.js");
       const declaration = await import("./resources/athena/namedquery.js");
@@ -778,6 +820,7 @@ export const awsManagementCatalog = {
         resource: "preparedstatement",
         operation: "create",
       },
+      deletePermissions: ["athena:DeletePreparedStatement"],
       load: async () => {
         const policyModule = await import(
           "../management/athena/preparedStatement.js"
@@ -799,6 +842,7 @@ export const awsManagementCatalog = {
       resource: "workgroup",
       operation: "create",
     },
+    deletePermissions: ["athena:DeleteWorkGroup"],
     load: async () => {
       const policyModule = await import("../management/athena/workGroup.js");
       const declaration = await import("./resources/athena/workgroup.js");
@@ -816,6 +860,7 @@ export const awsManagementCatalog = {
       resource: "budget",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/budgets/budget.js");
       const declaration = await import("./resources/budgets/budget.js");
@@ -834,6 +879,7 @@ export const awsManagementCatalog = {
         resource: "certificate",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import("../management/acm/certificate.js");
         const declaration = await import(
@@ -854,6 +900,7 @@ export const awsManagementCatalog = {
         resource: "anycastiplist",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteAnycastIpList"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/anycastIpList.js"
@@ -876,6 +923,7 @@ export const awsManagementCatalog = {
         resource: "cachepolicy",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteCachePolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/cachePolicies.js"
@@ -898,6 +946,7 @@ export const awsManagementCatalog = {
         resource: "cloudfrontoriginaccessidentity",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteCloudFrontOriginAccessIdentity"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/originAccessIdentity.js"
@@ -921,6 +970,7 @@ export const awsManagementCatalog = {
         resource: "connectionfunction",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteConnectionFunction"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/connectionFunction.js"
@@ -943,6 +993,7 @@ export const awsManagementCatalog = {
         resource: "connectiongroup",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteConnectionGroup"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/connectionGroup.js"
@@ -965,6 +1016,7 @@ export const awsManagementCatalog = {
         resource: "continuousdeploymentpolicy",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteContinuousDeploymentPolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/continuousDeploymentPolicy.js"
@@ -987,6 +1039,7 @@ export const awsManagementCatalog = {
         resource: "distribution",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteDistribution"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/distribution.js"
@@ -1009,6 +1062,7 @@ export const awsManagementCatalog = {
         resource: "distributiontenant",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteDistributionTenant"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/distributionTenant.js"
@@ -1031,6 +1085,7 @@ export const awsManagementCatalog = {
         resource: "fieldlevelencryptionconfig",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/fieldLevelEncryption.js"
@@ -1053,6 +1108,7 @@ export const awsManagementCatalog = {
         resource: "fieldlevelencryptionprofile",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/fieldLevelEncryption.js"
@@ -1076,6 +1132,7 @@ export const awsManagementCatalog = {
         resource: "function",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteFunction"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/function.js"
@@ -1096,6 +1153,7 @@ export const awsManagementCatalog = {
         resource: "keygroup",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteKeyGroup"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/keyGroups.js"
@@ -1116,6 +1174,7 @@ export const awsManagementCatalog = {
         resource: "keyvaluestore",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteKeyValueStore"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/keyValueStore.js"
@@ -1138,6 +1197,7 @@ export const awsManagementCatalog = {
         resource: "monitoringsubscription",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteMonitoringSubscription"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/monitoringSubscription.js"
@@ -1160,6 +1220,7 @@ export const awsManagementCatalog = {
         resource: "originaccesscontrol",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteOriginAccessControl"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/originAccessControl.js"
@@ -1182,6 +1243,7 @@ export const awsManagementCatalog = {
         resource: "originrequestpolicy",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteOriginRequestPolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/cachePolicies.js"
@@ -1204,6 +1266,7 @@ export const awsManagementCatalog = {
         resource: "publickey",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeletePublicKey"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/keyGroups.js"
@@ -1224,6 +1287,7 @@ export const awsManagementCatalog = {
         resource: "realtimelogconfig",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteRealtimeLogConfig"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/realtimeLogConfig.js"
@@ -1246,6 +1310,7 @@ export const awsManagementCatalog = {
         resource: "responseheaderspolicy",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteResponseHeadersPolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/cachePolicies.js"
@@ -1268,6 +1333,7 @@ export const awsManagementCatalog = {
         resource: "truststore",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteTrustStore"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/trustStore.js"
@@ -1290,6 +1356,7 @@ export const awsManagementCatalog = {
         resource: "vpcorigin",
         operation: "create",
       },
+      deletePermissions: ["cloudfront:DeleteVpcOrigin"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudfront/vpcOrigin.js"
@@ -1309,6 +1376,7 @@ export const awsManagementCatalog = {
       resource: "alarm",
       operation: "create",
     },
+    deletePermissions: ["cloudwatch:DeleteAlarms"],
     load: async () => {
       const policyModule = await import("../management/cloudwatch/alarm.js");
       const declaration = await import("./resources/cloudwatch/alarm.js");
@@ -1327,6 +1395,7 @@ export const awsManagementCatalog = {
         resource: "anomalydetector",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatch/anomalyDetector.js"
@@ -1349,6 +1418,7 @@ export const awsManagementCatalog = {
         resource: "compositealarm",
         operation: "create",
       },
+      deletePermissions: ["cloudwatch:DeleteAlarms"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatch/compositeAlarm.js"
@@ -1371,6 +1441,7 @@ export const awsManagementCatalog = {
         resource: "dashboard",
         operation: "create",
       },
+      deletePermissions: ["cloudwatch:DeleteDashboards"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatch/dashboard.js"
@@ -1391,6 +1462,7 @@ export const awsManagementCatalog = {
         resource: "metricstream",
         operation: "create",
       },
+      deletePermissions: ["cloudwatch:DeleteMetricStream"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatch/metricStream.js"
@@ -1413,6 +1485,7 @@ export const awsManagementCatalog = {
         resource: "identitypool",
         operation: "create",
       },
+      deletePermissions: ["cognito-identity:DeleteIdentityPool"],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/identityPool.js"
@@ -1433,6 +1506,7 @@ export const awsManagementCatalog = {
         resource: "identitypoolroleattachment",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/identityPool.js"
@@ -1454,6 +1528,7 @@ export const awsManagementCatalog = {
       resource: "userpool",
       operation: "create",
     },
+    deletePermissions: ["cognito-idp:DeleteUserPool"],
     load: async () => {
       const policyModule = await import("../management/cognito/userPool.js");
       const declaration = await import("./resources/cognito/userpool.js");
@@ -1472,6 +1547,10 @@ export const awsManagementCatalog = {
         resource: "userpoolclient",
         operation: "create",
       },
+      deletePermissions: [
+        "cognito-idp:DeleteUserPoolClient",
+        "iam:DeleteRolePolicy",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/userPoolClient.js"
@@ -1494,6 +1573,7 @@ export const awsManagementCatalog = {
         resource: "userpooldomain",
         operation: "create",
       },
+      deletePermissions: ["cognito-idp:DeleteUserPoolDomain"],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/userPoolDomain.js"
@@ -1516,6 +1596,7 @@ export const awsManagementCatalog = {
         resource: "userpoolgroup",
         operation: "create",
       },
+      deletePermissions: ["cognito-idp:DeleteGroup"],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/userPoolChildren.js"
@@ -1538,6 +1619,7 @@ export const awsManagementCatalog = {
         resource: "userpoolidentityprovider",
         operation: "create",
       },
+      deletePermissions: ["cognito-idp:DeleteIdentityProvider"],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/userPoolChildren.js"
@@ -1560,6 +1642,7 @@ export const awsManagementCatalog = {
         resource: "userpoolresourceserver",
         operation: "create",
       },
+      deletePermissions: ["cognito-idp:DeleteResourceServer"],
       load: async () => {
         const policyModule = await import(
           "../management/cognito/userPoolChildren.js"
@@ -1582,6 +1665,7 @@ export const awsManagementCatalog = {
         resource: "globaltable",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/dynamodb/globalTable.js"
@@ -1601,6 +1685,7 @@ export const awsManagementCatalog = {
       resource: "table",
       operation: "create",
     },
+    deletePermissions: ["dynamodb:DeleteTable"],
     load: async () => {
       const policyModule = await import("../management/dynamodb/table.js");
       const declaration = await import("./resources/dynamodb/table.js");
@@ -1618,6 +1703,7 @@ export const awsManagementCatalog = {
       resource: "eip",
       operation: "create",
     },
+    deletePermissions: ["ec2:ReleaseAddress"],
     load: async () => {
       const policyModule = await import("../management/ec2/elasticIp.js");
       const declaration = await import("./resources/ec2/eip.js");
@@ -1635,6 +1721,7 @@ export const awsManagementCatalog = {
       resource: "instance",
       operation: "create",
     },
+    deletePermissions: ["ec2:TerminateInstances"],
     load: async () => {
       const policyModule = await import("../management/ec2/instance.js");
       const declaration = await import("./resources/ec2/instance.js");
@@ -1653,6 +1740,7 @@ export const awsManagementCatalog = {
         resource: "internetgateway",
         operation: "create",
       },
+      deletePermissions: ["ec2:DeleteInternetGateway"],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/internetGateway.js"
@@ -1672,6 +1760,7 @@ export const awsManagementCatalog = {
       resource: "launchtemplate",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteLaunchTemplate"],
     load: async () => {
       const policyModule = await import("../management/ec2/launchTemplate.js");
       const declaration = await import("./resources/ec2/launchtemplate.js");
@@ -1689,6 +1778,7 @@ export const awsManagementCatalog = {
       resource: "natgateway",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteNatGateway"],
     load: async () => {
       const policyModule = await import("../management/ec2/natGateway.js");
       const declaration = await import("./resources/ec2/natgateway.js");
@@ -1706,6 +1796,7 @@ export const awsManagementCatalog = {
       resource: "networkacl",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteNetworkAcl"],
     load: async () => {
       const policyModule = await import("../management/ec2/networkAcl.js");
       const declaration = await import("./resources/ec2/networkacl.js");
@@ -1724,6 +1815,7 @@ export const awsManagementCatalog = {
         resource: "networkaclentry",
         operation: "create",
       },
+      deletePermissions: ["ec2:DeleteNetworkAclEntry"],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/networkAclEntry.js"
@@ -1743,6 +1835,7 @@ export const awsManagementCatalog = {
       resource: "route",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteRoute"],
     load: async () => {
       const policyModule = await import("../management/ec2/route.js");
       const declaration = await import("./resources/ec2/route.js");
@@ -1760,6 +1853,7 @@ export const awsManagementCatalog = {
       resource: "routetable",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteRouteTable"],
     load: async () => {
       const policyModule = await import("../management/ec2/routeTable.js");
       const declaration = await import("./resources/ec2/routetable.js");
@@ -1777,6 +1871,7 @@ export const awsManagementCatalog = {
       resource: "securitygroup",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteSecurityGroup"],
     load: async () => {
       const policyModule = await import("../management/ec2/securityGroup.js");
       const declaration = await import("./resources/ec2/securitygroup.js");
@@ -1795,6 +1890,7 @@ export const awsManagementCatalog = {
         resource: "securitygroupegress",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/securityGroupRule.js"
@@ -1817,6 +1913,7 @@ export const awsManagementCatalog = {
         resource: "securitygroupingress",
         operation: "create",
       },
+      deletePermissions: ["ec2:RevokeSecurityGroupIngress"],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/securityGroupRule.js"
@@ -1838,6 +1935,7 @@ export const awsManagementCatalog = {
       resource: "subnet",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteSubnet"],
     load: async () => {
       const policyModule = await import("../management/ec2/subnet.js");
       const declaration = await import("./resources/ec2/subnet.js");
@@ -1856,6 +1954,7 @@ export const awsManagementCatalog = {
         resource: "subnetnetworkaclassociation",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/subnetNetworkAclAssociation.js"
@@ -1879,6 +1978,7 @@ export const awsManagementCatalog = {
         resource: "subnetroutetableassociation",
         operation: "create",
       },
+      deletePermissions: ["ec2:DisassociateRouteTable"],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/subnetRouteTableAssociation.js"
@@ -1901,6 +2001,11 @@ export const awsManagementCatalog = {
       resource: "volume",
       operation: "create",
     },
+    deletePermissions: [
+      "ec2:DeleteVolume",
+      "ec2:CreateSnapshot",
+      "ec2:DescribeSnapshots",
+    ],
     load: async () => {
       const policyModule = await import("../management/ec2/volume.js");
       const declaration = await import("./resources/ec2/volume.js");
@@ -1919,6 +2024,7 @@ export const awsManagementCatalog = {
         resource: "volumeattachment",
         operation: "create",
       },
+      deletePermissions: ["ec2:DetachVolume"],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/volumeAttachment.js"
@@ -1938,6 +2044,7 @@ export const awsManagementCatalog = {
       resource: "vpc",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteVpc"],
     load: async () => {
       const policyModule = await import("../management/ec2/vpc.js");
       const declaration = await import("./resources/ec2/vpc.js");
@@ -1955,6 +2062,7 @@ export const awsManagementCatalog = {
       resource: "vpcendpoint",
       operation: "create",
     },
+    deletePermissions: ["ec2:DeleteVpcEndpoints"],
     load: async () => {
       const policyModule = await import("../management/ec2/vpcEndpoint.js");
       const declaration = await import("./resources/ec2/vpcendpoint.js");
@@ -1973,6 +2081,7 @@ export const awsManagementCatalog = {
         resource: "vpcgatewayattachment",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/ec2/vpcGatewayAttachment.js"
@@ -1994,6 +2103,7 @@ export const awsManagementCatalog = {
       resource: "repository",
       operation: "create",
     },
+    deletePermissions: ["ecr:DeleteRepository"],
     load: async () => {
       const policyModule = await import("../management/ecr/repository.js");
       const declaration = await import("./resources/ecr/repository.js");
@@ -2011,6 +2121,7 @@ export const awsManagementCatalog = {
       resource: "cluster",
       operation: "create",
     },
+    deletePermissions: ["ecs:DeleteCluster"],
     load: async () => {
       const policyModule = await import("../management/ecs/cluster.js");
       const declaration = await import("./resources/ecs/cluster.js");
@@ -2028,6 +2139,7 @@ export const awsManagementCatalog = {
       resource: "service",
       operation: "create",
     },
+    deletePermissions: ["ecs:DeleteService"],
     load: async () => {
       const policyModule = await import("../management/ecs/service.js");
       const declaration = await import("./resources/ecs/service.js");
@@ -2045,6 +2157,7 @@ export const awsManagementCatalog = {
       resource: "taskdefinition",
       operation: "create",
     },
+    deletePermissions: ["ecs:DeregisterTaskDefinition"],
     load: async () => {
       const policyModule = await import("../management/ecs/taskDefinition.js");
       const declaration = await import("./resources/ecs/taskdefinition.js");
@@ -2062,6 +2175,7 @@ export const awsManagementCatalog = {
       resource: "accesspoint",
       operation: "create",
     },
+    deletePermissions: ["elasticfilesystem:DeleteAccessPoint"],
     load: async () => {
       const policyModule = await import("../management/efs/accessPoint.js");
       const declaration = await import("./resources/efs/accesspoint.js");
@@ -2079,6 +2193,7 @@ export const awsManagementCatalog = {
       resource: "filesystem",
       operation: "create",
     },
+    deletePermissions: ["elasticfilesystem:DeleteFileSystem"],
     load: async () => {
       const policyModule = await import("../management/efs/fileSystem.js");
       const declaration = await import("./resources/efs/filesystem.js");
@@ -2096,6 +2211,7 @@ export const awsManagementCatalog = {
       resource: "mounttarget",
       operation: "create",
     },
+    deletePermissions: ["elasticfilesystem:DeleteMountTarget"],
     load: async () => {
       const policyModule = await import("../management/efs/mountTarget.js");
       const declaration = await import("./resources/efs/mounttarget.js");
@@ -2114,6 +2230,7 @@ export const awsManagementCatalog = {
         resource: "listener",
         operation: "create",
       },
+      deletePermissions: ["elasticloadbalancing:DeleteListener"],
       load: async () => {
         const policyModule = await import(
           "../management/elasticloadbalancingv2/listener.js"
@@ -2136,6 +2253,7 @@ export const awsManagementCatalog = {
         resource: "listenercertificate",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/elasticloadbalancingv2/listenerCertificate.js"
@@ -2158,6 +2276,7 @@ export const awsManagementCatalog = {
         resource: "listenerrule",
         operation: "create",
       },
+      deletePermissions: ["elasticloadbalancing:DeleteRule"],
       load: async () => {
         const policyModule = await import(
           "../management/elasticloadbalancingv2/listenerRule.js"
@@ -2180,6 +2299,7 @@ export const awsManagementCatalog = {
         resource: "loadbalancer",
         operation: "create",
       },
+      deletePermissions: ["elasticloadbalancing:DeleteLoadBalancer"],
       load: async () => {
         const policyModule = await import(
           "../management/elasticloadbalancingv2/loadBalancer.js"
@@ -2202,6 +2322,7 @@ export const awsManagementCatalog = {
         resource: "targetgroup",
         operation: "create",
       },
+      deletePermissions: ["elasticloadbalancing:DeleteTargetGroup"],
       load: async () => {
         const policyModule = await import(
           "../management/elasticloadbalancingv2/targetGroup.js"
@@ -2223,6 +2344,7 @@ export const awsManagementCatalog = {
       resource: "archive",
       operation: "create",
     },
+    deletePermissions: ["events:DeleteArchive"],
     load: async () => {
       const policyModule = await import("../management/events/archive.js");
       const declaration = await import("./resources/events/archive.js");
@@ -2240,6 +2362,7 @@ export const awsManagementCatalog = {
       resource: "eventbus",
       operation: "create",
     },
+    deletePermissions: ["events:RemovePermission", "events:DeleteEventBus"],
     load: async () => {
       const policyModule = await import("../management/events/eventBus.js");
       const declaration = await import("./resources/events/eventbus.js");
@@ -2258,6 +2381,7 @@ export const awsManagementCatalog = {
         resource: "eventbuspolicy",
         operation: "create",
       },
+      deletePermissions: ["events:RemovePermission"],
       load: async () => {
         const policyModule = await import(
           "../management/events/eventBusPolicy.js"
@@ -2279,6 +2403,7 @@ export const awsManagementCatalog = {
       resource: "rule",
       operation: "create",
     },
+    deletePermissions: ["events:DeleteRule"],
     load: async () => {
       const policyModule = await import("../management/events/rule.js");
       const declaration = await import("./resources/events/rule.js");
@@ -2297,6 +2422,12 @@ export const awsManagementCatalog = {
         resource: "discoverer",
         operation: "create",
       },
+      deletePermissions: [
+        "schemas:DeleteDiscoverer",
+        "events:DeleteRule",
+        "events:DisableRule",
+        "events:RemoveTargets",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/eventschemas/discoverer.js"
@@ -2319,6 +2450,7 @@ export const awsManagementCatalog = {
         resource: "registry",
         operation: "create",
       },
+      deletePermissions: ["schemas:DeleteRegistry"],
       load: async () => {
         const policyModule = await import(
           "../management/eventschemas/registry.js"
@@ -2341,6 +2473,7 @@ export const awsManagementCatalog = {
         resource: "registrypolicy",
         operation: "create",
       },
+      deletePermissions: ["schemas:DeleteResourcePolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/eventschemas/registry.js"
@@ -2363,6 +2496,10 @@ export const awsManagementCatalog = {
         resource: "schema",
         operation: "create",
       },
+      deletePermissions: [
+        "schemas:DeleteSchema",
+        "schemas:DeleteSchemaVersion",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/eventschemas/schema.js"
@@ -2382,6 +2519,7 @@ export const awsManagementCatalog = {
       resource: "accesskey",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/iam/accessKey.js");
       const declaration = await import("./resources/iam/accesskey.js");
@@ -2399,6 +2537,7 @@ export const awsManagementCatalog = {
       resource: "group",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteGroup"],
     load: async () => {
       const policyModule = await import("../management/iam/principals.js");
       const declaration = await import("./resources/iam/group.js");
@@ -2416,6 +2555,7 @@ export const awsManagementCatalog = {
       resource: "grouppolicy",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteGroupPolicy"],
     load: async () => {
       const policyModule = await import("../management/iam/inlinePolicy.js");
       const declaration = await import("./resources/iam/grouppolicy.js");
@@ -2434,6 +2574,7 @@ export const awsManagementCatalog = {
         resource: "instanceprofile",
         operation: "create",
       },
+      deletePermissions: ["iam:DeleteInstanceProfile"],
       load: async () => {
         const policyModule = await import("../management/iam/principals.js");
         const declaration = await import("./resources/iam/instanceprofile.js");
@@ -2451,6 +2592,7 @@ export const awsManagementCatalog = {
       resource: "managedpolicy",
       operation: "create",
     },
+    deletePermissions: ["iam:DeletePolicy"],
     load: async () => {
       const policyModule = await import("../management/iam/managedPolicy.js");
       const declaration = await import("./resources/iam/managedpolicy.js");
@@ -2468,6 +2610,7 @@ export const awsManagementCatalog = {
       resource: "oidcprovider",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteOpenIDConnectProvider"],
     load: async () => {
       const policyModule = await import("../management/iam/federation.js");
       const declaration = await import("./resources/iam/oidcprovider.js");
@@ -2485,6 +2628,7 @@ export const awsManagementCatalog = {
       resource: "policy",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/iam/attachments.js");
       const declaration = await import("./resources/iam/policy.js");
@@ -2502,6 +2646,7 @@ export const awsManagementCatalog = {
       resource: "role",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteRole"],
     load: async () => {
       const policyModule = await import("../management/iam/role.js");
       const declaration = await import("./resources/iam/role.js");
@@ -2519,6 +2664,7 @@ export const awsManagementCatalog = {
       resource: "rolepolicy",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteRolePolicy"],
     load: async () => {
       const policyModule = await import("../management/iam/inlinePolicy.js");
       const declaration = await import("./resources/iam/rolepolicy.js");
@@ -2536,6 +2682,7 @@ export const awsManagementCatalog = {
       resource: "samlprovider",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteSAMLProvider"],
     load: async () => {
       const policyModule = await import("../management/iam/federation.js");
       const declaration = await import("./resources/iam/samlprovider.js");
@@ -2554,6 +2701,7 @@ export const awsManagementCatalog = {
         resource: "servercertificate",
         operation: "create",
       },
+      deletePermissions: ["iam:DeleteServerCertificate"],
       load: async () => {
         const policyModule = await import("../management/iam/credentials.js");
         const declaration = await import(
@@ -2574,6 +2722,10 @@ export const awsManagementCatalog = {
         resource: "servicelinkedrole",
         operation: "create",
       },
+      deletePermissions: [
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/iam/serviceLinkedRole.js"
@@ -2595,6 +2747,11 @@ export const awsManagementCatalog = {
       resource: "user",
       operation: "create",
     },
+    deletePermissions: [
+      "iam:DeleteAccessKey",
+      "iam:DeleteUser",
+      "iam:ListAccessKeys",
+    ],
     load: async () => {
       const policyModule = await import("../management/iam/principals.js");
       const declaration = await import("./resources/iam/user.js");
@@ -2612,6 +2769,7 @@ export const awsManagementCatalog = {
       resource: "userpolicy",
       operation: "create",
     },
+    deletePermissions: ["iam:DeleteUserPolicy"],
     load: async () => {
       const policyModule = await import("../management/iam/inlinePolicy.js");
       const declaration = await import("./resources/iam/userpolicy.js");
@@ -2630,6 +2788,7 @@ export const awsManagementCatalog = {
         resource: "usertogroupaddition",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import("../management/iam/attachments.js");
         const declaration = await import(
@@ -2650,6 +2809,7 @@ export const awsManagementCatalog = {
         resource: "resourcepolicy",
         operation: "create",
       },
+      deletePermissions: ["kinesis:DeleteResourcePolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/kinesis/resourcePolicy.js"
@@ -2671,6 +2831,7 @@ export const awsManagementCatalog = {
       resource: "stream",
       operation: "create",
     },
+    deletePermissions: ["kinesis:DeleteStream"],
     load: async () => {
       const policyModule = await import("../management/kinesis/stream.js");
       const declaration = await import("./resources/kinesis/stream.js");
@@ -2689,6 +2850,10 @@ export const awsManagementCatalog = {
         resource: "streamconsumer",
         operation: "create",
       },
+      deletePermissions: [
+        "kinesis:DeregisterStreamConsumer",
+        "kinesis:UntagResource",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/kinesis/streamConsumer.js"
@@ -2711,6 +2876,7 @@ export const awsManagementCatalog = {
         resource: "deliverystream",
         operation: "create",
       },
+      deletePermissions: ["firehose:DeleteDeliveryStream"],
       load: async () => {
         const policyModule = await import(
           "../management/kinesisfirehose/deliveryStream.js"
@@ -2732,6 +2898,7 @@ export const awsManagementCatalog = {
       resource: "alias",
       operation: "create",
     },
+    deletePermissions: ["kms:DeleteAlias"],
     load: async () => {
       const policyModule = await import("../management/kms/alias.js");
       const declaration = await import("./resources/kms/alias.js");
@@ -2749,6 +2916,7 @@ export const awsManagementCatalog = {
       resource: "key",
       operation: "create",
     },
+    deletePermissions: ["kms:ScheduleKeyDeletion"],
     load: async () => {
       const policyModule = await import("../management/kms/keys.js");
       const declaration = await import("./resources/kms/key.js");
@@ -2766,6 +2934,7 @@ export const awsManagementCatalog = {
       resource: "replicakey",
       operation: "create",
     },
+    deletePermissions: ["kms:ScheduleKeyDeletion"],
     load: async () => {
       const policyModule = await import("../management/kms/keys.js");
       const declaration = await import("./resources/kms/replicakey.js");
@@ -2783,6 +2952,7 @@ export const awsManagementCatalog = {
       resource: "alias",
       operation: "create",
     },
+    deletePermissions: ["lambda:DeleteAlias"],
     load: async () => {
       const policyModule = await import("../management/lambda/alias.js");
       const declaration = await import("./resources/lambda/alias.js");
@@ -2801,6 +2971,7 @@ export const awsManagementCatalog = {
         resource: "capacityprovider",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteCapacityProvider"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/capacityProvider.js"
@@ -2823,6 +2994,7 @@ export const awsManagementCatalog = {
         resource: "codesigningconfig",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteCodeSigningConfig"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/codeSigningConfig.js"
@@ -2845,6 +3017,7 @@ export const awsManagementCatalog = {
         resource: "eventinvokeconfig",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteFunctionEventInvokeConfig"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/eventInvokeConfig.js"
@@ -2867,6 +3040,7 @@ export const awsManagementCatalog = {
         resource: "eventsourcemapping",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteEventSourceMapping"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/eventSourceMapping.js"
@@ -2888,6 +3062,7 @@ export const awsManagementCatalog = {
       resource: "function",
       operation: "create",
     },
+    deletePermissions: ["lambda:DeleteFunction"],
     load: async () => {
       const policyModule = await import(
         "../management/lambda/functionPolicy.js"
@@ -2908,6 +3083,7 @@ export const awsManagementCatalog = {
         resource: "layerversion",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteLayerVersion"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/layerVersion.js"
@@ -2928,6 +3104,7 @@ export const awsManagementCatalog = {
         resource: "layerversionpermission",
         operation: "create",
       },
+      deletePermissions: ["lambda:RemoveLayerVersionPermission"],
       load: async () => {
         const policyModule = await import("../management/lambda/permission.js");
         const declaration = await import(
@@ -2947,6 +3124,7 @@ export const awsManagementCatalog = {
       resource: "microvm",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/lambda/microvm.js");
       const declaration = await import("./resources/lambda/microvm.js");
@@ -2965,6 +3143,7 @@ export const awsManagementCatalog = {
         resource: "microvmimage",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteMicrovmImage"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/microvmImage.js"
@@ -2985,6 +3164,7 @@ export const awsManagementCatalog = {
         resource: "networkconnector",
         operation: "create",
       },
+      deletePermissions: ["lambda:DeleteNetworkConnector"],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/networkConnector.js"
@@ -3006,6 +3186,7 @@ export const awsManagementCatalog = {
       resource: "permission",
       operation: "create",
     },
+    deletePermissions: ["lambda:RemovePermission"],
     load: async () => {
       const policyModule = await import("../management/lambda/permission.js");
       const declaration = await import("./resources/lambda/permission.js");
@@ -3023,6 +3204,7 @@ export const awsManagementCatalog = {
       resource: "url",
       operation: "create",
     },
+    deletePermissions: ["lambda:DeleteFunctionUrlConfig"],
     load: async () => {
       const policyModule = await import("../management/lambda/url.js");
       const declaration = await import("./resources/lambda/url.js");
@@ -3040,6 +3222,7 @@ export const awsManagementCatalog = {
       resource: "version",
       operation: "create",
     },
+    deletePermissions: ["lambda:DeleteFunction"],
     load: async () => {
       const policyModule = await import("../management/lambda/version.js");
       const declaration = await import("./resources/lambda/version.js");
@@ -3057,6 +3240,7 @@ export const awsManagementCatalog = {
       resource: "webfunction",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/lambda/webFunction.js");
       const declaration = await import("./resources/lambda/webfunction.js");
@@ -3075,6 +3259,7 @@ export const awsManagementCatalog = {
         resource: "webfunctionendpoint",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/webFunctionEndpoint.js"
@@ -3097,6 +3282,7 @@ export const awsManagementCatalog = {
         resource: "webfunctionrevision",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/lambda/webFunctionRevision.js"
@@ -3118,6 +3304,7 @@ export const awsManagementCatalog = {
       resource: "accountpolicy",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import(
         "../management/cloudwatchLogs/accountPolicy.js"
@@ -3137,6 +3324,7 @@ export const awsManagementCatalog = {
       resource: "delivery",
       operation: "create",
     },
+    deletePermissions: ["logs:DeleteDelivery"],
     load: async () => {
       const policyModule = await import(
         "../management/cloudwatchLogs/delivery.js"
@@ -3157,6 +3345,7 @@ export const awsManagementCatalog = {
         resource: "deliverydestination",
         operation: "create",
       },
+      deletePermissions: ["logs:DeleteDeliveryDestination"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatchLogs/deliveryDestination.js"
@@ -3179,6 +3368,7 @@ export const awsManagementCatalog = {
         resource: "deliverysource",
         operation: "create",
       },
+      deletePermissions: ["logs:DeleteDeliverySource"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatchLogs/deliverySource.js"
@@ -3198,6 +3388,10 @@ export const awsManagementCatalog = {
       resource: "loggroup",
       operation: "create",
     },
+    deletePermissions: [
+      "logs:DeleteLogGroup",
+      "logs:DeleteDataProtectionPolicy",
+    ],
     load: async () => {
       const policyModule = await import(
         "../management/cloudwatchLogs/logGroup.js"
@@ -3217,6 +3411,7 @@ export const awsManagementCatalog = {
       resource: "logstream",
       operation: "create",
     },
+    deletePermissions: ["logs:DeleteLogStream"],
     load: async () => {
       const policyModule = await import(
         "../management/cloudwatchLogs/logStream.js"
@@ -3236,6 +3431,7 @@ export const awsManagementCatalog = {
       resource: "metricfilter",
       operation: "create",
     },
+    deletePermissions: ["logs:DeleteMetricFilter"],
     load: async () => {
       const policyModule = await import(
         "../management/cloudwatchLogs/filters.js"
@@ -3256,6 +3452,7 @@ export const awsManagementCatalog = {
         resource: "querydefinition",
         operation: "create",
       },
+      deletePermissions: ["logs:DeleteQueryDefinition"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatchLogs/queryDefinition.js"
@@ -3276,6 +3473,7 @@ export const awsManagementCatalog = {
         resource: "resourcepolicy",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatchLogs/resourcePolicy.js"
@@ -3296,6 +3494,7 @@ export const awsManagementCatalog = {
         resource: "subscriptionfilter",
         operation: "create",
       },
+      deletePermissions: ["logs:DeleteSubscriptionFilter"],
       load: async () => {
         const policyModule = await import(
           "../management/cloudwatchLogs/filters.js"
@@ -3318,6 +3517,7 @@ export const awsManagementCatalog = {
         resource: "account",
         operation: "create",
       },
+      deletePermissions: ["organizations:CloseAccount"],
       load: async () => {
         const policyModule = await import(
           "../management/organizations/account.js"
@@ -3340,6 +3540,7 @@ export const awsManagementCatalog = {
         resource: "organization",
         operation: "create",
       },
+      deletePermissions: ["organizations:DeleteOrganization"],
       load: async () => {
         const policyModule = await import(
           "../management/organizations/organization.js"
@@ -3362,6 +3563,7 @@ export const awsManagementCatalog = {
         resource: "organizationalunit",
         operation: "create",
       },
+      deletePermissions: ["organizations:DeleteOrganizationalUnit"],
       load: async () => {
         const policyModule = await import(
           "../management/organizations/organizationalUnit.js"
@@ -3384,6 +3586,7 @@ export const awsManagementCatalog = {
         resource: "policy",
         operation: "create",
       },
+      deletePermissions: ["organizations:DeletePolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/organizations/policy.js"
@@ -3404,6 +3607,7 @@ export const awsManagementCatalog = {
         resource: "resourcepolicy",
         operation: "create",
       },
+      deletePermissions: ["organizations:DeleteResourcePolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/organizations/resourcePolicy.js"
@@ -3425,6 +3629,7 @@ export const awsManagementCatalog = {
       resource: "pipe",
       operation: "create",
     },
+    deletePermissions: ["pipes:DeletePipe"],
     load: async () => {
       const policyModule = await import("../management/pipes/pipe.js");
       const declaration = await import("./resources/pipes/pipe.js");
@@ -3442,6 +3647,7 @@ export const awsManagementCatalog = {
       resource: "resourceshare",
       operation: "create",
     },
+    deletePermissions: ["ram:DeleteResourceShare"],
     load: async () => {
       const policyModule = await import("../management/ram/resourceShare.js");
       const declaration = await import("./resources/ram/resourceshare.js");
@@ -3459,6 +3665,11 @@ export const awsManagementCatalog = {
       resource: "dbcluster",
       operation: "create",
     },
+    deletePermissions: [
+      "rds:CreateDBClusterSnapshot",
+      "rds:DeleteDBCluster",
+      "rds:DeleteDBInstance",
+    ],
     load: async () => {
       const policyModule = await import("../management/rds/dbCluster.js");
       const declaration = await import("./resources/rds/dbcluster.js");
@@ -3477,6 +3688,7 @@ export const awsManagementCatalog = {
         resource: "dbclusterparametergroup",
         operation: "create",
       },
+      deletePermissions: ["rds:DeleteDBClusterParameterGroup"],
       load: async () => {
         const policyModule = await import(
           "../management/rds/parameterGroup.js"
@@ -3498,6 +3710,7 @@ export const awsManagementCatalog = {
       resource: "dbinstance",
       operation: "create",
     },
+    deletePermissions: ["rds:CreateDBSnapshot", "rds:DeleteDBInstance"],
     load: async () => {
       const policyModule = await import("../management/rds/dbInstance.js");
       const declaration = await import("./resources/rds/dbinstance.js");
@@ -3516,6 +3729,7 @@ export const awsManagementCatalog = {
         resource: "dbparametergroup",
         operation: "create",
       },
+      deletePermissions: ["rds:DeleteDBParameterGroup"],
       load: async () => {
         const policyModule = await import(
           "../management/rds/parameterGroup.js"
@@ -3535,6 +3749,7 @@ export const awsManagementCatalog = {
       resource: "dbproxy",
       operation: "create",
     },
+    deletePermissions: ["rds:DeleteDBProxy"],
     load: async () => {
       const policyModule = await import("../management/rds/dbProxy.js");
       const declaration = await import("./resources/rds/dbproxy.js");
@@ -3553,6 +3768,7 @@ export const awsManagementCatalog = {
         resource: "dbproxyendpoint",
         operation: "create",
       },
+      deletePermissions: ["rds:DeleteDBProxyEndpoint"],
       load: async () => {
         const policyModule = await import("../management/rds/dbProxy.js");
         const declaration = await import("./resources/rds/dbproxyendpoint.js");
@@ -3571,6 +3787,7 @@ export const awsManagementCatalog = {
         resource: "dbproxytargetgroup",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/rds/dbProxyTargetGroup.js"
@@ -3592,6 +3809,7 @@ export const awsManagementCatalog = {
       resource: "dbsubnetgroup",
       operation: "create",
     },
+    deletePermissions: ["rds:DeleteDBSubnetGroup"],
     load: async () => {
       const policyModule = await import("../management/rds/dbSubnetGroup.js");
       const declaration = await import("./resources/rds/dbsubnetgroup.js");
@@ -3610,6 +3828,7 @@ export const awsManagementCatalog = {
         resource: "healthcheck",
         operation: "create",
       },
+      deletePermissions: ["route53:DeleteHealthCheck"],
       load: async () => {
         const policyModule = await import(
           "../management/route53/healthCheck.js"
@@ -3629,6 +3848,7 @@ export const awsManagementCatalog = {
       resource: "hostedzone",
       operation: "create",
     },
+    deletePermissions: ["route53:DeleteHostedZone"],
     load: async () => {
       const policyModule = await import("../management/route53/hostedZone.js");
       const declaration = await import("./resources/route53/hostedzone.js");
@@ -3646,6 +3866,7 @@ export const awsManagementCatalog = {
       resource: "recordset",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/route53/recordSet.js");
       const declaration = await import("./resources/route53/recordset.js");
@@ -3664,6 +3885,7 @@ export const awsManagementCatalog = {
         resource: "recordsetgroup",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/route53/recordSetGroup.js"
@@ -3686,6 +3908,7 @@ export const awsManagementCatalog = {
         resource: "registereddomain",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/route53/registeredDomain.js"
@@ -3707,6 +3930,7 @@ export const awsManagementCatalog = {
       resource: "accesspoint",
       operation: "create",
     },
+    deletePermissions: ["s3:DeleteAccessPoint"],
     load: async () => {
       const policyModule = await import("../management/s3/accessPoint.js");
       const declaration = await import("./resources/s3/accesspoint.js");
@@ -3724,6 +3948,7 @@ export const awsManagementCatalog = {
       resource: "bucket",
       operation: "create",
     },
+    deletePermissions: ["s3:DeleteBucket"],
     load: async () => {
       const policyModule = await import("../management/s3/bucket.js");
       const declaration = await import("./resources/s3/bucket.js");
@@ -3741,6 +3966,7 @@ export const awsManagementCatalog = {
       resource: "bucketpolicy",
       operation: "create",
     },
+    deletePermissions: ["s3:DeleteBucketPolicy"],
     load: async () => {
       const policyModule = await import(
         "../management/s3/bucketPolicyDocument.js"
@@ -3760,6 +3986,7 @@ export const awsManagementCatalog = {
       resource: "schedule",
       operation: "create",
     },
+    deletePermissions: ["scheduler:DeleteSchedule"],
     load: async () => {
       const policyModule = await import("../management/scheduler/schedule.js");
       const declaration = await import("./resources/scheduler/schedule.js");
@@ -3778,6 +4005,10 @@ export const awsManagementCatalog = {
         resource: "schedulegroup",
         operation: "create",
       },
+      deletePermissions: [
+        "scheduler:DeleteScheduleGroup",
+        "scheduler:DeleteSchedule",
+      ],
       load: async () => {
         const policyModule = await import(
           "../management/scheduler/scheduleGroup.js"
@@ -3800,6 +4031,7 @@ export const awsManagementCatalog = {
         resource: "resourcepolicy",
         operation: "create",
       },
+      deletePermissions: ["secretsmanager:DeleteResourcePolicy"],
       load: async () => {
         const policyModule = await import(
           "../management/secretsmanager/resourcePolicy.js"
@@ -3822,6 +4054,7 @@ export const awsManagementCatalog = {
         resource: "rotationschedule",
         operation: "create",
       },
+      deletePermissions: ["secretsmanager:CancelRotateSecret"],
       load: async () => {
         const policyModule = await import(
           "../management/secretsmanager/rotationSchedule.js"
@@ -3844,6 +4077,7 @@ export const awsManagementCatalog = {
         resource: "secret",
         operation: "create",
       },
+      deletePermissions: ["secretsmanager:DeleteSecret"],
       load: async () => {
         const policyModule = await import(
           "../management/secretsmanager/secret.js"
@@ -3865,6 +4099,7 @@ export const awsManagementCatalog = {
       resource: "subscription",
       operation: "create",
     },
+    deletePermissions: ["sns:Unsubscribe"],
     load: async () => {
       const policyModule = await import("../management/sns/subscription.js");
       const declaration = await import("./resources/sns/subscription.js");
@@ -3882,6 +4117,7 @@ export const awsManagementCatalog = {
       resource: "topic",
       operation: "create",
     },
+    deletePermissions: ["sns:DeleteTopic"],
     load: async () => {
       const policyModule = await import("../management/sns/topic.js");
       const declaration = await import("./resources/sns/topic.js");
@@ -3900,6 +4136,7 @@ export const awsManagementCatalog = {
         resource: "topicinlinepolicy",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import("../management/sns/topicPolicy.js");
         const declaration = await import(
@@ -3919,6 +4156,7 @@ export const awsManagementCatalog = {
       resource: "topicpolicy",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/sns/topicPolicy.js");
       const declaration = await import("./resources/sns/topicpolicy.js");
@@ -3936,6 +4174,7 @@ export const awsManagementCatalog = {
       resource: "queue",
       operation: "create",
     },
+    deletePermissions: ["sqs:DeleteQueue"],
     load: async () => {
       const policyModule = await import("../management/sqs/queue.js");
       const declaration = await import("./resources/sqs/queue.js");
@@ -3954,6 +4193,7 @@ export const awsManagementCatalog = {
         resource: "queueinlinepolicy",
         operation: "create",
       },
+      deletePermissions: [],
       load: async () => {
         const policyModule = await import(
           "../management/sqs/queueInlinePolicy.js"
@@ -3975,6 +4215,7 @@ export const awsManagementCatalog = {
       resource: "queuepolicy",
       operation: "create",
     },
+    deletePermissions: [],
     load: async () => {
       const policyModule = await import("../management/sqs/queuePolicy.js");
       const declaration = await import("./resources/sqs/queuepolicy.js");
@@ -3992,6 +4233,7 @@ export const awsManagementCatalog = {
       resource: "association",
       operation: "create",
     },
+    deletePermissions: ["ssm:DeleteAssociation"],
     load: async () => {
       const policyModule = await import("../management/ssm/association.js");
       const declaration = await import("./resources/ssm/association.js");
@@ -4009,6 +4251,7 @@ export const awsManagementCatalog = {
       resource: "document",
       operation: "create",
     },
+    deletePermissions: ["ssm:DeleteDocument"],
     load: async () => {
       const policyModule = await import("../management/ssm/document.js");
       const declaration = await import("./resources/ssm/document.js");
@@ -4027,6 +4270,7 @@ export const awsManagementCatalog = {
         resource: "maintenancewindow",
         operation: "create",
       },
+      deletePermissions: ["ssm:DeleteMaintenanceWindow"],
       load: async () => {
         const policyModule = await import(
           "../management/ssm/maintenanceWindow.js"
@@ -4049,6 +4293,7 @@ export const awsManagementCatalog = {
         resource: "maintenancewindowtarget",
         operation: "create",
       },
+      deletePermissions: ["ssm:DeregisterTargetFromMaintenanceWindow"],
       load: async () => {
         const policyModule = await import(
           "../management/ssm/maintenanceWindowTarget.js"
@@ -4071,6 +4316,7 @@ export const awsManagementCatalog = {
         resource: "maintenancewindowtask",
         operation: "create",
       },
+      deletePermissions: ["ssm:DeregisterTaskFromMaintenanceWindow"],
       load: async () => {
         const policyModule = await import(
           "../management/ssm/maintenanceWindowTask.js"
@@ -4092,6 +4338,7 @@ export const awsManagementCatalog = {
       resource: "parameter",
       operation: "create",
     },
+    deletePermissions: ["ssm:DeleteParameter"],
     load: async () => {
       const policyModule = await import("../management/ssm/parameter.js");
       const declaration = await import("./resources/ssm/parameter.js");
@@ -4109,6 +4356,10 @@ export const awsManagementCatalog = {
       resource: "assignment",
       operation: "create",
     },
+    deletePermissions: [
+      "sso:DeleteAccountAssignment",
+      "sso:DescribeAccountAssignmentDeletionStatus",
+    ],
     load: async () => {
       const policyModule = await import("../management/sso/assignment.js");
       const declaration = await import("./resources/sso/assignment.js");
@@ -4126,6 +4377,7 @@ export const awsManagementCatalog = {
       resource: "permissionset",
       operation: "create",
     },
+    deletePermissions: ["sso:DeletePermissionSet"],
     load: async () => {
       const policyModule = await import("../management/sso/permissionSet.js");
       const declaration = await import("./resources/sso/permissionset.js");
@@ -4144,6 +4396,7 @@ export const awsManagementCatalog = {
         resource: "activity",
         operation: "create",
       },
+      deletePermissions: ["states:DeleteActivity"],
       load: async () => {
         const policyModule = await import(
           "../management/stepfunctions/activity.js"
@@ -4166,6 +4419,7 @@ export const awsManagementCatalog = {
         resource: "statemachine",
         operation: "create",
       },
+      deletePermissions: ["states:DeleteStateMachine"],
       load: async () => {
         const policyModule = await import(
           "../management/stepfunctions/stateMachine.js"
@@ -4188,6 +4442,7 @@ export const awsManagementCatalog = {
         resource: "statemachinealias",
         operation: "create",
       },
+      deletePermissions: ["states:DeleteStateMachineAlias"],
       load: async () => {
         const policyModule = await import(
           "../management/stepfunctions/stateMachineAlias.js"
@@ -4210,6 +4465,7 @@ export const awsManagementCatalog = {
         resource: "statemachineversion",
         operation: "create",
       },
+      deletePermissions: ["states:DeleteStateMachineVersion"],
       load: async () => {
         const policyModule = await import(
           "../management/stepfunctions/stateMachineVersion.js"

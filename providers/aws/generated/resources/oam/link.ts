@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -203,6 +204,7 @@ export function createAWSLinkDeclaration<Props>(
 export const AWSLink = Effect.fn("AWSLink")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLinkProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -213,6 +215,7 @@ export const AWSLink = Effect.fn("AWSLink")(function* (input: {
     requestSchema: AWSLinkRequestSchema,
     outputsSchema: AWSLinkOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSLinkResource = createAWSLinkDeclaration(

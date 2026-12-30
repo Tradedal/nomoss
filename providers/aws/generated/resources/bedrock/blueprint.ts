@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -281,6 +282,7 @@ export function createAWSBlueprintDeclaration<Props>(
 export const AWSBlueprint = Effect.fn("AWSBlueprint")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSBlueprintProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -295,6 +297,7 @@ export const AWSBlueprint = Effect.fn("AWSBlueprint")(function* (input: {
       requestSchema: AWSBlueprintRequestSchema,
       outputsSchema: AWSBlueprintOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

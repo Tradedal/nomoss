@@ -36,6 +36,7 @@ import {
 } from "../../generated/resources/lambda/microvmimage.js";
 import { AwsResourceEntries } from "../resourceEntries.js";
 import { makeLambdaResourceName } from "./identifiers.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 import { makeLambdaTagsFor } from "./tags.js";
 
 const identity = Schema.Struct({ ImageArn: AwsArn });
@@ -107,12 +108,14 @@ export class LambdaMicrovmImagePolicy extends Context.Service<LambdaMicrovmImage
       const lifecycle = lifecycleService.forResource(
         {
           identity,
-          lookup: ({ ImageArn }) =>
-            lambda.getMicrovmImage({ imageIdentifier: ImageArn }).pipe(
-              Effect.flatMap(decode),
-              Effect.asSome,
-              Effect.catchIf(missing, () => Effect.succeedNone),
-            ),
+          lookup: (saved) =>
+            lambda
+              .getMicrovmImage(Struct.renameKeys(saved, lambdaIdentifierKeys))
+              .pipe(
+                Effect.flatMap(decode),
+                Effect.asSome,
+                Effect.catchIf(missing, () => Effect.succeedNone),
+              ),
           ownership: {
             matches: (saved, actual) => saved.ImageArn === actual.ImageArn,
             onMismatch: ({ ImageArn }) =>
@@ -348,7 +351,9 @@ export class LambdaMicrovmImagePolicy extends Context.Service<LambdaMicrovmImage
       const destroy = lifecycle.remove(
         ({ identity }) =>
           lambda
-            .deleteMicrovmImage({ imageIdentifier: identity.ImageArn })
+            .deleteMicrovmImage(
+              Struct.renameKeys(identity, lambdaIdentifierKeys),
+            )
             .pipe(
               Effect.asVoid,
               Effect.catchIf(missing, () => Effect.void),

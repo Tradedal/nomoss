@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -304,6 +305,7 @@ export function createAWSSimpleADDeclaration<Props>(
 export const AWSSimpleAD = Effect.fn("AWSSimpleAD")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSimpleADProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -316,6 +318,7 @@ export const AWSSimpleAD = Effect.fn("AWSSimpleAD")(function* (input: {
       requestSchema: AWSSimpleADRequestSchema,
       outputsSchema: AWSSimpleADOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

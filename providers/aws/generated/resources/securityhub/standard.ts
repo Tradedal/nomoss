@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -158,6 +159,7 @@ export function createAWSStandardDeclaration<Props>(
 export const AWSStandard = Effect.fn("AWSStandard")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStandardProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -170,6 +172,7 @@ export const AWSStandard = Effect.fn("AWSStandard")(function* (input: {
       requestSchema: AWSStandardRequestSchema,
       outputsSchema: AWSStandardOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

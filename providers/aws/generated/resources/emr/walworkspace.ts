@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -161,6 +162,7 @@ export function createAWSWALWorkspaceDeclaration<Props>(
 export const AWSWALWorkspace = Effect.fn("AWSWALWorkspace")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSWALWorkspaceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -175,6 +177,7 @@ export const AWSWALWorkspace = Effect.fn("AWSWALWorkspace")(function* (input: {
       requestSchema: AWSWALWorkspaceRequestSchema,
       outputsSchema: AWSWALWorkspaceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

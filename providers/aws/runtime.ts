@@ -12,6 +12,7 @@ import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/command
 import { AwsTarget, awsTargetClientLayer } from "./awsBootstrap.js";
 import { AwsEnvironment } from "./awsEnvironment.js";
 import { awsClientConfigurationLayerLive } from "./clientConfiguration.js";
+import { awsDeletionPolicyLayer } from "./management/deletionPolicy.js";
 import { awsResourcePoliciesLayer } from "./management/resourcePolicies.js";
 import { awsResourceLifecycleLayer } from "./stack.js";
 
@@ -41,9 +42,10 @@ export { DomainRegistrations } from "./management/route53/domains.js";
 export { publicHostedZoneId } from "./management/route53/publicHostedZone.js";
 export { readSecretString, SecretStringUnavailable } from "./secretsManager.js";
 
-const awsResourceCommandLayer = awsResourcePoliciesLayer.pipe(
-  Layer.provideMerge(awsResourceLifecycleLayer),
-);
+const awsResourceCommandLayer = Layer.merge(
+  awsResourcePoliciesLayer,
+  awsDeletionPolicyLayer,
+).pipe(Layer.provideMerge(awsResourceLifecycleLayer));
 
 export const awsServiceResourceCommandLayer = awsResourceCommandLayer.pipe(
   Layer.provideMerge(awsClientLayer),

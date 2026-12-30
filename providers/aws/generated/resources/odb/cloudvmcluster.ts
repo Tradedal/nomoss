@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -666,6 +667,7 @@ export const AWSCloudVmCluster = Effect.fn("AWSCloudVmCluster")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSCloudVmClusterProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -680,6 +682,7 @@ export const AWSCloudVmCluster = Effect.fn("AWSCloudVmCluster")(
         requestSchema: AWSCloudVmClusterRequestSchema,
         outputsSchema: AWSCloudVmClusterOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

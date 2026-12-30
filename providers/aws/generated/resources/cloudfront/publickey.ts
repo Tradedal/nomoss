@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -149,6 +150,7 @@ export function createAWSPublicKeyDeclaration<Props>(
 export const AWSPublicKey = Effect.fn("AWSPublicKey")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPublicKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -163,6 +165,7 @@ export const AWSPublicKey = Effect.fn("AWSPublicKey")(function* (input: {
       requestSchema: AWSPublicKeyRequestSchema,
       outputsSchema: AWSPublicKeyOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

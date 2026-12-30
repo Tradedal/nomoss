@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -197,6 +198,7 @@ export const AWSTieringConfiguration = Effect.fn("AWSTieringConfiguration")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSTieringConfigurationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -211,6 +213,7 @@ export const AWSTieringConfiguration = Effect.fn("AWSTieringConfiguration")(
         requestSchema: AWSTieringConfigurationRequestSchema,
         outputsSchema: AWSTieringConfigurationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

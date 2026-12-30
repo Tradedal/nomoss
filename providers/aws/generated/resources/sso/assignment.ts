@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -319,6 +320,7 @@ export function createAWSAssignmentDeclaration<Props>(
 export const AWSAssignment = Effect.fn("AWSAssignment")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSAssignmentProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -333,6 +335,7 @@ export const AWSAssignment = Effect.fn("AWSAssignment")(function* (input: {
       requestSchema: AWSAssignmentRequestSchema,
       outputsSchema: AWSAssignmentOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

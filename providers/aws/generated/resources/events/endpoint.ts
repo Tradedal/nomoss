@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -346,6 +347,7 @@ export function createAWSEndpointDeclaration<Props>(
 export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -358,6 +360,7 @@ export const AWSEndpoint = Effect.fn("AWSEndpoint")(function* (input: {
       requestSchema: AWSEndpointRequestSchema,
       outputsSchema: AWSEndpointOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

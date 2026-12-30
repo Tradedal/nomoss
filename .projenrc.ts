@@ -65,6 +65,7 @@ const project = new javascript.NodeProject({
     "typescript",
   ],
   deps: [
+    "@cedar-policy/cedar-wasm@4.11.1",
     `@effect/platform-node@${effectVersion}`,
 
     "fflate@^0.8.3",

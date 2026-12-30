@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -402,6 +403,7 @@ export function createAWSLambdaHookDeclaration<Props>(
 export const AWSLambdaHook = Effect.fn("AWSLambdaHook")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLambdaHookProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -416,6 +418,7 @@ export const AWSLambdaHook = Effect.fn("AWSLambdaHook")(function* (input: {
       requestSchema: AWSLambdaHookRequestSchema,
       outputsSchema: AWSLambdaHookOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

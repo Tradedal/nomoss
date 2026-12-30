@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -206,6 +207,7 @@ export const AWSBudgetsAction = Effect.fn("AWSBudgetsAction")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSBudgetsActionProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -220,6 +222,7 @@ export const AWSBudgetsAction = Effect.fn("AWSBudgetsAction")(
         requestSchema: AWSBudgetsActionRequestSchema,
         outputsSchema: AWSBudgetsActionOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

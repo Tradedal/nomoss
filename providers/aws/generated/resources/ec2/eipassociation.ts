@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -235,6 +236,7 @@ export const AWSEIPAssociation = Effect.fn("AWSEIPAssociation")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSEIPAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -249,6 +251,7 @@ export const AWSEIPAssociation = Effect.fn("AWSEIPAssociation")(
         requestSchema: AWSEIPAssociationRequestSchema,
         outputsSchema: AWSEIPAssociationOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

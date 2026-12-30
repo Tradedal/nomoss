@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -177,6 +178,7 @@ export const AWSRecordSetGroup = Effect.fn("AWSRecordSetGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSRecordSetGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -191,6 +193,7 @@ export const AWSRecordSetGroup = Effect.fn("AWSRecordSetGroup")(
         requestSchema: AWSRecordSetGroupRequestSchema,
         outputsSchema: AWSRecordSetGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

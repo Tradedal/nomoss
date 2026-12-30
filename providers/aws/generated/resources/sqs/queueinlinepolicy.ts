@@ -8,6 +8,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -159,6 +160,7 @@ export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSQueueInlinePolicyProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -173,6 +175,7 @@ export const AWSQueueInlinePolicy = Effect.fn("AWSQueueInlinePolicy")(
         requestSchema: AWSQueueInlinePolicyRequestSchema,
         outputsSchema: AWSQueueInlinePolicyOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

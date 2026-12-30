@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -742,6 +743,7 @@ export function createAWSTrailDeclaration<Props>(
 export const AWSTrail = Effect.fn("AWSTrail")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTrailProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -752,6 +754,7 @@ export const AWSTrail = Effect.fn("AWSTrail")(function* (input: {
     requestSchema: AWSTrailRequestSchema,
     outputsSchema: AWSTrailOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSTrailResource = createAWSTrailDeclaration(

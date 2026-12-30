@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -159,6 +160,7 @@ export const AWSTableOptimizer = Effect.fn("AWSTableOptimizer")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSTableOptimizerProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -173,6 +175,7 @@ export const AWSTableOptimizer = Effect.fn("AWSTableOptimizer")(
         requestSchema: AWSTableOptimizerRequestSchema,
         outputsSchema: AWSTableOptimizerOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

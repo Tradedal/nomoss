@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -179,6 +180,7 @@ export const AWSSubnetRouteTableAssociation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSSubnetRouteTableAssociationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -193,6 +195,7 @@ export const AWSSubnetRouteTableAssociation = Effect.fn(
       requestSchema: AWSSubnetRouteTableAssociationRequestSchema,
       outputsSchema: AWSSubnetRouteTableAssociationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

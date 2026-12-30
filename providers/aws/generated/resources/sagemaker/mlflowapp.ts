@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -286,6 +287,7 @@ export function createAWSMlflowAppDeclaration<Props>(
 export const AWSMlflowApp = Effect.fn("AWSMlflowApp")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSMlflowAppProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -300,6 +302,7 @@ export const AWSMlflowApp = Effect.fn("AWSMlflowApp")(function* (input: {
       requestSchema: AWSMlflowAppRequestSchema,
       outputsSchema: AWSMlflowAppOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

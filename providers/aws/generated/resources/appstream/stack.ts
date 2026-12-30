@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -335,6 +336,7 @@ export function createAWSStackDeclaration<Props>(
 export const AWSStack = Effect.fn("AWSStack")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStackProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -345,6 +347,7 @@ export const AWSStack = Effect.fn("AWSStack")(function* (input: {
     requestSchema: AWSStackRequestSchema,
     outputsSchema: AWSStackOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSStackResource = createAWSStackDeclaration(

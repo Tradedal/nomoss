@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -180,6 +181,7 @@ export function createAWSLiveSourceDeclaration<Props>(
 export const AWSLiveSource = Effect.fn("AWSLiveSource")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLiveSourceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -194,6 +196,7 @@ export const AWSLiveSource = Effect.fn("AWSLiveSource")(function* (input: {
       requestSchema: AWSLiveSourceRequestSchema,
       outputsSchema: AWSLiveSourceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

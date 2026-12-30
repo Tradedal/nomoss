@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -271,6 +272,7 @@ export const AWSLocalGatewayVirtualInterface = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLocalGatewayVirtualInterfaceProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -285,6 +287,7 @@ export const AWSLocalGatewayVirtualInterface = Effect.fn(
       requestSchema: AWSLocalGatewayVirtualInterfaceRequestSchema,
       outputsSchema: AWSLocalGatewayVirtualInterfaceOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

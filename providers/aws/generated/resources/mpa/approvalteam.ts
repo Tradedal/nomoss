@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -266,6 +267,7 @@ export function createAWSApprovalTeamDeclaration<Props>(
 export const AWSApprovalTeam = Effect.fn("AWSApprovalTeam")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSApprovalTeamProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -280,6 +282,7 @@ export const AWSApprovalTeam = Effect.fn("AWSApprovalTeam")(function* (input: {
       requestSchema: AWSApprovalTeamRequestSchema,
       outputsSchema: AWSApprovalTeamOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

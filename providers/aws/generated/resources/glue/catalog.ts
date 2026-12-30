@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -414,6 +415,7 @@ export function createAWSCatalogDeclaration<Props>(
 export const AWSCatalog = Effect.fn("AWSCatalog")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSCatalogProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -426,6 +428,7 @@ export const AWSCatalog = Effect.fn("AWSCatalog")(function* (input: {
       requestSchema: AWSCatalogRequestSchema,
       outputsSchema: AWSCatalogOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

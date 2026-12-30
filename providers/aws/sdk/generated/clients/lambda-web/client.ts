@@ -360,6 +360,10 @@ const deleteResourcePolicyOperation = () =>
 
 const deleteWebFunctionOperation = () =>
   ({
+    resourceDelete: {
+      resource: "WebFunction",
+      members: ["functionName"],
+    },
     name: "DeleteWebFunction",
     method: "DELETE",
     path: "/2025-03-07/web-functions/:functionName",
@@ -385,6 +389,10 @@ const deleteWebFunctionOperation = () =>
 
 const deleteWebFunctionEndpointOperation = () =>
   ({
+    resourceDelete: {
+      resource: "WebFunctionEndpoint",
+      members: ["endpointName", "functionName"],
+    },
     name: "DeleteWebFunctionEndpoint",
     method: "DELETE",
     path: "/2025-03-07/web-functions/:functionName/endpoints/:endpointName",
@@ -410,6 +418,10 @@ const deleteWebFunctionEndpointOperation = () =>
 
 const deleteWebFunctionRevisionOperation = () =>
   ({
+    resourceDelete: {
+      resource: "WebFunctionRevision",
+      members: ["functionName", "revisionId"],
+    },
     name: "DeleteWebFunctionRevision",
     method: "DELETE",
     path: "/2025-03-07/web-functions/:functionName/revisions/:revisionId",

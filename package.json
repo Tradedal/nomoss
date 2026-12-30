@@ -79,6 +79,7 @@
     "effect": "4.2.1"
   },
   "dependencies": {
+    "@cedar-policy/cedar-wasm": "4.11.1",
     "@effect/platform-node": "4.2.1",
     "fflate": "^0.8.3",
     "yaml": "^2.6.0"
@@ -104,6 +105,10 @@
       "./core": {
         "types": "./src/core/index.ts",
         "default": "./dist/package/src/core/index.js"
+      },
+      "./cedar": {
+        "types": "./src/core/cedar.ts",
+        "default": "./dist/package/src/core/cedar.js"
       },
       "./core/resource/lifecycle": {
         "types": "./src/core/resource/lifecycle.ts",
@@ -170,6 +175,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/core/index.ts",
+    "./cedar": "./src/core/cedar.ts",
     "./core/resource/lifecycle": "./src/core/resource/lifecycle.ts",
     "./core/resource/model": "./src/core/resource/model.ts",
     "./core/resource/resourceCommandPolicy": "./src/core/resource/resourceCommandPolicy.ts",

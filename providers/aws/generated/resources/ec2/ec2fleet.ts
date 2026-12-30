@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -566,6 +567,7 @@ export function createAWSEC2FleetDeclaration<Props>(
 export const AWSEC2Fleet = Effect.fn("AWSEC2Fleet")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSEC2FleetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -578,6 +580,7 @@ export const AWSEC2Fleet = Effect.fn("AWSEC2Fleet")(function* (input: {
       requestSchema: AWSEC2FleetRequestSchema,
       outputsSchema: AWSEC2FleetOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

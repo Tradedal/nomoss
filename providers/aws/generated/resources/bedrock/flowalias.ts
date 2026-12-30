@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -323,6 +324,7 @@ export function createAWSFlowAliasDeclaration<Props>(
 export const AWSFlowAlias = Effect.fn("AWSFlowAlias")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSFlowAliasProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -337,6 +339,7 @@ export const AWSFlowAlias = Effect.fn("AWSFlowAlias")(function* (input: {
       requestSchema: AWSFlowAliasRequestSchema,
       outputsSchema: AWSFlowAliasOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

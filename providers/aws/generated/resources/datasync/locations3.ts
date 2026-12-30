@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -303,6 +304,7 @@ export function createAWSLocationS3Declaration<Props>(
 export const AWSLocationS3 = Effect.fn("AWSLocationS3")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSLocationS3Props;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -317,6 +319,7 @@ export const AWSLocationS3 = Effect.fn("AWSLocationS3")(function* (input: {
       requestSchema: AWSLocationS3RequestSchema,
       outputsSchema: AWSLocationS3OutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

@@ -27,6 +27,7 @@ import {
   AWSWebFunctionRequestSchema,
 } from "../../generated/resources/lambda/webfunction.js";
 import { resourceResponse } from "../resourceRequest.js";
+import { lambdaIdentifierKeys } from "./resourceIdentifiers.js";
 import { makeLambdaTagsFor } from "./tags.js";
 import { webFunctionRequests } from "./webFunctionRequests.js";
 
@@ -68,12 +69,14 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
       const lifecycle = resources.forResource(
         {
           identity,
-          lookup: ({ FunctionArn }) =>
-            lambda.getWebFunction({ functionName: FunctionArn }).pipe(
-              Effect.flatMap((reply) => decode(reply, {})),
-              Effect.asSome,
-              Effect.catchIf(missing, () => Effect.succeedNone),
-            ),
+          lookup: (saved) =>
+            lambda
+              .getWebFunction(Struct.renameKeys(saved, lambdaIdentifierKeys))
+              .pipe(
+                Effect.flatMap((reply) => decode(reply, {})),
+                Effect.asSome,
+                Effect.catchIf(missing, () => Effect.succeedNone),
+              ),
           ownership: {
             matches: (saved, seen) => saved.FunctionArn === seen.FunctionArn,
             onMismatch: ({ FunctionArn }) =>
@@ -162,10 +165,12 @@ export class LambdaWebFunctionPolicy extends Context.Service<LambdaWebFunctionPo
       });
 
       const destroy = lifecycle.remove(({ identity }) =>
-        lambda.deleteWebFunction({ functionName: identity.FunctionArn }).pipe(
-          Effect.asVoid,
-          Effect.catchIf(missing, () => Effect.void),
-        ),
+        lambda
+          .deleteWebFunction(Struct.renameKeys(identity, lambdaIdentifierKeys))
+          .pipe(
+            Effect.asVoid,
+            Effect.catchIf(missing, () => Effect.void),
+          ),
       );
       const execute = Effect.fn("LambdaWebFunctionPolicy.execute")(
         ResourceLifecycle.commandAction,

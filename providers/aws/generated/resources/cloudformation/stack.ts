@@ -9,6 +9,7 @@ import {
   ResourceGraphBuilder,
   ResourceInputJsonSchema,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -319,6 +320,7 @@ export function createAWSStackDeclaration<Props>(
 export const AWSStack = Effect.fn("AWSStack")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSStackProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -329,6 +331,7 @@ export const AWSStack = Effect.fn("AWSStack")(function* (input: {
     requestSchema: AWSStackRequestSchema,
     outputsSchema: AWSStackOutputsSchema,
     props,
+    lifecycle: input.lifecycle,
     retainOnDelete: input.retainOnDelete,
   });
   const resource: AWSStackResource = createAWSStackDeclaration(

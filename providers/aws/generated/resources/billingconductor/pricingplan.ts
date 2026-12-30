@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -211,6 +212,7 @@ export function createAWSPricingPlanDeclaration<Props>(
 export const AWSPricingPlan = Effect.fn("AWSPricingPlan")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSPricingPlanProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -225,6 +227,7 @@ export const AWSPricingPlan = Effect.fn("AWSPricingPlan")(function* (input: {
       requestSchema: AWSPricingPlanRequestSchema,
       outputsSchema: AWSPricingPlanOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

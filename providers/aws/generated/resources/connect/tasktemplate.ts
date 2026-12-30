@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -350,6 +351,7 @@ export function createAWSTaskTemplateDeclaration<Props>(
 export const AWSTaskTemplate = Effect.fn("AWSTaskTemplate")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTaskTemplateProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -364,6 +366,7 @@ export const AWSTaskTemplate = Effect.fn("AWSTaskTemplate")(function* (input: {
       requestSchema: AWSTaskTemplateRequestSchema,
       outputsSchema: AWSTaskTemplateOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

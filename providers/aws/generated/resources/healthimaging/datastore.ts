@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceOutputSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -274,6 +275,7 @@ export function createAWSDatastoreDeclaration<Props>(
 export const AWSDatastore = Effect.fn("AWSDatastore")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSDatastoreProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -288,6 +290,7 @@ export const AWSDatastore = Effect.fn("AWSDatastore")(function* (input: {
       requestSchema: AWSDatastoreRequestSchema,
       outputsSchema: AWSDatastoreOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

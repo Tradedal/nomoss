@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -134,6 +135,7 @@ export const AWSReplicationSubnetGroup = Effect.fn("AWSReplicationSubnetGroup")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSReplicationSubnetGroupProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -148,6 +150,7 @@ export const AWSReplicationSubnetGroup = Effect.fn("AWSReplicationSubnetGroup")(
         requestSchema: AWSReplicationSubnetGroupRequestSchema,
         outputsSchema: AWSReplicationSubnetGroupOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

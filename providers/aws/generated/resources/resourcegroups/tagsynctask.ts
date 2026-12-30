@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -247,6 +248,7 @@ export function createAWSTagSyncTaskDeclaration<Props>(
 export const AWSTagSyncTask = Effect.fn("AWSTagSyncTask")(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTagSyncTaskProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -261,6 +263,7 @@ export const AWSTagSyncTask = Effect.fn("AWSTagSyncTask")(function* (input: {
       requestSchema: AWSTagSyncTaskRequestSchema,
       outputsSchema: AWSTagSyncTaskOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );

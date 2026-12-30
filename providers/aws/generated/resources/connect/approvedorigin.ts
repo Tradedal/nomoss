@@ -8,6 +8,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -185,6 +186,7 @@ export const AWSApprovedOrigin = Effect.fn("AWSApprovedOrigin")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSApprovedOriginProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -199,6 +201,7 @@ export const AWSApprovedOrigin = Effect.fn("AWSApprovedOrigin")(
         requestSchema: AWSApprovedOriginRequestSchema,
         outputsSchema: AWSApprovedOriginOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

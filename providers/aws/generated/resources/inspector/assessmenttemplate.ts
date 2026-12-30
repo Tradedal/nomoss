@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -170,6 +171,7 @@ export const AWSAssessmentTemplate = Effect.fn("AWSAssessmentTemplate")(
   function* (input: {
     logicalId: string;
     retainOnDelete?: boolean;
+    lifecycle?: ResourceLifecycleOptions;
     props: AWSAssessmentTemplateProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
@@ -184,6 +186,7 @@ export const AWSAssessmentTemplate = Effect.fn("AWSAssessmentTemplate")(
         requestSchema: AWSAssessmentTemplateRequestSchema,
         outputsSchema: AWSAssessmentTemplateOutputsSchema,
         props,
+        lifecycle: input.lifecycle,
         retainOnDelete: input.retainOnDelete,
       },
     );

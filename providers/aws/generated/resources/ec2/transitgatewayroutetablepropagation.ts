@@ -7,6 +7,7 @@ import {
   type ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  type ResourceLifecycleOptions,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -208,6 +209,7 @@ export const AWSTransitGatewayRouteTablePropagation = Effect.fn(
 )(function* (input: {
   logicalId: string;
   retainOnDelete?: boolean;
+  lifecycle?: ResourceLifecycleOptions;
   props: AWSTransitGatewayRouteTablePropagationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
@@ -222,6 +224,7 @@ export const AWSTransitGatewayRouteTablePropagation = Effect.fn(
       requestSchema: AWSTransitGatewayRouteTablePropagationRequestSchema,
       outputsSchema: AWSTransitGatewayRouteTablePropagationOutputsSchema,
       props,
+      lifecycle: input.lifecycle,
       retainOnDelete: input.retainOnDelete,
     },
   );
