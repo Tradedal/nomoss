@@ -44,6 +44,7 @@ import { makeAwsRdsResponseFixture } from "./awsRdsResponseFixture.js";
 import { makeAwsRoute53DomainResponseFixture } from "./awsRoute53DomainResponseFixture.js";
 import { makeAwsSqsResponseFixture } from "./awsSqsResponseFixture.js";
 import { makeIdentityCenterFixture } from "./identityCenterFixture.js";
+import { keychainFixture } from "./keychainFixture.js";
 
 const account = "123456789012";
 
@@ -472,6 +473,19 @@ const awsResourceTestDependencies = Layer.mergeAll(
 export const awsResourceTestLayer = resourceStackOperationsLayer.pipe(
   Layer.provideMerge(awsNativeStackLayer),
   Layer.provideMerge(awsResourceTestDependencies),
+);
+
+/**
+ * The awsKeychainTestLayer fixture lets a stack reopen protected state
+ * without access to the operator's login Keychain.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (unwrap)
+ */
+export const awsKeychainTestLayer = resourceStackOperationsLayer.pipe(
+  Layer.provideMerge(awsNativeStackLayer),
+  Layer.provideMerge(
+    Layer.merge(awsResourceTestDependencies, Layer.unwrap(keychainFixture())),
+  ),
 );
 
 /**

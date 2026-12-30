@@ -2910,6 +2910,15 @@
       "sha256": "41baab245d4ae1412f5dad2bafec29c3b600f4a3a1d3c001c1dea665fd4d6106"
     },
     {
+      "sdk": "AWS::Route53Domains::RegisteredDomain",
+      "management": {
+        "module": "route53/registeredDomain",
+        "export": "RegisteredDomainPolicy"
+      },
+      "stateSecretInputKeys": ["ExpectedAccountId", "AdminContact", "RegistrantContact", "TechContact", "BillingContact"],
+      "stateSecretOutputKeys": ["AccountId"]
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-healthcheck.json",
       "management": {
         "module": "route53/healthCheck",

@@ -3678,6 +3678,28 @@ export const awsManagementCatalog = {
         };
       },
     },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:route53domains:registereddomain:create":
+    {
+      resourceType: {
+        provider: "aws",
+        service: "route53domains",
+        resource: "registereddomain",
+        operation: "create",
+      },
+      load: async () => {
+        const policyModule = await import(
+          "../management/route53/registeredDomain.js"
+        );
+        const declaration = await import(
+          "./resources/route53domains/registereddomain.js"
+        );
+        return {
+          policy: policyModule.RegisteredDomainPolicy,
+          schema: declaration.AWSRegisteredDomainResourceSchema,
+          outputsSchema: declaration.AWSRegisteredDomainOutputsSchema,
+        };
+      },
+    },
   "nomoss/providers/resourceCommandPolicyLayer/aws:s3:accesspoint:create": {
     resourceType: {
       provider: "aws",

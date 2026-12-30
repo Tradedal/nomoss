@@ -136,7 +136,8 @@ export class DomainRegistrations extends Context.Service<DomainRegistrations>()(
                 partition === "aws",
               () =>
                 new DomainRegistrationRejected({
-                  message: `Select AWS account ${expected} in us-east-1 for Route 53 Domains.`,
+                  message:
+                    "Select the expected AWS account in us-east-1 for Route 53 Domains.",
                 }),
             ),
           ),

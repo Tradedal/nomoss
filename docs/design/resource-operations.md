@@ -64,7 +64,7 @@ A [direct zone claim](../operations/aws-resource-adoption.md#public-hosted-zone-
 
 ### Domain registration and hosted zone adoption
 
-A [domain purchase](../operations/aws-resource-adoption.md#domain-registration-and-hosted-zone-adoption) requires separate authorization outside the stack. The registrar delegation identifies the public zone for that domain. A stack that adopts the zone through `adoptRegisteredDomainHostedZone` retains the registration, zone, ownership tags and default records on teardown. The same stack and logical ID can reclaim the zone later.
+For a [domain purchase](../operations/aws-resource-adoption.md#domain-registration-and-hosted-zone-adoption), the stack requires `Authorization: "register-domain"` on `AWSRegisteredDomain`. The registrar delegation identifies the public zone for that domain. A stack that adopts the zone through `adoptRegisteredDomainHostedZone` retains the registration, zone, ownership tags and default records on teardown. The same stack and logical ID can reclaim the zone later.
 
 <a id="adopt-an-existing-record-set"></a>
 

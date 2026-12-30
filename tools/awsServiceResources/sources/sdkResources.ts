@@ -14,6 +14,8 @@ import {
   GetWebFunctionResponseContent,
   GetWebFunctionRevisionResponseContent,
 } from "@nomoss/aws-sdk/lambda-web/schemas";
+import { OperationId } from "@nomoss/aws-sdk/route-53-domains/schemas";
+import { AwsAccountId } from "@nomoss/aws-sdk-core/model";
 import { Struct } from "effect";
 import {
   amplifyRequests,
@@ -26,6 +28,7 @@ import { encryptionRequests } from "../../../providers/aws/management/cloudfront
 import { microvmRunRequest } from "../../../providers/aws/management/lambda/microvmRequests.js";
 import { webFunctionRequests } from "../../../providers/aws/management/lambda/webFunctionRequests.js";
 import { resourceRequest } from "../../../providers/aws/management/resourceRequest.js";
+import { registeredDomain } from "../../../providers/aws/management/route53/registrationRequest.js";
 
 const amplify = {
   primaryIdentifier: ["/properties/Arn"],
@@ -48,6 +51,22 @@ const amplify = {
  * @see ../../../refs/effect/packages/effect/src/Struct.ts (assign)
  */
 export const sdkResources = {
+  "AWS::Route53Domains::RegisteredDomain": {
+    input: registeredDomain,
+    outputs: { OperationId, AccountId: AwsAccountId },
+    createOnly: [],
+    registry: {
+      primaryIdentifier: ["/properties/AccountId", "/properties/DomainName"],
+      writeOnlyProperties: [
+        "/properties/ExpectedAccountId",
+        "/properties/AdminContact",
+        "/properties/RegistrantContact",
+        "/properties/TechContact",
+        "/properties/BillingContact",
+      ],
+      taggable: false,
+    },
+  },
   "AWS::CloudFront::FieldLevelEncryptionConfig": {
     input: encryptionRequests.config.from,
     outputs: Struct.pick(resourceRequest(FieldLevelEncryption).from.fields, [

@@ -45,13 +45,15 @@ Nomoss refuses an existing claim by another stack. A successful claim adds only 
 
 For a domain already registered with Route 53 Domains, call `DomainRegistrations.read` with the account and domain name to inspect the delegation, expiration date and renewal setting. Skip to [zone selection](#select-the-zone-by-its-name-servers).
 
-### Register a new domain
+### Register from a standalone program
 
-Use a separate acquisition program when you have authorized a purchase. `DomainAcquisition.layer` from `@nomoss/aws-provider` uses the same AWS client as `awsServiceResourceCommandLayer` and needs access to the filesystem. Run every purchase for the commercial AWS account from the same working directory and configure the client for `us-east-1`. Pass `authorization: "register-domain"`, the account and domain, and a `RegisterDomainRequest` with the approved term, maximum price and currency, and an explicit auto renewal setting. Supply contact details through the program's private configuration. The stack runtime refuses acquisition.
+`DomainAcquisition.layer` from `@nomoss/aws-provider` uses the same AWS client as `awsServiceResourceCommandLayer` and needs access to the filesystem. Run every purchase for the commercial AWS account from the same working directory and configure the client for `us-east-1`. Pass `authorization: "register-domain"`, the account and domain, and a `RegisterDomainRequest` with the approved term, maximum price and currency, and an explicit auto renewal setting. Supply contact details through the program's private configuration. The stack runtime refuses calls to `DomainAcquisition.acquire`.
 
 ### Recover the registration operation ID
 
-Nomoss writes an entry under `.nomoss/route53-domains` before it submits the purchase once. Keep the journal when the program stops, including after a network failure. `readReceipt` returns the AWS operation ID when Nomoss saved the reply. If the receipt is missing, check Route 53 Domains operation history in the selected AWS account for the registration and use the operation ID from that history. A recorded submission blocks another request for the same domain in that directory.
+For a stack purchase, keep the stack state. If AWS reports a pending registration, run `create` again after AWS finishes. Nomoss checks the saved operation ID. If the reply was lost, Nomoss blocks another submission. Check Route 53 Domains operation history in the selected account before taking further action.
+
+For a standalone purchase, Nomoss writes an entry under `.nomoss/route53-domains` before it submits the purchase once. Keep the journal when the program stops, including after a network failure. `readReceipt` returns the AWS operation ID when Nomoss saved the reply. If the receipt is missing, check Route 53 Domains operation history in the selected AWS account for the registration and use the operation ID from that history. A recorded submission blocks another request for the same domain in that directory.
 
 Call `DomainRegistrations.readOperation` to check the operation ID, registered name, and status. When the status is `SUBMITTED` or `IN_PROGRESS`, check again after AWS processes the request or follow the action in `statusFlag`.
 
