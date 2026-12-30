@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import { AWSUserResourceSchema } from "@nomoss/aws-provider/resources/iam/user";
-import { Effect, Option, Schema } from "effect";
+import { Effect, Inspectable, Option, Schema } from "effect";
 import { displayPropertyDiff } from "../../../../src/core/stack/resourceDisplay.js";
 import {
   type ResourceState,
@@ -13,7 +13,7 @@ import {
 import { keychainFixture } from "../../../support/keychainFixture.js";
 
 it.effect(
-  "Restoring an interrupted IAM update recovers both passwords while saved state and the stack diff hide them",
+  "An oversized write leaves both IAM passwords recoverable and keeps them out of state and the stack diff",
   () =>
     Effect.gen(function* () {
       const store = yield* keychainFixture();
@@ -26,7 +26,10 @@ it.effect(
       });
 
       const previous = user("/staff/", "previous-value");
-      const node = user("/operations/", "pending-value");
+      const node = user(
+        "/operations/",
+        'pending-value "quoted"\\path\nnext line',
+      );
       const states: ResourceState[] = [
         { _tag: "Updating", node, previous, startedAt: "2026-01-01T00:00:00Z" },
       ];
@@ -51,6 +54,22 @@ it.effect(
         Schema.fromJsonString(Schema.Array(ResourceStateSchema)),
       )(saved);
       assert.notMatch(serialized, /previous-value|pending-value/);
+
+      const oversized = user("/operations/", "private-marker".repeat(400));
+      const failure = yield* StateSecretService.use((service) =>
+        service.persistStateSecrets("profiles", [
+          {
+            _tag: "Updating",
+            node: oversized,
+            previous,
+            startedAt: "2026-01-01T00:00:00Z",
+          },
+        ]),
+      ).pipe(Effect.provide(store), Effect.flip);
+      const diagnostic = Inspectable.toStringUnknown(failure.cause);
+      assert.strictEqual(failure.operation, "persist");
+      assert.include(diagnostic, "size limit");
+      assert.notInclude(diagnostic, "private-marker");
 
       const reopened = yield* StateSecretService.use((service) =>
         service.restoreStateSecrets(saved),

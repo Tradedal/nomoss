@@ -5,10 +5,13 @@ import {
   Option,
   Record,
   Ref,
+  Schema,
   Sink,
+  String as Str,
   Stream,
+  Struct,
 } from "effect";
-import { ChildProcessSpawner } from "effect/process";
+import { type ChildProcess, ChildProcessSpawner } from "effect/process";
 import { MacOSKeychainStateSecretServiceLayer } from "../../src/core/state/stateSecretService.js";
 
 const keychainHandle = (value: Option.Option<string>) => {
@@ -53,6 +56,39 @@ export const keychainFixture = Effect.fnUntraced(function* (
   });
   const keychain = ChildProcessSpawner.make((command) =>
     Match.value(command).pipe(
+      Match.when({ _tag: "StandardCommand", args: ["-i"] }, ({ options }) => {
+        return Effect.gen(function* () {
+          const stdin = yield* Effect.fromOption(
+            Option.liftPredicate(
+              options.stdin,
+              (input): input is Extract<ChildProcess.CommandInput, object> =>
+                Stream.isStream(input),
+            ),
+          );
+          const input = yield* stdin.pipe(Stream.decodeText(), Stream.mkString);
+          const [, name, service, hex] = yield* Effect.fromOption(
+            Str.match(
+              input,
+              /^add-generic-password -U -a (".*") -s (\S+) -X "([0-9a-f]*)"\n$/,
+            ),
+          );
+          const account = yield* Schema.decodeEffect(
+            Schema.fromJsonString(Schema.String),
+          )(name);
+          const value = yield* Schema.decodeEffect(Schema.StringFromHex)(hex);
+
+          yield* Ref.update(
+            secretStore,
+            Struct.evolve({
+              items: (items) =>
+                Record.set(items, `login/${service}/${account}`, `${value}\n`),
+            }),
+          );
+          return keychainHandle(Option.some(""));
+        }).pipe(
+          Effect.catch(() => Effect.succeed(keychainHandle(Option.none()))),
+        );
+      }),
       Match.tag("StandardCommand", ({ args }) => {
         const file = args.at(-1);
         const item = `${args[args.indexOf("-s") + 1]}/${args[args.indexOf("-a") + 1]}`;
@@ -68,21 +104,6 @@ export const keychainFixture = Effect.fnUntraced(function* (
                 [
                   keychainHandle(Option.some("")),
                   { ...state, unlocked: Option.some(file) },
-                ] as const,
-            ),
-            Match.when(
-              { operation: "add-generic-password" },
-              () =>
-                [
-                  keychainHandle(Option.some("")),
-                  {
-                    ...state,
-                    items: Record.set(
-                      state.items,
-                      `login/${item}`,
-                      String(args[args.indexOf("-w") + 1]),
-                    ),
-                  },
                 ] as const,
             ),
             Match.when({ operation: "find-generic-password" }, () => {
